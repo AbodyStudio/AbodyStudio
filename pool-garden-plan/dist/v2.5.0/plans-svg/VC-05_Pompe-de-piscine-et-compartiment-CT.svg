@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" class="sheet" role="img" aria-label="VC-05 Pompe et compartiment CT"><style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Cairo:wght@600&amp;display=swap");</style><defs>
+<pattern id="hx" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.2" class="pat"/></pattern>
+<pattern id="cc" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="0.8" cy="0.8" r="0.22" class="patf"/><circle cx="2.2" cy="2.1" r="0.16" class="patf"/><path d="M1.9 0.6 l0.5 0.4 -0.6 0.1z" class="patf"/></pattern>
+<pattern id="ea" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="pat"/><line x1="2" y1="2" x2="2" y2="3.6" class="pat"/></pattern>
+<pattern id="gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.45" class="pat"/><circle cx="2.4" cy="2.3" r="0.35" class="pat"/></pattern>
+<pattern id="st" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 1.6 q1 -1.4 2.2 -0.2 q0.6 1 -0.6 1.6 q-1.4 0.4 -1.6 -1.4z" class="pat"/><path d="M3 3.2 q0.8 -1 1.7 0" class="pat"/></pattern>
+<pattern id="gz" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 3 l0.3 -1 M1.6 3 l0 -1.2 M2.2 3 l-0.3 -1" class="patg"/></pattern>
+<pattern id="tl" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0 V6 H0" class="patt"/></pattern>
+<marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6z" class="patk"/></marker>
+</defs><style>:root,svg{--sheet:#ffffff;--ink:#14212b;--ink-2:#5b6b76;--new:#c8372d;--parcel:#c8372d;--water:#1683a8;--water-f:#cdebf5;--light-f:#fff2b8;--paved-f:#eceff1;--chick-f:#f6efe2;--tree-f:#e3efd9;--green:#4f7f35;--hatch:#7d8b95;--head:#e8eef2;--demo:#d9a400;--demo-ink:#8a6a00;--p-s:#1683a8;--p-r:#1b8a5a;--p-e:#8a5a2b;--p-el:#7b3fb0}
+.sheet{display:block;width:100%;height:auto}
+.sh-bg{fill:var(--sheet)}
+.k{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.red{stroke:var(--new);fill:none;stroke-linejoin:round}
+.demo{stroke:var(--demo);fill:none;stroke-dasharray:2 1}
+.w1{stroke-width:.18}.w2{stroke-width:.3}.w3{stroke-width:.5}.w4{stroke-width:.75}
+.dash{stroke-dasharray:1.6 1}.axis{stroke-dasharray:7 1.2 1 1.2}.fence{stroke-dasharray:3 1 .6 1}
+.parcel{stroke:var(--parcel)}
+.pipe{stroke:var(--water);stroke-width:.7}
+.pipe-s{stroke:var(--p-s);fill:none}.pipe-r{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}
+.pipe-e{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.pipe-d{stroke:var(--green);fill:none;stroke-dasharray:.4 .8;stroke-linecap:round}
+.elec{stroke:var(--p-el);fill:none;stroke-dasharray:3 .8 .6 .8}
+.pipe-a1{stroke:var(--p-r);fill:none}.pipe-a2{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}.pipe-b{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.selv{stroke:var(--p-el);fill:none;stroke-dasharray:.7 .7}.memb{stroke:#0b5d7a;fill:none;stroke-width:.75}.pe{stroke:#3a8a3a;fill:none;stroke-width:.35;stroke-dasharray:2 .6 .6 .6}.z1{fill:#7b3fb0;fill-opacity:.07;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:2 1}.z2{fill:#7b3fb0;fill-opacity:.03;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:1 1}.water-l{stroke:var(--p-s);fill:none;stroke-dasharray:.8 .6}
+.arrow{marker-end:url(#ar)}
+.fk{fill:var(--ink)}.fs{fill:var(--sheet)}.fh{fill:var(--head)}.fred{fill:var(--new)}
+.fw{fill:var(--water-f)}.flt{fill:var(--light-f)}.fpv{fill:var(--paved-f)}.fch{fill:var(--chick-f)}
+.fcc2{fill:url(#cc);opacity:.45}.fhx{fill:url(#hx)}.fcc{fill:url(#cc)}.fea{fill:url(#ea)}.fea2{fill:url(#ea);opacity:.55}.fgr{fill:url(#gr)}
+.fst{fill:url(#st)}.fgz{fill:url(#gz)}.ftl{fill:url(#tl)}
+.tree{fill:var(--tree-f)}.shrub{fill:var(--tree-f)}.op{opacity:.85}
+.pat{stroke:var(--hatch);stroke-width:.15;fill:none}.patf{fill:var(--hatch)}.patk{fill:var(--ink)}
+.patg{stroke:var(--green);stroke-width:.22;fill:none}.patt{stroke:var(--hatch);stroke-width:.12;fill:none}
+.t{fill:var(--ink);font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-size:3.2px}
+.lab{font-size:3px}.b{font-weight:700}.dimt{font-size:2.9px}.lvl{font-size:2.7px}
+.borne{font-size:2.8px;fill:var(--parcel)}.tiny{font-size:1.9px;fill:var(--ink-2)}.tiny2{font-size:2.55px}
+.cl{font-size:2.4px;letter-spacing:.25px;fill:var(--ink-2);font-weight:600}.cs{font-size:2.8px}
+.cb{font-size:3.2px;font-weight:700}.ct{font-size:4.6px;font-weight:700;letter-spacing:.15px}
+svg .ar{font-family:"Cairo",sans-serif;font-size:4.4px;font-weight:600}
+.mute{fill:var(--ink-2)}.red-t{fill:var(--new)}.demo-t{fill:var(--demo-ink)}.road{font-style:italic}
+</style><defs><clipPath id="c5-clip"><rect x="16" y="11" width="297" height="275"/></clipPath></defs><rect x="0" y="0" width="420" height="297" class="sh-bg"/><text x="22.00" y="18.00" class="t cl" text-anchor="start">COUPE D-D : PUISARD → ASPIRATION A0 → POMPE  1/25</text>
+<defs><clipPath id="c5d"><rect x="22.00" y="24.00" width="88.00" height="100.00"/></clipPath></defs><g clip-path="url(#c5d)">
+<polygon points="61.20,64.00 110.00,64.00 110.00,124.00 61.20,124.00" class="k w1 fea"/>
+<polygon points="61.20,80.00 79.20,80.00 79.20,124.00 61.20,124.00" class="k w1 fgr"/>
+<polygon points="22.00,103.20 61.20,103.20 61.20,128.40 22.00,128.40" class="k w1 fst"/>
+<polygon points="22.00,95.20 22.80,95.20 22.80,117.20 61.20,117.20 61.20,103.20 22.00,103.20" class="k w3 fcc"/>
+<polygon points="53.20,62.80 61.20,62.80 61.20,103.20 53.20,103.20" class="k w3 fcc"/>
+<polygon points="50.80,60.00 61.20,60.00 61.20,62.80 50.80,62.80" class="k w2 fs"/>
+<polygon points="22.00,66.00 52.00,66.00 52.00,94.00 22.00,94.00" class="k w1 fw"/>
+<polygon points="52.00,94.00 32.00,94.00 32.00,108.00 52.00,108.00" class="k w1 fw"/>
+<polyline points="52.00,62.80 52.00,108.00 32.00,108.00 32.00,94.00 22.00,94.00" class="memb"/>
+<line x1="52.00" y1="94.00" x2="30.80" y2="94.00" class="k w4"/>
+<rect x="60.40" y="76.00" width="41.60" height="4.80" class="k w1 fgr"/>
+<rect x="65.20" y="39.20" width="32.00" height="30.80" class="k w1 fs"/>
+<rect x="61.20" y="39.20" width="4.00" height="36.80" class="k w3 fcc"/>
+<rect x="97.20" y="39.20" width="4.00" height="36.80" class="k w3 fcc"/>
+<rect x="61.20" y="70.00" width="40.00" height="6.00" class="k w3 fcc"/>
+<rect x="60.40" y="36.00" width="41.60" height="3.20" class="k w2 fs"/>
+<line x1="101.20" y1="64.00" x2="110.00" y2="64.00" class="k w2"/>
+<rect x="68.40" y="66.00" width="11.20" height="4.00" class="k w2 fcc"/>
+<rect x="69.00" y="64.60" width="10.00" height="1.40" style="fill:#3c4a55;stroke:var(--ink);stroke-width:0.15"/>
+<circle cx="74.00" cy="60.00" r="4.80" style="fill:#c5d4de;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="70.80" y="55.60" width="1.22" height="9.00" style="fill:#8fa3b1;stroke:#8fa3b1;stroke-width:.04"/>
+<rect x="72.02" y="55.60" width="1.41" height="9.00" style="fill:#dde7ee;stroke:#dde7ee;stroke-width:.04"/>
+<rect x="73.42" y="55.60" width="1.54" height="9.00" style="fill:#c5d4de;stroke:#c5d4de;stroke-width:.04"/>
+<rect x="74.96" y="55.60" width="1.34" height="9.00" style="fill:#a9bcc9;stroke:#a9bcc9;stroke-width:.04"/>
+<rect x="76.30" y="55.60" width="0.90" height="9.00" style="fill:#7f94a3;stroke:#7f94a3;stroke-width:.04"/>
+<rect x="70.80" y="55.60" width="6.40" height="9.00" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="70.48" y="53.60" width="7.04" height="2.00" rx="0.32" style="fill:#7cc3dc;fill-opacity:.35;stroke:#1683a8;stroke-width:0.15"/>
+<circle cx="74.00" cy="59.20" r="1.80" style="fill:#2a3339;stroke:var(--ink);stroke-width:0.15"/>
+<circle cx="74.00" cy="59.20" r="1.26" style="fill:#fbfcfd;stroke:var(--ink);stroke-width:0.09"/>
+<polyline points="74.00,52.80 74.00,48.00 91.60,48.00" style="fill:none;stroke:#3c4a55;stroke-width:2.52;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<circle cx="91.60" cy="48.00" r="1.76" class="k w2 fs"/>
+<polyline points="46.40,103.20 74.00,103.20 74.00,59.20" style="fill:none;stroke:#3c4a55;stroke-width:2.52;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<rect x="40.80" y="101.00" width="5.60" height="0.44" style="fill:#8c98a1;stroke:#8c98a1;stroke-width:.04"/>
+<rect x="40.80" y="101.44" width="5.60" height="0.66" style="fill:#dfe5e9;stroke:#dfe5e9;stroke-width:.04"/>
+<rect x="40.80" y="102.10" width="5.60" height="0.62" style="fill:#f8fafb;stroke:#f8fafb;stroke-width:.04"/>
+<rect x="40.80" y="102.72" width="5.60" height="0.44" style="fill:#c3ccd3;stroke:#c3ccd3;stroke-width:.04"/>
+<rect x="40.80" y="103.16" width="5.60" height="0.35" style="fill:#9ba7b0;stroke:#9ba7b0;stroke-width:.04"/>
+<rect x="40.80" y="103.51" width="5.60" height="0.75" style="fill:#e3e8ec;stroke:#e3e8ec;stroke-width:.04"/>
+<rect x="40.80" y="104.26" width="5.60" height="0.70" style="fill:#bcc6cd;stroke:#bcc6cd;stroke-width:.04"/>
+<rect x="40.80" y="104.96" width="5.60" height="0.44" style="fill:#86929b;stroke:#86929b;stroke-width:.04"/>
+<rect x="40.80" y="101.00" width="5.60" height="4.40" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<circle cx="45.70" cy="103.20" r="0.40" class="k w1 fk"/>
+<circle cx="44.30" cy="103.20" r="0.40" class="k w1 fk"/>
+<circle cx="42.90" cy="103.20" r="0.40" class="k w1 fk"/>
+<circle cx="41.50" cy="103.20" r="0.40" class="k w1 fk"/>
+<rect x="60.80" y="101.20" width="8.80" height="4.00" class="k w1 dash"/>
+<rect x="71.80" y="71.90" width="4.40" height="1.00" class="k w2 fk"/>
+<line x1="52.00" y1="66.00" x2="110.00" y2="66.00" style="stroke:#1683a8;stroke-width:.4;stroke-dasharray:2.2 1"/>
+</g>
+<path d="M22.00 82.60 l 26.40 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l 55.60 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>
+<path d="M22.00 83.40 l 26.40 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l 55.60 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>
+<polygon points="103.00,33.80 105.80,33.80 104.40,36.00" class="k w1 fk"/>
+<line x1="101.40" y1="36.00" x2="107.40" y2="36.00" class="k w1"/>
+<text x="106.60" y="33.40" class="t lvl" text-anchor="start">-0.10</text>
+<polygon points="103.00,57.00 105.80,57.00 104.40,59.20" class="k w1 fk"/>
+<line x1="101.40" y1="59.20" x2="107.40" y2="59.20" class="k w1"/>
+<text x="106.60" y="56.60" class="t lvl" text-anchor="start">-0.68 aspiration</text>
+<polygon points="32.60,63.80 35.40,63.80 34.00,66.00" class="k w1 fk"/>
+<line x1="31.00" y1="66.00" x2="37.00" y2="66.00" class="k w1"/>
+<text x="31.80" y="63.40" class="t lvl" text-anchor="end">-0.85 eau</text>
+<polygon points="22.60,91.80 25.40,91.80 24.00,94.00" class="k w1 fk"/>
+<line x1="21.00" y1="94.00" x2="27.00" y2="94.00" class="k w1"/>
+<text x="26.20" y="91.40" class="t lvl" text-anchor="start">-2.65 fond</text>
+<polygon points="29.40,105.80 32.20,105.80 30.80,108.00" class="k w1 fk"/>
+<line x1="27.80" y1="108.00" x2="33.80" y2="108.00" class="k w1"/>
+<text x="28.60" y="105.40" class="t lvl" text-anchor="end">-3.00</text>
+<line x1="85.20" y1="108.00" x2="84.80" y2="108.00" class="k w1"/>
+<line x1="85.20" y1="59.20" x2="84.80" y2="59.20" class="k w1"/>
+<line x1="86.00" y1="109.20" x2="86.00" y2="58.00" class="k w1"/>
+<line x1="86.90" y1="108.90" x2="85.10" y2="107.10" class="k w3"/>
+<line x1="86.90" y1="60.10" x2="85.10" y2="58.30" class="k w3"/>
+<text x="86.90" y="83.60" class="t dimt" text-anchor="middle" transform="rotate(90.00 86.90 83.60)" style="font-size:2.3px">2.32</text>
+<text x="88.40" y="92.60" class="t tiny2" text-anchor="start" style="font-size:1.9px">levée en fin</text>
+<text x="88.40" y="95.10" class="t tiny2" text-anchor="start" style="font-size:1.9px">de vidange</text>
+<text x="81.20" y="34.00" class="t tiny2 b red-t" text-anchor="middle">CT</text>
+<text x="37.20" y="78.00" class="t tiny2 b" text-anchor="middle">BASSIN</text>
+<text x="43.60" y="99.00" class="t tiny2 b" text-anchor="middle" style="font-size:2.0px">crépine</text>
+<text x="75.80" y="76.00" class="t tiny2 b" text-anchor="start">A0</text>
+<text x="74.00" y="42.20" class="t tiny2" text-anchor="middle" style="font-size:1.9px">pompe A (vue en bout)</text>
+<text x="22.00" y="126.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">Pompe au-dessus du plan d'eau : une fuite côté aspiration fait entrer de l'air, elle ne vide pas le bassin.</text>
+<text x="122.00" y="18.00" class="t cl" text-anchor="start">COUPE E-E : COMPARTIMENT CT, VUE VERS LA PORTE (NO)  1/20</text>
+<rect x="122.00" y="70.00" width="96.00" height="30.00" class="k w1 fea"/>
+<rect x="128.00" y="85.00" width="80.00" height="6.00" class="k w1 fgr"/>
+<line x1="122.00" y1="70.00" x2="133.00" y2="70.00" class="k w2"/>
+<line x1="203.00" y1="70.00" x2="218.00" y2="70.00" class="k w2"/>
+<rect x="138.00" y="39.00" width="60.00" height="38.50" class="k w1 fs"/>
+<rect x="133.00" y="39.00" width="5.00" height="46.00" class="k w3 fcc"/>
+<rect x="198.00" y="39.00" width="5.00" height="46.00" class="k w3 fcc"/>
+<rect x="133.00" y="77.50" width="70.00" height="7.50" class="k w3 fcc"/>
+<rect x="131.50" y="35.00" width="73.00" height="4.00" class="k w2 fs"/>
+<rect x="148.00" y="37.50" width="40.00" height="30.00" class="k w1 dash"/>
+<line x1="153.00" y1="65.50" x2="183.00" y2="65.50" class="k w1"/>
+<line x1="153.00" y1="64.40" x2="183.00" y2="64.40" class="k w1"/>
+<line x1="153.00" y1="63.30" x2="183.00" y2="63.30" class="k w1"/>
+<line x1="153.00" y1="62.20" x2="183.00" y2="62.20" class="k w1"/>
+<line x1="153.00" y1="43.50" x2="183.00" y2="43.50" class="k w1"/>
+<line x1="153.00" y1="42.40" x2="183.00" y2="42.40" class="k w1"/>
+<line x1="153.00" y1="41.30" x2="183.00" y2="41.30" class="k w1"/>
+<line x1="153.00" y1="40.20" x2="183.00" y2="40.20" class="k w1"/>
+<line x1="122.00" y1="72.50" x2="218.00" y2="72.50" style="stroke:#1683a8;stroke-width:.4;stroke-dasharray:2.2 1"/>
+<rect x="144.50" y="72.50" width="28.00" height="5.00" class="k w2 fcc"/>
+<rect x="146.80" y="72.00" width="2.40" height="0.50" class="k w1 fk"/>
+<rect x="166.80" y="72.00" width="2.40" height="0.50" class="k w1 fk"/>
+<rect x="145.00" y="70.75" width="28.00" height="1.75" rx="0.30" style="fill:#3c4a55;stroke:var(--ink);stroke-width:0.15"/>
+<path d="M148.00 70.75 L149.00 67.85 L155.00 67.85 L156.00 70.75 z" style="fill:#4a565e;stroke:var(--ink);stroke-width:0.10"/>
+<path d="M160.00 70.75 L161.00 67.85 L164.00 67.85 L165.00 70.75 z" style="fill:#4a565e;stroke:var(--ink);stroke-width:0.10"/>
+<rect x="143.00" y="60.75" width="3.00" height="2.55" style="fill:#4a565e;stroke:#4a565e;stroke-width:.04"/>
+<rect x="143.00" y="63.30" width="3.00" height="3.40" style="fill:#2a3339;stroke:#2a3339;stroke-width:.04"/>
+<rect x="143.00" y="66.70" width="3.00" height="2.55" style="fill:#161c20;stroke:#161c20;stroke-width:.04"/>
+<rect x="143.00" y="60.75" width="3.00" height="8.50" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<line x1="143.40" y1="62.66" x2="145.60" y2="62.66" class="k w1"/>
+<line x1="143.40" y1="64.15" x2="145.60" y2="64.15" class="k w1"/>
+<line x1="143.40" y1="65.64" x2="145.60" y2="65.64" class="k w1"/>
+<line x1="143.40" y1="67.12" x2="145.60" y2="67.12" class="k w1"/>
+<rect x="146.00" y="60.25" width="12.00" height="1.43" style="fill:#6f7d87;stroke:#6f7d87;stroke-width:.04"/>
+<rect x="146.00" y="61.67" width="12.00" height="1.90" style="fill:#c9d1d7;stroke:#c9d1d7;stroke-width:.04"/>
+<rect x="146.00" y="63.58" width="12.00" height="1.66" style="fill:#e9eef1;stroke:#e9eef1;stroke-width:.04"/>
+<rect x="146.00" y="65.24" width="12.00" height="1.90" style="fill:#aeb9c1;stroke:#aeb9c1;stroke-width:.04"/>
+<rect x="146.00" y="67.14" width="12.00" height="2.61" style="fill:#76848e;stroke:#76848e;stroke-width:.04"/>
+<rect x="146.00" y="60.25" width="12.00" height="9.50" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<line x1="146.50" y1="61.30" x2="157.50" y2="61.30" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="62.34" x2="157.50" y2="62.34" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="63.38" x2="157.50" y2="63.38" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="64.43" x2="157.50" y2="64.43" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="65.47" x2="157.50" y2="65.47" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="66.52" x2="157.50" y2="66.52" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="67.56" x2="157.50" y2="67.56" style="stroke:#5b6b76;stroke-width:0.07"/>
+<line x1="146.50" y1="68.61" x2="157.50" y2="68.61" style="stroke:#5b6b76;stroke-width:0.07"/>
+<rect x="149.50" y="58.00" width="5.00" height="2.50" rx="0.25" style="fill:#aeb9c1;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="151.00" y="63.81" width="4.50" height="2.38" style="fill:#f3f5f6;stroke:#8c98a1;stroke-width:0.07"/>
+<rect x="158.00" y="60.00" width="2.00" height="3.00" style="fill:#4a565e;stroke:#4a565e;stroke-width:.04"/>
+<rect x="158.00" y="63.00" width="2.00" height="4.00" style="fill:#2a3339;stroke:#2a3339;stroke-width:.04"/>
+<rect x="158.00" y="67.00" width="2.00" height="3.00" style="fill:#161c20;stroke:#161c20;stroke-width:.04"/>
+<rect x="158.00" y="60.00" width="2.00" height="10.00" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="160.00" y="59.00" width="5.00" height="2.28" style="fill:#8fa3b1;stroke:#8fa3b1;stroke-width:.04"/>
+<rect x="160.00" y="61.28" width="5.00" height="2.64" style="fill:#dde7ee;stroke:#dde7ee;stroke-width:.04"/>
+<rect x="160.00" y="63.92" width="5.00" height="2.88" style="fill:#c5d4de;stroke:#c5d4de;stroke-width:.04"/>
+<rect x="160.00" y="66.80" width="5.00" height="2.52" style="fill:#a9bcc9;stroke:#a9bcc9;stroke-width:.04"/>
+<rect x="160.00" y="69.32" width="5.00" height="1.68" style="fill:#7f94a3;stroke:#7f94a3;stroke-width:.04"/>
+<rect x="160.00" y="59.00" width="5.00" height="12.00" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="160.63" y="56.00" width="0.94" height="3.20" style="fill:#c9d1d6;stroke:#c9d1d6;stroke-width:.04"/>
+<rect x="161.56" y="56.00" width="1.41" height="3.20" style="fill:#fbfcfd;stroke:#fbfcfd;stroke-width:.04"/>
+<rect x="162.97" y="56.00" width="1.41" height="3.20" style="fill:#bfc8ce;stroke:#bfc8ce;stroke-width:.04"/>
+<rect x="160.63" y="56.00" width="3.75" height="3.20" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<line x1="160.63" y1="57.00" x2="164.38" y2="57.00" class="k w1"/>
+<rect x="165.00" y="59.50" width="1.52" height="11.25" style="fill:#8fa3b1;stroke:#8fa3b1;stroke-width:.04"/>
+<rect x="166.52" y="59.50" width="1.76" height="11.25" style="fill:#dde7ee;stroke:#dde7ee;stroke-width:.04"/>
+<rect x="168.28" y="59.50" width="1.92" height="11.25" style="fill:#c5d4de;stroke:#c5d4de;stroke-width:.04"/>
+<rect x="170.20" y="59.50" width="1.68" height="11.25" style="fill:#a9bcc9;stroke:#a9bcc9;stroke-width:.04"/>
+<rect x="171.88" y="59.50" width="1.12" height="11.25" style="fill:#7f94a3;stroke:#7f94a3;stroke-width:.04"/>
+<rect x="165.00" y="59.50" width="8.00" height="11.25" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="164.60" y="57.00" width="8.80" height="2.50" rx="0.40" style="fill:#7cc3dc;fill-opacity:.35;stroke:#1683a8;stroke-width:0.15"/>
+<rect x="164.40" y="58.90" width="9.20" height="0.70" style="fill:#3c4a55;stroke:var(--ink);stroke-width:0.09"/>
+<rect x="166.25" y="57.40" width="5.50" height="6.50" style="fill:none;stroke:#5b6b76;stroke-width:0.09;stroke-dasharray:0.50 0.30"/>
+<rect x="173.00" y="62.12" width="3.00" height="0.94" style="fill:#c9d1d6;stroke:#c9d1d6;stroke-width:.04"/>
+<rect x="173.00" y="63.06" width="3.00" height="1.41" style="fill:#fbfcfd;stroke:#fbfcfd;stroke-width:.04"/>
+<rect x="173.00" y="64.47" width="3.00" height="1.41" style="fill:#bfc8ce;stroke:#bfc8ce;stroke-width:.04"/>
+<rect x="173.00" y="62.12" width="3.00" height="3.75" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<rect x="174.75" y="61.75" width="1.25" height="1.35" style="fill:#4a565e;stroke:#4a565e;stroke-width:.04"/>
+<rect x="174.75" y="63.10" width="1.25" height="1.80" style="fill:#2a3339;stroke:#2a3339;stroke-width:.04"/>
+<rect x="174.75" y="64.90" width="1.25" height="1.35" style="fill:#161c20;stroke:#161c20;stroke-width:.04"/>
+<rect x="174.75" y="61.75" width="1.25" height="4.50" style="fill:none;stroke:var(--ink);stroke-width:0.15"/>
+<polyline points="176.00,64.00 194.00,64.00 194.00,99.00" style="fill:none;stroke:#3c4a55;stroke-width:3.15;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<polygon points="182.00,62.50 182.00,65.50 186.00,62.50 186.00,65.50" class="k w2 fs"/>
+<circle cx="184.00" cy="64.00" r="0.35" class="k w1 fk"/>
+<line x1="184.00" y1="62.00" x2="184.00" y2="59.40" class="k w2"/>
+<line x1="184.00" y1="59.40" x2="187.00" y2="59.40" class="red w4"/>
+<rect x="191.40" y="80.00" width="5.20" height="1.00" class="k w2 fk"/>
+<path d="M190.50 99.40 l 1.5 -1.2 l 1.6 2.0 l 1.6 -2.0 l 1.6 2.0 l 1.5 -1.2" style="fill:none;stroke:var(--ink);stroke-width:.3"/>
+<polyline points="162.50,56.00 162.50,50.00" style="fill:none;stroke:#3c4a55;stroke-width:3.15;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<rect x="160.30" y="47.80" width="4.40" height="4.40" class="k w2 fs"/>
+<circle cx="162.50" cy="50.00" r="0.60" class="k w1 fk"/>
+<polyline points="164.70,50.00 218.00,50.00" style="fill:none;stroke:#1b8a5a;stroke-width:3.15;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<polyline points="160.30,50.00 144.00,50.00 144.00,85.00" style="fill:none;stroke:#8a5a2b;stroke-width:2.50;stroke-linejoin:round;stroke-linecap:round;opacity:1.0;stroke-dasharray:2.4 .9"/>
+<polygon points="175.50,48.50 175.50,51.50 179.50,48.50 179.50,51.50" class="k w2 fs"/>
+<circle cx="177.50" cy="50.00" r="0.35" class="k w1 fk"/>
+<line x1="177.50" y1="48.00" x2="177.50" y2="45.20" class="k w2"/>
+<line x1="177.50" y1="45.20" x2="180.50" y2="45.20" class="red w4"/>
+<polygon points="150.70,48.65 150.70,51.35 154.30,48.65 154.30,51.35" class="k w2 fs"/>
+<circle cx="152.50" cy="50.00" r="0.35" class="k w1 fk"/>
+<line x1="152.50" y1="48.20" x2="152.50" y2="45.40" class="k w2"/>
+<line x1="152.50" y1="45.40" x2="155.50" y2="45.40" class="red w4"/>
+<circle cx="144.00" cy="85.00" r="1.40" class="k w2 fs"/>
+<line x1="143.00" y1="84.00" x2="145.00" y2="86.00" class="k w1"/>
+<line x1="143.00" y1="86.00" x2="145.00" y2="84.00" class="k w1"/>
+<rect x="143.10" y="77.10" width="4.80" height="0.80" class="k w2 fk"/>
+<polyline points="145.50,77.50 145.50,82.50 145.40,82.50" class="k w2"/>
+<polygon points="144.60,80.80 146.40,80.80 145.50,83.20" class="k w2 fs"/>
+<line x1="144.54" y1="83.20" x2="146.46" y2="83.20" class="k w3"/>
+<rect x="182.40" y="74.90" width="3.2" height="2.6" rx="1.0" style="fill:#f2c230;stroke:var(--ink);stroke-width:.3"/>
+<rect x="185.40" y="35.90" width="2.6" height="3.2" style="fill:#f2c230;stroke:var(--ink);stroke-width:.3"/>
+<polyline points="142.00,42.50 152.00,42.50 152.00,58.00" class="elec w3"/>
+<circle cx="142.00" cy="42.50" r="1.00" class="k w2 fs"/>
+<polygon points="209.60,32.80 212.40,32.80 211.00,35.00" class="k w1 fk"/>
+<line x1="208.00" y1="35.00" x2="214.00" y2="35.00" class="k w1"/>
+<text x="213.20" y="32.40" class="t lvl" text-anchor="start">-0.10</text>
+<polygon points="209.60,47.80 212.40,47.80 211.00,50.00" class="k w1 fk"/>
+<line x1="208.00" y1="50.00" x2="214.00" y2="50.00" class="k w1"/>
+<text x="213.20" y="47.40" class="t lvl" text-anchor="start">-0.40 té</text>
+<polygon points="209.60,61.80 212.40,61.80 211.00,64.00" class="k w1 fk"/>
+<line x1="208.00" y1="64.00" x2="214.00" y2="64.00" class="k w1"/>
+<text x="213.20" y="61.40" class="t lvl" text-anchor="start">-0.68</text>
+<polygon points="209.60,70.30 212.40,70.30 211.00,72.50" class="k w1 fk"/>
+<line x1="208.00" y1="72.50" x2="214.00" y2="72.50" class="k w1"/>
+<text x="213.20" y="69.90" class="t lvl" text-anchor="start">-0.85 eau</text>
+<polygon points="209.60,75.30 212.40,75.30 211.00,77.50" class="k w1 fk"/>
+<line x1="208.00" y1="77.50" x2="214.00" y2="77.50" class="k w1"/>
+<text x="213.20" y="74.90" class="t lvl" text-anchor="start">-0.95 fond</text>
+<line x1="138.00" y1="103.20" x2="138.00" y2="102.80" class="k w1"/>
+<line x1="198.00" y1="103.20" x2="198.00" y2="102.80" class="k w1"/>
+<line x1="136.80" y1="104.00" x2="199.20" y2="104.00" class="k w1"/>
+<line x1="137.10" y1="104.90" x2="138.90" y2="103.10" class="k w3"/>
+<line x1="197.10" y1="104.90" x2="198.90" y2="103.10" class="k w3"/>
+<text x="168.00" y="103.10" class="t dimt" text-anchor="middle" style="font-size:2.4px">1.20</text>
+<line x1="133.00" y1="108.20" x2="133.00" y2="107.80" class="k w1"/>
+<line x1="203.00" y1="108.20" x2="203.00" y2="107.80" class="k w1"/>
+<line x1="131.80" y1="109.00" x2="204.20" y2="109.00" class="k w1"/>
+<line x1="132.10" y1="109.90" x2="133.90" y2="108.10" class="k w3"/>
+<line x1="202.10" y1="109.90" x2="203.90" y2="108.10" class="k w3"/>
+<text x="168.00" y="108.10" class="t dimt" text-anchor="middle" style="font-size:2.4px">1.40</text>
+<text x="205.00" y="53.90" class="t tiny2 b" text-anchor="start" style="font-size:2.1px">tube 1 → cascade</text>
+<text x="198.20" y="99.40" class="t tiny2 b" text-anchor="start" style="font-size:2.1px">A0 ← puisard</text>
+<line x1="153.00" y1="66.90" x2="150.00" y2="58.00" class="k w1"/>
+<circle cx="153.00" cy="66.90" r="0.45" class="k w1 fk"/>
+<circle cx="150.00" cy="58.00" r="1.90" class="k w2 fw"/>
+<text x="150.00" y="58.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">1</text>
+<line x1="169.00" y1="58.00" x2="172.00" y2="44.00" class="k w1"/>
+<circle cx="169.00" cy="58.00" r="0.45" class="k w1 fk"/>
+<circle cx="172.00" cy="44.00" r="1.90" class="k w2 fw"/>
+<text x="172.00" y="44.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">2</text>
+<line x1="184.00" y1="65.50" x2="199.00" y2="46.00" class="k w1"/>
+<circle cx="184.00" cy="65.50" r="0.45" class="k w1 fk"/>
+<circle cx="199.00" cy="46.00" r="1.90" class="k w2 fw"/>
+<text x="199.00" y="46.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">3</text>
+<line x1="195.60" y1="90.00" x2="216.00" y2="90.00" class="k w1"/>
+<circle cx="195.60" cy="90.00" r="0.45" class="k w1 fk"/>
+<circle cx="216.00" cy="90.00" r="1.90" class="k w2 fw"/>
+<text x="216.00" y="90.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">4</text>
+<line x1="164.10" y1="53.00" x2="182.00" y2="46.00" class="k w1"/>
+<circle cx="164.10" cy="53.00" r="0.45" class="k w1 fk"/>
+<circle cx="182.00" cy="46.00" r="1.90" class="k w2 fw"/>
+<text x="182.00" y="46.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">5</text>
+<line x1="177.50" y1="52.00" x2="196.00" y2="40.00" class="k w1"/>
+<circle cx="177.50" cy="52.00" r="0.45" class="k w1 fk"/>
+<circle cx="196.00" cy="40.00" r="1.90" class="k w2 fw"/>
+<text x="196.00" y="40.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">6</text>
+<line x1="152.50" y1="51.80" x2="148.00" y2="40.00" class="k w1"/>
+<circle cx="152.50" cy="51.80" r="0.45" class="k w1 fk"/>
+<circle cx="148.00" cy="40.00" r="1.90" class="k w2 fw"/>
+<text x="148.00" y="40.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">7</text>
+<line x1="155.50" y1="75.00" x2="151.00" y2="92.00" class="k w1"/>
+<circle cx="155.50" cy="75.00" r="0.45" class="k w1 fk"/>
+<circle cx="151.00" cy="92.00" r="1.90" class="k w2 fw"/>
+<text x="151.00" y="92.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">8</text>
+<line x1="147.90" y1="77.70" x2="138.00" y2="92.00" class="k w1"/>
+<circle cx="147.90" cy="77.70" r="0.45" class="k w1 fk"/>
+<circle cx="138.00" cy="92.00" r="1.90" class="k w2 fw"/>
+<text x="138.00" y="92.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">9</text>
+<line x1="185.60" y1="76.20" x2="192.00" y2="92.00" class="k w1"/>
+<circle cx="185.60" cy="76.20" r="0.45" class="k w1 fk"/>
+<circle cx="192.00" cy="92.00" r="1.90" class="k w2 fw"/>
+<text x="192.00" y="92.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">10</text>
+<line x1="186.70" y1="39.10" x2="168.00" y2="34.00" class="k w1"/>
+<circle cx="186.70" cy="39.10" r="0.45" class="k w1 fk"/>
+<circle cx="168.00" cy="34.00" r="1.90" class="k w2 fw"/>
+<text x="168.00" y="34.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">11</text>
+<line x1="143.00" y1="42.50" x2="128.00" y2="40.00" class="k w1"/>
+<circle cx="143.00" cy="42.50" r="0.45" class="k w1 fk"/>
+<circle cx="128.00" cy="40.00" r="1.90" class="k w2 fw"/>
+<text x="128.00" y="40.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">12</text>
+<line x1="151.00" y1="40.50" x2="160.00" y2="36.00" class="k w1"/>
+<circle cx="151.00" cy="40.50" r="0.45" class="k w1 fk"/>
+<circle cx="160.00" cy="36.00" r="1.90" class="k w2 fw"/>
+<text x="160.00" y="36.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">13</text>
+<text x="222.00" y="18.00" class="t cl" text-anchor="start">BOÎTIER AL  1/10 (sur poteau, hors volumes)</text>
+<rect x="234.50" y="64.00" width="9.00" height="6.00" class="k w1 fhx"/>
+<rect x="224.00" y="24.00" width="30.00" height="40.00" rx="1.6" style="fill:#f4f6f7;stroke:var(--ink);stroke-width:.4"/>
+<rect x="225.40" y="25.40" width="27.20" height="37.20" rx="1.0" style="fill:#fbfcfc;stroke:#9aa6ae;stroke-width:.25"/>
+<circle cx="226.60" cy="26.60" r=".6" style="fill:#cfd7dc;stroke:var(--ink);stroke-width:.15"/>
+<circle cx="251.40" cy="26.60" r=".6" style="fill:#cfd7dc;stroke:var(--ink);stroke-width:.15"/>
+<circle cx="226.60" cy="61.40" r=".6" style="fill:#cfd7dc;stroke:var(--ink);stroke-width:.15"/>
+<circle cx="251.40" cy="61.40" r=".6" style="fill:#cfd7dc;stroke:var(--ink);stroke-width:.15"/>
+<rect x="227.00" y="29.00" width="24.00" height="9.00" class="k w1 fs"/>
+<rect x="228.00" y="30.00" width="3.2" height="7" style="fill:#d9dfe3;stroke:var(--ink);stroke-width:.15"/>
+<rect x="231.60" y="30.00" width="3.2" height="7" style="fill:#ffffff;stroke:var(--ink);stroke-width:.15"/>
+<rect x="235.20" y="30.00" width="3.2" height="7" style="fill:#d9dfe3;stroke:var(--ink);stroke-width:.15"/>
+<rect x="238.80" y="30.00" width="3.2" height="7" style="fill:#d9dfe3;stroke:var(--ink);stroke-width:.15"/>
+<rect x="242.40" y="30.00" width="3.2" height="7" style="fill:#f3e3b5;stroke:var(--ink);stroke-width:.15"/>
+<rect x="246.00" y="30.00" width="3.2" height="7" style="fill:#d9dfe3;stroke:var(--ink);stroke-width:.15"/>
+<rect x="228.00" y="40.00" width="15.60" height="12.00" style="fill:#fff7d6;stroke:#9aa6ae;stroke-width:.2"/>
+<path d="M231.40 42.00 l 2.4 4.2 l -4.8 0 z" style="fill:#ffd94d;stroke:#1f272d;stroke-width:.2"/>
+<line x1="235.00" y1="43.00" x2="242.40" y2="43.00" class="k w1"/>
+<line x1="235.00" y1="44.90" x2="242.40" y2="44.90" class="k w1"/>
+<line x1="235.00" y1="46.80" x2="242.40" y2="46.80" class="k w1"/>
+<line x1="235.00" y1="48.70" x2="242.40" y2="48.70" class="k w1"/>
+<rect x="244.50" y="41.00" width="5.6" height="8" rx=".6" style="fill:#1f272d;stroke:var(--ink);stroke-width:.2"/>
+<rect x="245.30" y="41.80" width="4" height="6.4" rx=".4" style="fill:#d63031"/>
+<circle cx="247.30" cy="54.00" r="1.5" style="fill:#2ecc71;stroke:var(--ink);stroke-width:.2"/>
+<rect x="229.50" y="64.00" width="4" height="2.4" style="fill:#9aa6ae;stroke:var(--ink);stroke-width:.2"/>
+<rect x="237.00" y="64.00" width="4" height="2.4" style="fill:#9aa6ae;stroke:var(--ink);stroke-width:.2"/>
+<rect x="244.50" y="64.00" width="4" height="2.4" style="fill:#9aa6ae;stroke:var(--ink);stroke-width:.2"/>
+<path d="M231.50 66.40 q 0 6 -6 9" style="fill:none;stroke:#5b6b76;stroke-width:1.2;stroke-linecap:round"/>
+<path d="M239.00 66.40 q 0 6 6 9" style="fill:none;stroke:#3c4a55;stroke-width:1.2;stroke-linecap:round"/>
+<path d="M246.50 66.40 q 0 5 8 6" style="fill:none;stroke:#7b3fb0;stroke-width:.9;stroke-linecap:round"/>
+<polyline points="238.00,33.50 262.00,26.00 264.00,26.00" style="fill:none;stroke:var(--ink);stroke-width:.18"/>
+<circle cx="238.00" cy="33.50" r="0.45" class="k w1 fk"/>
+<text x="265.00" y="26.80" class="t tiny2" text-anchor="start" style="font-size:2.0px">I0, DDR 30 mA, disjoncteurs, KM1, horloge</text>
+<polyline points="249.50,43.00 262.00,32.60 264.00,32.60" style="fill:none;stroke:var(--ink);stroke-width:.18"/>
+<circle cx="249.50" cy="43.00" r="0.45" class="k w1 fk"/>
+<text x="265.00" y="33.40" class="t tiny2" text-anchor="start" style="font-size:2.0px">interrupteur marche / arrêt</text>
+<polyline points="248.80,54.00 262.00,39.20 264.00,39.20" style="fill:none;stroke:var(--ink);stroke-width:.18"/>
+<circle cx="248.80" cy="54.00" r="0.45" class="k w1 fk"/>
+<text x="265.00" y="40.00" class="t tiny2" text-anchor="start" style="font-size:2.0px">voyant de marche de la pompe</text>
+<polyline points="234.50,48.80 262.00,45.80 264.00,45.80" style="fill:none;stroke:var(--ink);stroke-width:.18"/>
+<circle cx="234.50" cy="48.80" r="0.45" class="k w1 fk"/>
+<text x="265.00" y="46.60" class="t tiny2" text-anchor="start" style="font-size:2.0px">transfo 12 V (projecteurs, commande)</text>
+<polyline points="231.50,65.20 262.00,52.40 264.00,52.40" style="fill:none;stroke:var(--ink);stroke-width:.18"/>
+<circle cx="231.50" cy="65.20" r="0.45" class="k w1 fk"/>
+<text x="265.00" y="53.20" class="t tiny2" text-anchor="start" style="font-size:2.0px">entrée 230 V depuis le TGBT (3G2.5)</text>
+<polyline points="244.00,74.00 262.00,59.00 264.00,59.00" style="fill:none;stroke:var(--ink);stroke-width:.18"/>
+<circle cx="244.00" cy="74.00" r="0.45" class="k w1 fk"/>
+<text x="265.00" y="59.80" class="t tiny2" text-anchor="start" style="font-size:2.0px">230 V → pompe A (3G2.5) + 12 V → CT</text>
+<text x="265.00" y="66.40" class="t tiny2 b" text-anchor="start" style="font-size:2.1px">IP65, fermé à clé, à 3.60 m du bassin</text>
+<text x="222.00" y="82.00" class="t cl" text-anchor="start">REPÈRES DE LA COUPE E-E</text>
+<circle cx="224.00" cy="87.20" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="88.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">1</text>
+<text x="227.00" y="88.00" class="t tiny2" text-anchor="start" style="font-size:2.05px">Pompe A 0,5 CV 230 V, auto-amorçante, classe I</text>
+<circle cx="224.00" cy="90.95" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="91.75" class="t tiny b" text-anchor="middle" style="font-size:1.9px">2</text>
+<text x="227.00" y="91.75" class="t tiny2" text-anchor="start" style="font-size:2.05px">Préfiltre : panier sous couvercle transparent</text>
+<circle cx="224.00" cy="94.70" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="95.50" class="t tiny b" text-anchor="middle" style="font-size:1.9px">3</text>
+<text x="227.00" y="95.50" class="t tiny2" text-anchor="start" style="font-size:2.05px">Vanne d'isolement VA (aspiration)</text>
+<circle cx="224.00" cy="98.45" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="99.25" class="t tiny b" text-anchor="middle" style="font-size:1.9px">4</text>
+<text x="227.00" y="99.25" class="t tiny2" text-anchor="start" style="font-size:2.05px">Aspiration A0 Ø63 depuis le puisard (-2.88)</text>
+<circle cx="224.00" cy="102.20" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="103.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">5</text>
+<text x="227.00" y="103.00" class="t tiny2" text-anchor="start" style="font-size:2.05px">Refoulement de la pompe → té</text>
+<circle cx="224.00" cy="105.95" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="106.75" class="t tiny b" text-anchor="middle" style="font-size:1.9px">6</text>
+<text x="227.00" y="106.75" class="t tiny2" text-anchor="start" style="font-size:2.05px">V1 → tube 1 → cascade</text>
+<circle cx="224.00" cy="109.70" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="110.50" class="t tiny b" text-anchor="middle" style="font-size:1.9px">7</text>
+<text x="227.00" y="110.50" class="t tiny2" text-anchor="start" style="font-size:2.05px">V2 → tube 2 → jardin (sous le fond)</text>
+<circle cx="224.00" cy="113.45" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="114.25" class="t tiny b" text-anchor="middle" style="font-size:1.9px">8</text>
+<text x="227.00" y="114.25" class="t tiny2" text-anchor="start" style="font-size:2.05px">Socle BA + plots antivibratiles</text>
+<circle cx="224.00" cy="117.20" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="118.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">9</text>
+<text x="227.00" y="118.00" class="t tiny2" text-anchor="start" style="font-size:2.05px">Siphon de sol + clapet → tube 2</text>
+<circle cx="224.00" cy="120.95" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="121.75" class="t tiny b" text-anchor="middle" style="font-size:1.9px">10</text>
+<text x="227.00" y="121.75" class="t tiny2" text-anchor="start" style="font-size:2.05px">Flotteur : de l'eau au sol coupe la pompe</text>
+<circle cx="224.00" cy="124.70" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="125.50" class="t tiny b" text-anchor="middle" style="font-size:1.9px">11</text>
+<text x="227.00" y="125.50" class="t tiny2" text-anchor="start" style="font-size:2.05px">Contact de porte : porte ouverte = pompe coupée</text>
+<circle cx="224.00" cy="128.45" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="129.25" class="t tiny b" text-anchor="middle" style="font-size:1.9px">12</text>
+<text x="227.00" y="129.25" class="t tiny2" text-anchor="start" style="font-size:2.05px">Câble 230 V 3G2,5 depuis AL, PE relié</text>
+<circle cx="224.00" cy="132.20" r="1.70" class="k w1 fw"/>
+<text x="224.00" y="133.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">13</text>
+<text x="227.00" y="133.00" class="t tiny2" text-anchor="start" style="font-size:2.05px">Porte basse à clé, grilles d'aération haute et basse</text>
+<text x="22.00" y="140.00" class="t cl" text-anchor="start">POMPE A : POMPE DE PISCINE AUTO-AMORÇANTE 0.5 CV 230 V AVEC PRÉFILTRE  1/10</text>
+<rect x="34.00" y="184.50" width="56.00" height="3.50" rx="0.60" style="fill:#3c4a55;stroke:var(--ink);stroke-width:0.30"/>
+<path d="M40.00 184.50 L42.00 178.70 L54.00 178.70 L56.00 184.50 z" style="fill:#4a565e;stroke:var(--ink);stroke-width:0.21"/>
+<path d="M64.00 184.50 L66.00 178.70 L72.00 178.70 L74.00 184.50 z" style="fill:#4a565e;stroke:var(--ink);stroke-width:0.21"/>
+<rect x="30.00" y="164.50" width="6.00" height="5.10" style="fill:#4a565e;stroke:#4a565e;stroke-width:.04"/>
+<rect x="30.00" y="169.60" width="6.00" height="6.80" style="fill:#2a3339;stroke:#2a3339;stroke-width:.04"/>
+<rect x="30.00" y="176.40" width="6.00" height="5.10" style="fill:#161c20;stroke:#161c20;stroke-width:.04"/>
+<rect x="30.00" y="164.50" width="6.00" height="17.00" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<line x1="30.80" y1="168.32" x2="35.20" y2="168.32" class="k w1"/>
+<line x1="30.80" y1="171.30" x2="35.20" y2="171.30" class="k w1"/>
+<line x1="30.80" y1="174.28" x2="35.20" y2="174.28" class="k w1"/>
+<line x1="30.80" y1="177.25" x2="35.20" y2="177.25" class="k w1"/>
+<rect x="36.00" y="163.50" width="24.00" height="2.85" style="fill:#6f7d87;stroke:#6f7d87;stroke-width:.04"/>
+<rect x="36.00" y="166.35" width="24.00" height="3.80" style="fill:#c9d1d7;stroke:#c9d1d7;stroke-width:.04"/>
+<rect x="36.00" y="170.15" width="24.00" height="3.32" style="fill:#e9eef1;stroke:#e9eef1;stroke-width:.04"/>
+<rect x="36.00" y="173.47" width="24.00" height="3.80" style="fill:#aeb9c1;stroke:#aeb9c1;stroke-width:.04"/>
+<rect x="36.00" y="177.28" width="24.00" height="5.23" style="fill:#76848e;stroke:#76848e;stroke-width:.04"/>
+<rect x="36.00" y="163.50" width="24.00" height="19.00" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<line x1="37.00" y1="165.59" x2="59.00" y2="165.59" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="167.68" x2="59.00" y2="167.68" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="169.77" x2="59.00" y2="169.77" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="171.86" x2="59.00" y2="171.86" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="173.95" x2="59.00" y2="173.95" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="176.04" x2="59.00" y2="176.04" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="178.13" x2="59.00" y2="178.13" style="stroke:#5b6b76;stroke-width:0.15"/>
+<line x1="37.00" y1="180.22" x2="59.00" y2="180.22" style="stroke:#5b6b76;stroke-width:0.15"/>
+<rect x="43.00" y="159.00" width="10.00" height="5.00" rx="0.50" style="fill:#aeb9c1;stroke:var(--ink);stroke-width:0.30"/>
+<rect x="46.00" y="170.62" width="9.00" height="4.75" style="fill:#f3f5f6;stroke:#8c98a1;stroke-width:0.15"/>
+<rect x="60.00" y="163.00" width="4.00" height="6.00" style="fill:#4a565e;stroke:#4a565e;stroke-width:.04"/>
+<rect x="60.00" y="169.00" width="4.00" height="8.00" style="fill:#2a3339;stroke:#2a3339;stroke-width:.04"/>
+<rect x="60.00" y="177.00" width="4.00" height="6.00" style="fill:#161c20;stroke:#161c20;stroke-width:.04"/>
+<rect x="60.00" y="163.00" width="4.00" height="20.00" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<rect x="64.00" y="161.00" width="10.00" height="4.56" style="fill:#8fa3b1;stroke:#8fa3b1;stroke-width:.04"/>
+<rect x="64.00" y="165.56" width="10.00" height="5.28" style="fill:#dde7ee;stroke:#dde7ee;stroke-width:.04"/>
+<rect x="64.00" y="170.84" width="10.00" height="5.76" style="fill:#c5d4de;stroke:#c5d4de;stroke-width:.04"/>
+<rect x="64.00" y="176.60" width="10.00" height="5.04" style="fill:#a9bcc9;stroke:#a9bcc9;stroke-width:.04"/>
+<rect x="64.00" y="181.64" width="10.00" height="3.36" style="fill:#7f94a3;stroke:#7f94a3;stroke-width:.04"/>
+<rect x="64.00" y="161.00" width="10.00" height="24.00" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<rect x="65.25" y="155.00" width="1.88" height="6.20" style="fill:#c9d1d6;stroke:#c9d1d6;stroke-width:.04"/>
+<rect x="67.12" y="155.00" width="2.81" height="6.20" style="fill:#fbfcfd;stroke:#fbfcfd;stroke-width:.04"/>
+<rect x="69.94" y="155.00" width="2.81" height="6.20" style="fill:#bfc8ce;stroke:#bfc8ce;stroke-width:.04"/>
+<rect x="65.25" y="155.00" width="7.50" height="6.20" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<line x1="65.25" y1="157.00" x2="72.75" y2="157.00" class="k w1"/>
+<rect x="74.00" y="162.00" width="3.04" height="22.50" style="fill:#8fa3b1;stroke:#8fa3b1;stroke-width:.04"/>
+<rect x="77.04" y="162.00" width="3.52" height="22.50" style="fill:#dde7ee;stroke:#dde7ee;stroke-width:.04"/>
+<rect x="80.56" y="162.00" width="3.84" height="22.50" style="fill:#c5d4de;stroke:#c5d4de;stroke-width:.04"/>
+<rect x="84.40" y="162.00" width="3.36" height="22.50" style="fill:#a9bcc9;stroke:#a9bcc9;stroke-width:.04"/>
+<rect x="87.76" y="162.00" width="2.24" height="22.50" style="fill:#7f94a3;stroke:#7f94a3;stroke-width:.04"/>
+<rect x="74.00" y="162.00" width="16.00" height="22.50" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<rect x="73.20" y="157.00" width="17.60" height="5.00" rx="0.80" style="fill:#7cc3dc;fill-opacity:.35;stroke:#1683a8;stroke-width:0.30"/>
+<rect x="72.80" y="160.80" width="18.40" height="1.40" style="fill:#3c4a55;stroke:var(--ink);stroke-width:0.18"/>
+<rect x="76.50" y="157.80" width="11.00" height="13.00" style="fill:none;stroke:#5b6b76;stroke-width:0.18;stroke-dasharray:1.00 0.60"/>
+<rect x="90.00" y="167.25" width="6.00" height="1.88" style="fill:#c9d1d6;stroke:#c9d1d6;stroke-width:.04"/>
+<rect x="90.00" y="169.12" width="6.00" height="2.81" style="fill:#fbfcfd;stroke:#fbfcfd;stroke-width:.04"/>
+<rect x="90.00" y="171.94" width="6.00" height="2.81" style="fill:#bfc8ce;stroke:#bfc8ce;stroke-width:.04"/>
+<rect x="90.00" y="167.25" width="6.00" height="7.50" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<rect x="93.50" y="166.50" width="2.50" height="2.70" style="fill:#4a565e;stroke:#4a565e;stroke-width:.04"/>
+<rect x="93.50" y="169.20" width="2.50" height="3.60" style="fill:#2a3339;stroke:#2a3339;stroke-width:.04"/>
+<rect x="93.50" y="172.80" width="2.50" height="2.70" style="fill:#161c20;stroke:#161c20;stroke-width:.04"/>
+<rect x="93.50" y="166.50" width="2.50" height="9.00" style="fill:none;stroke:var(--ink);stroke-width:0.3"/>
+<line x1="30.00" y1="192.20" x2="30.00" y2="191.80" class="k w1"/>
+<line x1="96.00" y1="192.20" x2="96.00" y2="191.80" class="k w1"/>
+<line x1="28.80" y1="193.00" x2="97.20" y2="193.00" class="k w1"/>
+<line x1="29.10" y1="193.90" x2="30.90" y2="192.10" class="k w3"/>
+<line x1="95.10" y1="193.90" x2="96.90" y2="192.10" class="k w3"/>
+<text x="63.00" y="192.10" class="t dimt" text-anchor="middle" style="font-size:2.4px">≈ 0.66</text>
+<line x1="101.20" y1="188.00" x2="100.80" y2="188.00" class="k w1"/>
+<line x1="101.20" y1="157.00" x2="100.80" y2="157.00" class="k w1"/>
+<line x1="102.00" y1="189.20" x2="102.00" y2="155.80" class="k w1"/>
+<line x1="102.90" y1="188.90" x2="101.10" y2="187.10" class="k w3"/>
+<line x1="102.90" y1="157.90" x2="101.10" y2="156.10" class="k w3"/>
+<text x="102.90" y="172.50" class="t dimt" text-anchor="middle" transform="rotate(90.00 102.90 172.50)" style="font-size:2.4px">≈ 0.31</text>
+<line x1="107.20" y1="188.00" x2="106.80" y2="188.00" class="k w1"/>
+<line x1="107.20" y1="171.00" x2="106.80" y2="171.00" class="k w1"/>
+<line x1="108.00" y1="189.20" x2="108.00" y2="169.80" class="k w1"/>
+<line x1="108.90" y1="188.90" x2="107.10" y2="187.10" class="k w3"/>
+<line x1="108.90" y1="171.90" x2="107.10" y2="170.10" class="k w3"/>
+<text x="108.90" y="179.50" class="t dimt" text-anchor="middle" transform="rotate(90.00 108.90 179.50)" style="font-size:2.2px">0.17</text>
+<line x1="33.00" y1="173.00" x2="26.00" y2="152.00" class="k w1"/>
+<circle cx="33.00" cy="173.00" r="0.45" class="k w1 fk"/>
+<circle cx="26.00" cy="152.00" r="1.90" class="k w2 fw"/>
+<text x="26.00" y="152.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">1</text>
+<line x1="50.00" y1="176.80" x2="44.00" y2="150.00" class="k w1"/>
+<circle cx="50.00" cy="176.80" r="0.45" class="k w1 fk"/>
+<circle cx="44.00" cy="150.00" r="1.90" class="k w2 fw"/>
+<text x="44.00" y="150.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">2</text>
+<line x1="48.00" y1="159.00" x2="52.00" y2="146.00" class="k w1"/>
+<circle cx="48.00" cy="159.00" r="0.45" class="k w1 fk"/>
+<circle cx="52.00" cy="146.00" r="1.90" class="k w2 fw"/>
+<text x="52.00" y="146.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">3</text>
+<line x1="69.00" y1="179.00" x2="68.00" y2="148.00" class="k w1"/>
+<circle cx="69.00" cy="179.00" r="0.45" class="k w1 fk"/>
+<circle cx="68.00" cy="148.00" r="1.90" class="k w2 fw"/>
+<text x="68.00" y="148.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">4</text>
+<line x1="69.00" y1="155.00" x2="73.00" y2="146.00" class="k w1"/>
+<circle cx="69.00" cy="155.00" r="0.45" class="k w1 fk"/>
+<circle cx="73.00" cy="146.00" r="1.90" class="k w2 fw"/>
+<text x="73.00" y="146.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">5</text>
+<line x1="82.00" y1="159.00" x2="84.00" y2="148.00" class="k w1"/>
+<circle cx="82.00" cy="159.00" r="0.45" class="k w1 fk"/>
+<circle cx="84.00" cy="148.00" r="1.90" class="k w2 fw"/>
+<text x="84.00" y="148.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">6</text>
+<line x1="82.00" y1="173.00" x2="100.00" y2="160.00" class="k w1"/>
+<circle cx="82.00" cy="173.00" r="0.45" class="k w1 fk"/>
+<circle cx="100.00" cy="160.00" r="1.90" class="k w2 fw"/>
+<text x="100.00" y="160.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">7</text>
+<line x1="92.00" y1="171.00" x2="97.00" y2="182.00" class="k w1"/>
+<circle cx="92.00" cy="171.00" r="0.45" class="k w1 fk"/>
+<circle cx="97.00" cy="182.00" r="1.90" class="k w2 fw"/>
+<text x="97.00" y="182.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">8</text>
+<line x1="78.00" y1="186.20" x2="60.00" y2="196.00" class="k w1"/>
+<circle cx="78.00" cy="186.20" r="0.45" class="k w1 fk"/>
+<circle cx="60.00" cy="196.00" r="1.90" class="k w2 fw"/>
+<text x="60.00" y="196.80" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">9</text>
+<circle cx="112.00" cy="151.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="152.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">1</text>
+<text x="115.00" y="152.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">ventilateur et capot du moteur</text>
+<circle cx="112.00" cy="155.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="156.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">2</text>
+<text x="115.00" y="156.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">moteur 230 V mono, condensateur, protection thermique</text>
+<circle cx="112.00" cy="159.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="160.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">3</text>
+<text x="115.00" y="160.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">boîte à bornes : câble 3G2,5 depuis AL (PE)</text>
+<circle cx="112.00" cy="163.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="164.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">4</text>
+<text x="115.00" y="164.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">corps de pompe (volute) et turbine</text>
+<circle cx="112.00" cy="167.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="168.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">5</text>
+<text x="115.00" y="168.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">refoulement Ø63 vers le té</text>
+<circle cx="112.00" cy="171.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="172.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">6</text>
+<text x="115.00" y="172.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">couvercle transparent à bague de serrage</text>
+<circle cx="112.00" cy="175.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="176.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">7</text>
+<text x="115.00" y="176.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">panier du préfiltre : arrête feuilles et cheveux</text>
+<circle cx="112.00" cy="179.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="180.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">8</text>
+<text x="115.00" y="180.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">aspiration Ø63 + raccord union (vers VA)</text>
+<circle cx="112.00" cy="183.20" r="1.70" class="k w1 fw"/>
+<text x="112.00" y="184.00" class="t tiny b" text-anchor="middle" style="font-size:1.9px">9</text>
+<text x="115.00" y="184.00" class="t tiny2" text-anchor="start" style="font-size:2.15px">socle et pattes de fixation (plots antivibratiles)</text>
+<text x="206.00" y="142.00" class="t cl" text-anchor="start">POMPE 24 V AU PUISARD (v2.4) OU POMPE A (v2.5)</text>
+<rect x="206.00" y="144.00" width="106.00" height="35.20" class="k w2 fs"/>
+<rect x="206.00" y="144.00" width="106.00" height="4.40" class="k w2 fh"/>
+<line x1="236.00" y1="144.00" x2="236.00" y2="179.20" class="k w1"/>
+<line x1="273.00" y1="144.00" x2="273.00" y2="179.20" class="k w1"/>
+<line x1="206.00" y1="148.40" x2="312.00" y2="148.40" class="k w1"/>
+<line x1="206.00" y1="152.80" x2="312.00" y2="152.80" class="k w1"/>
+<line x1="206.00" y1="157.20" x2="312.00" y2="157.20" class="k w1"/>
+<line x1="206.00" y1="161.60" x2="312.00" y2="161.60" class="k w1"/>
+<line x1="206.00" y1="166.00" x2="312.00" y2="166.00" class="k w1"/>
+<line x1="206.00" y1="170.40" x2="312.00" y2="170.40" class="k w1"/>
+<line x1="206.00" y1="174.80" x2="312.00" y2="174.80" class="k w1"/>
+<text x="207.20" y="147.05" class="t cb" text-anchor="start" style="font-size:2.1px"></text>
+<text x="237.20" y="147.05" class="t cb" text-anchor="start" style="font-size:2.1px">v2.4.1</text>
+<text x="274.20" y="147.05" class="t cb" text-anchor="start" style="font-size:2.1px">v2.5.0 (retenue)</text>
+<text x="207.20" y="151.45" class="t cs" text-anchor="start" style="font-size:2.1px">Place</text>
+<text x="237.20" y="151.45" class="t cs" text-anchor="start" style="font-size:2.1px">couchée au fond, sous la cage</text>
+<text x="274.20" y="151.45" class="t cs" text-anchor="start" style="font-size:2.1px">au sec, dans CT fermé à clé</text>
+<text x="207.20" y="155.85" class="t cs" text-anchor="start" style="font-size:2.1px">Tension</text>
+<text x="237.20" y="155.85" class="t cs" text-anchor="start" style="font-size:2.1px">24 V CC (TBTS)</text>
+<text x="274.20" y="155.85" class="t cs" text-anchor="start" style="font-size:2.1px">230 V mono, classe I, DDR 30 mA</text>
+<text x="207.20" y="160.25" class="t cs" text-anchor="start" style="font-size:2.1px">Dans l'eau</text>
+<text x="237.20" y="160.25" class="t cs" text-anchor="start" style="font-size:2.1px">pompe et câble</text>
+<text x="274.20" y="160.25" class="t cs" text-anchor="start" style="font-size:2.1px">rien (projecteurs 12 V seulement)</text>
+<text x="207.20" y="164.65" class="t cs" text-anchor="start" style="font-size:2.1px">Entretien</text>
+<text x="237.20" y="164.65" class="t cs" text-anchor="start" style="font-size:2.1px">sortir la pompe à la perche</text>
+<text x="274.20" y="164.65" class="t cs" text-anchor="start" style="font-size:2.1px">ouvrir le couvercle, vider le panier</text>
+<text x="207.20" y="169.05" class="t cs" text-anchor="start" style="font-size:2.1px">Bruit</text>
+<text x="237.20" y="169.05" class="t cs" text-anchor="start" style="font-size:2.1px">aucun (sous l'eau)</text>
+<text x="274.20" y="169.05" class="t cs" text-anchor="start" style="font-size:2.1px">léger ronronnement, CT en pierre</text>
+<text x="207.20" y="173.45" class="t cs" text-anchor="start" style="font-size:2.1px">Coût pompe et alimentation</text>
+<text x="237.20" y="173.45" class="t cs" text-anchor="start" style="font-size:2.1px">9 400 MAD HT</text>
+<text x="274.20" y="173.45" class="t cs" text-anchor="start" style="font-size:2.1px">5 100 MAD HT</text>
+<text x="207.20" y="177.85" class="t cs" text-anchor="start" style="font-size:2.1px">Électricité par an</text>
+<text x="237.20" y="177.85" class="t cs" text-anchor="start" style="font-size:2.1px">≈ 340 MAD</text>
+<text x="274.20" y="177.85" class="t cs" text-anchor="start" style="font-size:2.1px">≈ 1 400 MAD</text>
+<text x="22.00" y="212.00" class="t cl" text-anchor="start">CARACTÉRISTIQUES EXIGÉES DE LA POMPE A</text>
+<rect x="22.00" y="214.00" width="288.00" height="39.60" class="k w2 fs"/>
+<rect x="22.00" y="214.00" width="288.00" height="4.40" class="k w2 fh"/>
+<line x1="56.00" y1="214.00" x2="56.00" y2="253.60" class="k w1"/>
+<line x1="22.00" y1="218.40" x2="310.00" y2="218.40" class="k w1"/>
+<line x1="22.00" y1="222.80" x2="310.00" y2="222.80" class="k w1"/>
+<line x1="22.00" y1="227.20" x2="310.00" y2="227.20" class="k w1"/>
+<line x1="22.00" y1="231.60" x2="310.00" y2="231.60" class="k w1"/>
+<line x1="22.00" y1="236.00" x2="310.00" y2="236.00" class="k w1"/>
+<line x1="22.00" y1="240.40" x2="310.00" y2="240.40" class="k w1"/>
+<line x1="22.00" y1="244.80" x2="310.00" y2="244.80" class="k w1"/>
+<line x1="22.00" y1="249.20" x2="310.00" y2="249.20" class="k w1"/>
+<text x="23.20" y="217.05" class="t cb" text-anchor="start" style="font-size:2.2px">Critère</text>
+<text x="57.20" y="217.05" class="t cb" text-anchor="start" style="font-size:2.2px">Exigence</text>
+<text x="23.20" y="221.45" class="t cs" text-anchor="start" style="font-size:2.2px">Type</text>
+<text x="57.20" y="221.45" class="t cs" text-anchor="start" style="font-size:2.2px">pompe de piscine centrifuge auto-amorçante avec préfiltre intégré (panier, couvercle transparent), 0.5 CV (P2 ≈ 0.37 kW)</text>
+<text x="23.20" y="225.85" class="t cs" text-anchor="start" style="font-size:2.2px">Alimentation</text>
+<text x="57.20" y="225.85" class="t cs" text-anchor="start" style="font-size:2.2px">230 V monophasé, classe I (PE relié), IPX5, protection thermique intégrée ; P1 ≤ 550 W, 2.8 A</text>
+<text x="23.20" y="230.25" class="t cs" text-anchor="start" style="font-size:2.2px">Points de fonctionnement</text>
+<text x="57.20" y="230.25" class="t cs" text-anchor="start" style="font-size:2.2px">≥ 9 m³/h à 2 mCE (cascade, V1 règle le débit) et ≥ 6 m³/h à 5 mCE (fin de vidange)</text>
+<text x="23.20" y="234.65" class="t cs" text-anchor="start" style="font-size:2.2px">Auto-amorçage</text>
+<text x="57.20" y="234.65" class="t cs" text-anchor="start" style="font-size:2.2px">≥ 3 m : hauteur d'aspiration en fin de vidange 2.62 m pertes comprises ; NPSH disponible 7.4 m</text>
+<text x="23.20" y="239.05" class="t cs" text-anchor="start" style="font-size:2.2px">Raccords</text>
+<text x="57.20" y="239.05" class="t cs" text-anchor="start" style="font-size:2.2px">aspiration et refoulement Ø63 à coller ou raccords union Ø63 ; manchons souples des deux côtés</text>
+<text x="23.20" y="243.45" class="t cs" text-anchor="start" style="font-size:2.2px">Encombrement</text>
+<text x="57.20" y="243.45" class="t cs" text-anchor="start" style="font-size:2.2px">≈ 0.66 × 0.25 × 0.33 m : entre dans CT (1.20 × 0.80 intérieur) avec VA et 10 cm devant le ventilateur</text>
+<text x="23.20" y="247.85" class="t cs" text-anchor="start" style="font-size:2.2px">Bruit</text>
+<text x="57.20" y="247.85" class="t cs" text-anchor="start" style="font-size:2.2px">≤ 60 dB(A) à 1 m ; posée sur plots antivibratiles, porte de CT fermée, marche de jour à l'horloge</text>
+<text x="23.20" y="252.25" class="t cs" text-anchor="start" style="font-size:2.2px">Consommation</text>
+<text x="57.20" y="252.25" class="t cs" text-anchor="start" style="font-size:2.2px">≈ 452 W en cascade (V1 réglée), 2 383 h/an : ≈ 1 077 kWh, 1 400 MAD/an</text>
+<text x="22.00" y="260.00" class="t cl red-t" text-anchor="start">À SAVOIR</text>
+<text x="22.00" y="266.00" class="t tiny2" text-anchor="start" style="font-size:2.3px">La pompe ne va jamais dans l'eau. Dans le compartiment CT (volume 1), elle est admise parce que CT n'est accessible qu'avec une clé</text>
+<text x="22.00" y="270.50" class="t tiny2" text-anchor="start" style="font-size:2.3px">et que l'ouverture de la porte coupe tous les conducteurs actifs (contact de porte → KM1 dans AL), avec DDR 30 mA et liaison équipotentielle.</text>
+<text x="22.00" y="275.00" class="t tiny2" text-anchor="start" style="font-size:2.3px">Conformité non vérifiée : un électricien qualifié valide ce concept (NF C 15-100 section 702 / CEI 60364-7-702) avant l'achat.</text>
+<rect x="14.00" y="9.00" width="397.00" height="279.00" class="k w4"/>
+<line x1="315.00" y1="9.00" x2="315.00" y2="288.00" class="k w4"/>
+<text x="363.00" y="17.00" class="t cb" text-anchor="middle" style="font-size:4.2px">ROYAUME DU MAROC</text>
+<text x="363.00" y="23.00" class="t ar" text-anchor="middle" style="font-size:4.6px">المملكة المغربية</text>
+<text x="363.00" y="29.00" class="t cs" text-anchor="middle">Province de Tanger-Assilah</text>
+<text x="363.00" y="33.50" class="t cs" text-anchor="middle">Commune Sahel Chamali</text>
+<line x1="315.00" y1="37.00" x2="411.00" y2="37.00" class="k w2"/>
+<text x="318.00" y="43.00" class="t cl" text-anchor="start">PROJET</text>
+<text x="363.00" y="49.00" class="t cb" text-anchor="middle" style="font-size:3.6px">CONSTRUCTION D'UNE PISCINE</text>
+<text x="363.00" y="54.00" class="t cb" text-anchor="middle" style="font-size:3.6px">ET AMÉNAGEMENT DES ABORDS</text>
+<text x="363.00" y="59.00" class="t cs" text-anchor="middle">Variante C : pompe au compartiment CT, deux tubes</text>
+<line x1="315.00" y1="63.00" x2="411.00" y2="63.00" class="k w2"/>
+<text x="318.00" y="69.00" class="t cl" text-anchor="start">SITUATION</text>
+<text x="318.00" y="75.00" class="t cs" text-anchor="start">Douar Ghanem - Terrain dit « Gharsa Foquiya »</text>
+<text x="318.00" y="80.00" class="t cs" text-anchor="start">Superficie : 1551 m² (plan topographique)</text>
+<line x1="315.00" y1="84.00" x2="411.00" y2="84.00" class="k w2"/>
+<text x="318.00" y="90.00" class="t cl" text-anchor="start">MAÎTRE D'OUVRAGE</text>
+<text x="318.00" y="96.00" class="t cs" text-anchor="start">Le propriétaire</text>
+<line x1="315.00" y1="100.00" x2="411.00" y2="100.00" class="k w2"/>
+<text x="318.00" y="106.00" class="t cl" text-anchor="start">CONCEPTION</text>
+<text x="318.00" y="112.50" class="t cb" text-anchor="start" style="font-size:3.8px">AbodyStudio Limited</text>
+<text x="318.00" y="118.00" class="t cs" text-anchor="start">abodystudio.com - Support@abodystudio.com</text>
+<text x="318.00" y="122.50" class="t cs" text-anchor="start">WhatsApp +212 663 033 383</text>
+<line x1="315.00" y1="127.00" x2="411.00" y2="127.00" class="k w2"/>
+<text x="318.00" y="133.00" class="t cl" text-anchor="start">ENTREPRISE (EXÉCUTION)</text>
+<text x="318.00" y="139.50" class="t cb" text-anchor="start" style="font-size:3.8px">ABOUDI BTP Group</text>
+<text x="318.00" y="145.00" class="t cs" text-anchor="start">SARL - RC 168595 Tanger - ICE 003823697000094</text>
+<text x="318.00" y="149.50" class="t cs" text-anchor="start">Tél. +212 717 783 570 / +212 663 033 383</text>
+<line x1="315.00" y1="153.00" x2="411.00" y2="153.00" class="k w2"/>
+<text x="318.00" y="158.50" class="t cl" text-anchor="start">VISA BET / ARCHITECTE</text>
+<rect x="318.00" y="161.00" width="90.00" height="18.00" class="k w1 dash"/>
+<text x="363.00" y="171.50" class="t cs mute" text-anchor="middle">cachet et signature</text>
+<line x1="315.00" y1="233.00" x2="411.00" y2="233.00" class="k w3"/>
+<text x="318.00" y="239.00" class="t cl" text-anchor="start">PLAN</text>
+<text x="363.00" y="246.00" class="t ct" text-anchor="middle">POMPE DE PISCINE ET</text>
+<text x="363.00" y="252.50" class="t ct" text-anchor="middle">COMPARTIMENT CT</text>
+<text x="363.00" y="258.00" class="t cs mute" text-anchor="middle">Coupe D-D, coupe E-E du compartiment, pompe, boîtier AL, exigences</text>
+<line x1="315.00" y1="262.00" x2="411.00" y2="262.00" class="k w2"/>
+<text x="331.00" y="267.00" class="t cl" text-anchor="middle">N°</text>
+<text x="331.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:4.2px">VC-05</text>
+<line x1="347.00" y1="262.00" x2="347.00" y2="276.00" class="k w1"/>
+<text x="363.00" y="267.00" class="t cl" text-anchor="middle">ÉCHELLE</text>
+<text x="363.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">1/25 - 1/20 - 1/10</text>
+<line x1="379.00" y1="262.00" x2="379.00" y2="276.00" class="k w1"/>
+<text x="395.00" y="267.00" class="t cl" text-anchor="middle">INDICE</text>
+<text x="395.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">L - v2.5.0</text>
+<line x1="315.00" y1="276.00" x2="411.00" y2="276.00" class="k w2"/>
+<text x="318.00" y="281.00" class="t cs" text-anchor="start">Date : 11/12/2026</text>
+<text x="408.00" y="281.00" class="t cs" text-anchor="end">Phase : EXE</text>
+<text x="318.00" y="285.60" class="t cs mute" text-anchor="start">Cotes en mètres - niveaux / ±0.00 = sol fini RDC</text></svg>

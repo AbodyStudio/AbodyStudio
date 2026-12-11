@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" class="sheet" role="img" aria-label="VC-01 Puisard et prise d'eau"><style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Cairo:wght@600&amp;display=swap");</style><defs>
+<pattern id="hx" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.2" class="pat"/></pattern>
+<pattern id="cc" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="0.8" cy="0.8" r="0.22" class="patf"/><circle cx="2.2" cy="2.1" r="0.16" class="patf"/><path d="M1.9 0.6 l0.5 0.4 -0.6 0.1z" class="patf"/></pattern>
+<pattern id="ea" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="pat"/><line x1="2" y1="2" x2="2" y2="3.6" class="pat"/></pattern>
+<pattern id="gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.45" class="pat"/><circle cx="2.4" cy="2.3" r="0.35" class="pat"/></pattern>
+<pattern id="st" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 1.6 q1 -1.4 2.2 -0.2 q0.6 1 -0.6 1.6 q-1.4 0.4 -1.6 -1.4z" class="pat"/><path d="M3 3.2 q0.8 -1 1.7 0" class="pat"/></pattern>
+<pattern id="gz" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 3 l0.3 -1 M1.6 3 l0 -1.2 M2.2 3 l-0.3 -1" class="patg"/></pattern>
+<pattern id="tl" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0 V6 H0" class="patt"/></pattern>
+<marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6z" class="patk"/></marker>
+</defs><style>:root,svg{--sheet:#ffffff;--ink:#14212b;--ink-2:#5b6b76;--new:#c8372d;--parcel:#c8372d;--water:#1683a8;--water-f:#cdebf5;--light-f:#fff2b8;--paved-f:#eceff1;--chick-f:#f6efe2;--tree-f:#e3efd9;--green:#4f7f35;--hatch:#7d8b95;--head:#e8eef2;--demo:#d9a400;--demo-ink:#8a6a00;--p-s:#1683a8;--p-r:#1b8a5a;--p-e:#8a5a2b;--p-el:#7b3fb0}
+.sheet{display:block;width:100%;height:auto}
+.sh-bg{fill:var(--sheet)}
+.k{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.red{stroke:var(--new);fill:none;stroke-linejoin:round}
+.demo{stroke:var(--demo);fill:none;stroke-dasharray:2 1}
+.w1{stroke-width:.18}.w2{stroke-width:.3}.w3{stroke-width:.5}.w4{stroke-width:.75}
+.dash{stroke-dasharray:1.6 1}.axis{stroke-dasharray:7 1.2 1 1.2}.fence{stroke-dasharray:3 1 .6 1}
+.parcel{stroke:var(--parcel)}
+.pipe{stroke:var(--water);stroke-width:.7}
+.pipe-s{stroke:var(--p-s);fill:none}.pipe-r{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}
+.pipe-e{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.pipe-d{stroke:var(--green);fill:none;stroke-dasharray:.4 .8;stroke-linecap:round}
+.elec{stroke:var(--p-el);fill:none;stroke-dasharray:3 .8 .6 .8}
+.pipe-a1{stroke:var(--p-r);fill:none}.pipe-a2{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}.pipe-b{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.selv{stroke:var(--p-el);fill:none;stroke-dasharray:.7 .7}.memb{stroke:#0b5d7a;fill:none;stroke-width:.75}.pe{stroke:#3a8a3a;fill:none;stroke-width:.35;stroke-dasharray:2 .6 .6 .6}.z1{fill:#7b3fb0;fill-opacity:.07;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:2 1}.z2{fill:#7b3fb0;fill-opacity:.03;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:1 1}.water-l{stroke:var(--p-s);fill:none;stroke-dasharray:.8 .6}
+.arrow{marker-end:url(#ar)}
+.fk{fill:var(--ink)}.fs{fill:var(--sheet)}.fh{fill:var(--head)}.fred{fill:var(--new)}
+.fw{fill:var(--water-f)}.flt{fill:var(--light-f)}.fpv{fill:var(--paved-f)}.fch{fill:var(--chick-f)}
+.fcc2{fill:url(#cc);opacity:.45}.fhx{fill:url(#hx)}.fcc{fill:url(#cc)}.fea{fill:url(#ea)}.fea2{fill:url(#ea);opacity:.55}.fgr{fill:url(#gr)}
+.fst{fill:url(#st)}.fgz{fill:url(#gz)}.ftl{fill:url(#tl)}
+.tree{fill:var(--tree-f)}.shrub{fill:var(--tree-f)}.op{opacity:.85}
+.pat{stroke:var(--hatch);stroke-width:.15;fill:none}.patf{fill:var(--hatch)}.patk{fill:var(--ink)}
+.patg{stroke:var(--green);stroke-width:.22;fill:none}.patt{stroke:var(--hatch);stroke-width:.12;fill:none}
+.t{fill:var(--ink);font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-size:3.2px}
+.lab{font-size:3px}.b{font-weight:700}.dimt{font-size:2.9px}.lvl{font-size:2.7px}
+.borne{font-size:2.8px;fill:var(--parcel)}.tiny{font-size:1.9px;fill:var(--ink-2)}.tiny2{font-size:2.55px}
+.cl{font-size:2.4px;letter-spacing:.25px;fill:var(--ink-2);font-weight:600}.cs{font-size:2.8px}
+.cb{font-size:3.2px;font-weight:700}.ct{font-size:4.6px;font-weight:700;letter-spacing:.15px}
+svg .ar{font-family:"Cairo",sans-serif;font-size:4.4px;font-weight:600}
+.mute{fill:var(--ink-2)}.red-t{fill:var(--new)}.demo-t{fill:var(--demo-ink)}.road{font-style:italic}
+</style><defs><clipPath id="c1-clip"><rect x="16" y="11" width="297" height="275"/></clipPath></defs><rect x="0" y="0" width="420" height="297" class="sh-bg"/><text x="24.00" y="16.00" class="t cl" text-anchor="start">VUE RAPPROCHÉE DU PUISARD - écorché, sans échelle (cage représentée soulevée, voiles avant transparents)</text>
+<polygon points="74.08,81.88 182.33,144.38 182.33,94.38 74.08,31.88" style="fill:#d9d1c3;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="202.68,132.62 182.33,144.38 182.33,94.38 202.68,82.62" style="fill:#cfc6b6;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="94.43,20.12 74.08,31.88 182.33,94.38 202.68,82.62" style="fill:#e7e1d6;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="64.12,66.62 172.37,129.12 172.37,100.12 64.12,37.62" style="fill:#e7f3f8;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="182.33,123.38 172.37,129.12 172.37,100.12 182.33,94.38" style="fill:#bfc8ce;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="74.08,31.88 64.12,37.62 172.37,100.12 182.33,94.38" style="fill:#c9d1d6;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="64.12,55.12 27.32,76.38 135.57,138.88 172.37,117.62" style="fill:#dceef5;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="77.11,62.62 55.46,75.12 137.73,122.62 159.38,110.12" style="fill:#ffffff;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="27.32,76.38 135.57,138.88 135.57,150.38 27.32,87.88" style="fill:#c9d1d6;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="172.37,117.62 135.57,138.88 135.57,150.38 172.37,129.12" style="fill:#bfc8ce;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<line x1="39.59" y1="69.29" x2="147.84" y2="131.79" class="k w1"/>
+<line x1="35.50" y1="71.65" x2="143.75" y2="134.15" class="k w1"/>
+<line x1="31.41" y1="74.01" x2="139.66" y2="136.51" class="k w1"/>
+<polygon points="77.11,62.62 159.38,110.12 159.38,127.62 77.11,80.12" style="fill:#bfe2ef;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="77.11,62.62 55.46,75.12 55.46,92.62 77.11,80.12" style="fill:#a9d6e8;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polygon points="77.11,80.12 55.46,92.62 137.73,140.12 159.38,127.62" style="fill:#d3ecf5;stroke:var(--ink);stroke-width:0.25;stroke-linejoin:round"/>
+<polyline points="90.10,70.12 103.96,62.13 103.96,33.13" style="fill:none;stroke:#3c4a55;stroke-width:3.15;stroke-linejoin:round;opacity:.45"/>
+<polygon points="77.11,61.03 52.86,75.03 137.73,124.03 161.98,110.03" style="fill:none;stroke:var(--ink);stroke-width:0.8;stroke-linejoin:round"/>
+<polyline points="81.01,75.38 74.08,79.38" style="fill:none;stroke:var(--ink);stroke-width:3.85;stroke-linecap:round;stroke-linejoin:round"/>
+<polyline points="81.01,75.38 74.08,79.38" style="fill:none;stroke:#3c4a55;stroke-width:3.15;stroke-linecap:round;stroke-linejoin:round"/>
+<polygon points="77.46,74.92 77.56,74.21 77.87,73.69 78.91,73.09 79.39,72.82 79.99,72.81 80.66,73.08 81.33,73.58 81.94,74.29 82.42,75.12 82.72,75.99 82.83,76.83 82.72,77.54 82.42,78.06 81.38,78.66 80.90,78.93 80.29,78.94 79.62,78.67 78.95,78.17 78.35,77.46 77.87,76.63 77.56,75.76" style="fill:#9aa6ae;stroke:var(--ink);stroke-width:0.2;stroke-linejoin:round"/>
+<polygon points="81.79,77.43 81.68,76.59 81.38,75.72 80.90,74.89 80.29,74.18 79.62,73.68 78.95,73.41 78.35,73.42 77.87,73.69 77.56,74.21 77.46,74.93 77.56,75.76 77.87,76.63 78.35,77.46 78.95,78.17 79.62,78.67 80.29,78.94 80.90,78.93 81.38,78.66 81.68,78.14" style="fill:#c0c9d0;stroke:var(--ink);stroke-width:0.2;stroke-linejoin:round"/>
+<polygon points="65.64,81.50 65.70,80.92 65.87,80.44 66.16,80.08 72.22,76.58 72.60,76.37 73.05,76.30 73.55,76.39 74.08,76.62 74.61,77.00 75.11,77.49 75.57,78.08 75.94,78.73 76.23,79.42 76.40,80.10 76.46,80.75 76.40,81.33 76.23,81.81 75.94,82.17 69.88,85.67 69.50,85.88 69.05,85.95 68.55,85.86 68.02,85.62 67.49,85.25 66.99,84.76 66.53,84.17 66.16,83.52 65.87,82.83 65.70,82.15" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:0.3;stroke-linejoin:round"/>
+<polygon points="70.40,84.25 70.34,83.60 70.17,82.92 69.88,82.24 69.50,81.58 69.05,80.99 68.55,80.50 68.02,80.12 67.49,79.89 66.99,79.80 66.53,79.87 66.16,80.09 65.87,80.44 65.70,80.92 65.64,81.50 65.70,82.15 65.87,82.83 66.16,83.51 66.53,84.17 66.99,84.76 67.49,85.25 68.02,85.63 68.55,85.86 69.05,85.95 69.50,85.88 69.88,85.66 70.17,85.31 70.34,84.83" style="fill:#e3e8ec;stroke:var(--ink);stroke-width:0.3;stroke-linejoin:round"/>
+<ellipse cx="75.26" cy="82.57" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="75.70" cy="81.91" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="75.81" cy="80.93" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="75.57" cy="79.78" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="75.03" cy="78.63" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="74.25" cy="77.64" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="73.35" cy="76.95" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.46" cy="76.68" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="71.72" cy="76.85" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="74.07" cy="83.26" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="74.51" cy="82.59" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="74.62" cy="81.62" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="74.38" cy="80.47" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="73.83" cy="79.31" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="73.06" cy="78.32" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.16" cy="77.64" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="71.27" cy="77.37" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.53" cy="77.54" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.87" cy="83.95" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="73.32" cy="83.28" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="73.43" cy="82.30" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="73.19" cy="81.16" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.64" cy="80.00" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="71.87" cy="79.01" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.97" cy="78.33" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.08" cy="78.05" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="69.34" cy="78.23" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="71.68" cy="84.63" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.12" cy="83.97" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.24" cy="82.99" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="72.00" cy="81.84" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="71.45" cy="80.69" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.67" cy="79.70" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="69.78" cy="79.02" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="68.89" cy="78.74" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="68.15" cy="78.91" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.49" cy="85.32" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.93" cy="84.66" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="71.04" cy="83.68" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.81" cy="82.53" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="70.26" cy="81.38" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="69.48" cy="80.39" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="68.59" cy="79.70" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="67.70" cy="79.43" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<ellipse cx="66.96" cy="79.60" rx="0.32" ry="0.22" style="fill:#2c3840"/>
+<line x1="66.43" y1="84.01" x2="66.43" y2="79.91" class="k w1"/>
+<line x1="67.23" y1="85.01" x2="67.23" y2="79.82" class="k w1"/>
+<line x1="68.02" y1="85.63" x2="68.02" y2="80.12" class="k w1"/>
+<line x1="68.81" y1="85.93" x2="68.81" y2="80.74" class="k w1"/>
+<line x1="69.61" y1="85.84" x2="69.61" y2="81.74" class="k w1"/>
+<polygon points="46.80,70.12 146.39,127.63 146.39,156.63 46.80,99.12" style="fill:none;stroke:#5b6b76;stroke-width:0.25;stroke-linejoin:round;stroke-dasharray:1.4 .9"/>
+<polygon points="159.38,110.12 137.73,122.62 137.73,140.12 159.38,127.62" style="fill:none;stroke:#5b6b76;stroke-width:0.25;stroke-linejoin:round;stroke-dasharray:1.4 .9"/>
+<polygon points="46.80,89.12 146.39,146.62 146.39,156.63 46.80,99.12" style="fill:url(#cc);stroke:var(--ink);stroke-width:0.3;stroke-linejoin:round"/>
+<polygon points="168.04,134.12 137.73,151.62 137.73,161.63 168.04,144.13" style="fill:url(#cc);stroke:var(--ink);stroke-width:0.3;stroke-linejoin:round"/>
+<line x1="55.46" y1="75.12" x2="55.46" y2="92.62" class="memb"/>
+<line x1="159.38" y1="110.12" x2="159.38" y2="127.62" class="memb"/>
+<line x1="77.11" y1="62.62" x2="77.11" y2="46.63" class="k w1 dash"/>
+<line x1="55.46" y1="75.12" x2="55.46" y2="59.13" class="k w1 dash"/>
+<line x1="137.73" y1="122.62" x2="137.73" y2="106.63" class="k w1 dash"/>
+<line x1="159.38" y1="110.12" x2="159.38" y2="94.13" class="k w1 dash"/>
+<polygon points="77.11,46.63 55.46,59.13 137.73,106.63 159.38,94.13" style="fill:#b8c2c9;stroke:var(--ink);stroke-width:0.5;stroke-linejoin:round;fill-opacity:.55"/>
+<polygon points="55.46,59.13 137.73,106.63 137.73,108.12 55.46,60.62" style="fill:#8e9aa3;stroke:var(--ink);stroke-width:0.3;stroke-linejoin:round"/>
+<polygon points="159.38,94.13 137.73,106.63 137.73,108.12 159.38,95.62" style="fill:#7d8b95;stroke:var(--ink);stroke-width:0.3;stroke-linejoin:round"/>
+<line x1="118.25" y1="70.38" x2="96.60" y2="82.88" class="k w2"/>
+<ellipse cx="77.04" cy="48.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="78.34" cy="50.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="82.53" cy="51.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="83.82" cy="53.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="88.01" cy="54.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="89.31" cy="57.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="93.49" cy="57.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="94.79" cy="60.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="98.98" cy="60.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="100.28" cy="63.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="104.46" cy="64.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="105.76" cy="66.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="109.95" cy="67.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="111.25" cy="69.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="115.43" cy="70.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="116.73" cy="72.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="120.92" cy="73.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="122.22" cy="76.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="126.40" cy="76.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="127.70" cy="79.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="131.89" cy="79.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="133.19" cy="82.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="137.37" cy="83.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="138.67" cy="85.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="142.86" cy="86.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="144.16" cy="88.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="148.34" cy="89.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="149.64" cy="91.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="153.83" cy="92.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="155.12" cy="95.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="74.15" cy="49.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="75.45" cy="52.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="79.64" cy="53.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="80.94" cy="55.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="85.12" cy="56.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="86.42" cy="58.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="90.61" cy="59.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="91.91" cy="61.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="96.09" cy="62.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="97.39" cy="65.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="101.58" cy="65.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="102.88" cy="68.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="107.06" cy="68.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="108.36" cy="71.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="112.55" cy="72.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="113.85" cy="74.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="118.03" cy="75.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="119.33" cy="77.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="123.52" cy="78.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="124.81" cy="80.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="129.00" cy="81.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="130.30" cy="84.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="134.49" cy="84.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="135.78" cy="87.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="139.97" cy="87.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="141.27" cy="90.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="145.45" cy="91.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="146.75" cy="93.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="150.94" cy="94.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="152.24" cy="96.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="71.27" cy="51.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="72.57" cy="54.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="76.75" cy="54.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="78.05" cy="57.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="82.24" cy="57.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="83.54" cy="60.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="87.72" cy="61.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="89.02" cy="63.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="93.21" cy="64.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="94.50" cy="66.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="98.69" cy="67.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="99.99" cy="69.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="104.18" cy="70.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="105.47" cy="73.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="109.66" cy="73.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="110.96" cy="76.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="115.14" cy="76.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="116.44" cy="79.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="120.63" cy="80.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="121.93" cy="82.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="126.11" cy="83.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="127.41" cy="85.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="131.60" cy="86.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="132.90" cy="88.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="137.08" cy="89.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="138.38" cy="92.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="142.57" cy="92.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="143.87" cy="95.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="148.05" cy="95.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="149.35" cy="98.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="68.38" cy="53.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="69.68" cy="55.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="73.87" cy="56.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="75.16" cy="58.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="79.35" cy="59.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="80.65" cy="62.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="84.83" cy="62.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="86.13" cy="65.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="90.32" cy="65.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="91.62" cy="68.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="95.80" cy="69.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="97.10" cy="71.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="101.29" cy="72.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="102.59" cy="74.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="106.77" cy="75.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="108.07" cy="77.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="112.26" cy="78.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="113.56" cy="81.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="117.74" cy="81.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="119.04" cy="84.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="123.23" cy="84.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="124.53" cy="87.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="128.71" cy="88.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="130.01" cy="90.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="134.20" cy="91.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="135.50" cy="93.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="139.68" cy="94.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="140.98" cy="96.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="145.17" cy="97.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="146.46" cy="100.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="65.49" cy="54.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="66.79" cy="57.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="70.98" cy="58.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="72.28" cy="60.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="76.46" cy="61.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="77.76" cy="63.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="81.95" cy="64.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="83.25" cy="66.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="87.43" cy="67.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="88.73" cy="70.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="92.92" cy="70.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="94.22" cy="73.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="98.40" cy="73.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="99.70" cy="76.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="103.89" cy="77.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="105.19" cy="79.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="109.37" cy="80.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="110.67" cy="82.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="114.86" cy="83.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="116.15" cy="85.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="120.34" cy="86.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="121.64" cy="89.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="125.83" cy="89.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="127.12" cy="92.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="131.31" cy="92.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="132.61" cy="95.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="136.79" cy="96.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="138.09" cy="98.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="142.28" cy="99.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="143.58" cy="101.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="62.61" cy="56.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="63.91" cy="59.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="68.09" cy="59.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="69.39" cy="62.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="73.58" cy="62.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="74.88" cy="65.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="79.06" cy="66.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="80.36" cy="68.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="84.55" cy="69.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="85.84" cy="71.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="90.03" cy="72.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="91.33" cy="74.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="95.52" cy="75.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="96.81" cy="78.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="101.00" cy="78.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="102.30" cy="81.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="106.48" cy="81.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="107.78" cy="84.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="111.97" cy="85.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="113.27" cy="87.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="117.45" cy="88.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="118.75" cy="90.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="122.94" cy="91.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="124.24" cy="93.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="128.42" cy="94.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="129.72" cy="97.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="133.91" cy="97.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="135.21" cy="100.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="139.39" cy="100.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="140.69" cy="103.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="59.72" cy="58.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="61.02" cy="60.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="65.21" cy="61.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="66.50" cy="63.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="70.69" cy="64.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="71.99" cy="67.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="76.17" cy="67.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="77.47" cy="70.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="81.66" cy="70.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="82.96" cy="73.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="87.14" cy="74.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="88.44" cy="76.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="92.63" cy="77.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="93.93" cy="79.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="98.11" cy="80.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="99.41" cy="82.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="103.60" cy="83.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="104.90" cy="86.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="109.08" cy="86.75" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="110.38" cy="89.17" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="114.57" cy="89.92" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="115.87" cy="92.33" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="120.05" cy="93.08" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="121.35" cy="95.50" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="125.54" cy="96.25" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="126.84" cy="98.67" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="131.02" cy="99.42" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="132.32" cy="101.83" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="136.51" cy="102.58" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<ellipse cx="137.80" cy="105.00" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>
+<defs><marker id="arw-c1" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#1683a8"/></marker></defs>
+<line x1="93.13" y1="69.88" x2="93.13" y2="85.88" style="stroke:#1683a8;stroke-width:.5;marker-end:url(#arw-c1)"/>
+<line x1="113.05" y1="88.38" x2="113.05" y2="104.38" style="stroke:#1683a8;stroke-width:.5;marker-end:url(#arw-c1)"/>
+<line x1="135.57" y1="95.38" x2="135.57" y2="111.38" style="stroke:#1683a8;stroke-width:.5;marker-end:url(#arw-c1)"/>
+<line x1="101.36" y1="34.13" x2="106.56" y2="32.13" class="k w2"/>
+<circle cx="111.75" cy="89.13" r="0.55" class="k w1 fk"/>
+<line x1="111.75" y1="89.13" x2="120.48" y2="77.67" class="k w1"/>
+<circle cx="122.06" cy="75.60" r="2.60" class="k w2 fs"/>
+<text x="122.06" y="76.60" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">1</text>
+<circle cx="136.43" cy="123.38" r="0.55" class="k w1 fk"/>
+<line x1="136.43" y1="123.38" x2="146.58" y2="133.59" class="k w1"/>
+<circle cx="148.41" cy="135.44" r="2.60" class="k w2 fs"/>
+<text x="148.41" y="136.44" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">2</text>
+<circle cx="71.05" cy="78.38" r="0.55" class="k w1 fk"/>
+<line x1="71.05" y1="78.38" x2="57.86" y2="72.60" class="k w1"/>
+<circle cx="55.48" cy="71.55" r="2.60" class="k w2 fs"/>
+<text x="55.48" y="72.55" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">3</text>
+<circle cx="80.14" cy="75.88" r="0.55" class="k w1 fk"/>
+<line x1="80.14" y1="75.88" x2="68.20" y2="67.83" class="k w1"/>
+<circle cx="66.04" cy="66.38" r="2.60" class="k w2 fs"/>
+<text x="66.04" y="67.38" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">4</text>
+<circle cx="103.96" cy="40.63" r="0.55" class="k w1 fk"/>
+<line x1="103.96" y1="40.63" x2="102.96" y2="26.26" class="k w1"/>
+<circle cx="102.78" cy="23.67" r="2.60" class="k w2 fs"/>
+<text x="102.78" y="24.67" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">5</text>
+<circle cx="113.05" cy="94.38" r="0.55" class="k w1 fk"/>
+<line x1="113.05" y1="94.38" x2="127.45" y2="94.21" class="k w1"/>
+<circle cx="130.05" cy="94.18" r="2.60" class="k w2 fs"/>
+<text x="130.05" y="95.18" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">6</text>
+<circle cx="61.96" cy="96.38" r="0.55" class="k w1 fk"/>
+<line x1="61.96" y1="96.38" x2="47.57" y2="96.98" class="k w1"/>
+<circle cx="44.97" cy="97.09" r="2.60" class="k w2 fs"/>
+<text x="44.97" y="98.09" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">7</text>
+<circle cx="146.39" cy="150.13" r="0.55" class="k w1 fk"/>
+<line x1="146.39" y1="150.13" x2="154.61" y2="161.95" class="k w1"/>
+<circle cx="156.09" cy="164.09" r="2.60" class="k w2 fs"/>
+<text x="156.09" y="165.09" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">8</text>
+<circle cx="133.40" cy="132.62" r="0.55" class="k w1 fk"/>
+<line x1="133.40" y1="132.62" x2="141.44" y2="144.57" class="k w1"/>
+<circle cx="142.89" cy="146.73" r="2.60" class="k w2 fs"/>
+<text x="142.89" y="147.73" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">9</text>
+<circle cx="118.90" cy="63.50" r="0.55" class="k w1 fk"/>
+<line x1="118.90" y1="63.50" x2="123.80" y2="49.96" class="k w1"/>
+<circle cx="124.68" cy="47.51" r="2.60" class="k w2 fs"/>
+<text x="124.68" y="48.51" class="t tiny2 b" text-anchor="middle" style="font-size:2.6px">10</text>
+<text x="214.00" y="22.00" class="t cl red-t" text-anchor="start">VOTRE SCHÉMA : UNE POMPE, DEUX TUBES</text>
+<text x="214.00" y="28.00" class="t tiny2" text-anchor="start" style="font-size:2.3px">L'eau est prise au point le plus bas, sous une cage</text>
+<text x="214.00" y="32.30" class="t tiny2" text-anchor="start" style="font-size:2.3px">métallique ajourée. La pompe n'est plus dans l'eau :</text>
+<text x="214.00" y="36.60" class="t tiny2" text-anchor="start" style="font-size:2.3px">pompe de piscine 230 V auto-amorçante avec préfiltre,</text>
+<text x="214.00" y="40.90" class="t tiny2" text-anchor="start" style="font-size:2.3px">au sec dans le compartiment CT fermé à clé, au bout</text>
+<text x="214.00" y="45.20" class="t tiny2" text-anchor="start" style="font-size:2.3px">de la cascade. Tube 1 : vers la cascade, l'eau retombe</text>
+<text x="214.00" y="49.50" class="t tiny2" text-anchor="start" style="font-size:2.3px">dans le bassin. Tube 2 : dehors, vers le jardin.</text>
+<text x="214.00" y="53.80" class="t tiny2" text-anchor="start" style="font-size:2.3px">Ni local, ni filtre, ni skimmer. Dans l'eau : seulement</text>
+<text x="214.00" y="58.10" class="t tiny2" text-anchor="start" style="font-size:2.3px">les projecteurs 12 V. La porte de CT coupe la pompe.</text>
+<text x="214.00" y="66.00" class="t cl" text-anchor="start">REPÈRES DE LA VUE</text>
+<rect x="214.00" y="68.00" width="99.00" height="45.10" class="k w2 fs"/>
+<rect x="214.00" y="68.00" width="99.00" height="4.10" class="k w2 fh"/>
+<line x1="221.00" y1="68.00" x2="221.00" y2="113.10" class="k w1"/>
+<line x1="214.00" y1="72.10" x2="313.00" y2="72.10" class="k w1"/>
+<line x1="214.00" y1="76.20" x2="313.00" y2="76.20" class="k w1"/>
+<line x1="214.00" y1="80.30" x2="313.00" y2="80.30" class="k w1"/>
+<line x1="214.00" y1="84.40" x2="313.00" y2="84.40" class="k w1"/>
+<line x1="214.00" y1="88.50" x2="313.00" y2="88.50" class="k w1"/>
+<line x1="214.00" y1="92.60" x2="313.00" y2="92.60" class="k w1"/>
+<line x1="214.00" y1="96.70" x2="313.00" y2="96.70" class="k w1"/>
+<line x1="214.00" y1="100.80" x2="313.00" y2="100.80" class="k w1"/>
+<line x1="214.00" y1="104.90" x2="313.00" y2="104.90" class="k w1"/>
+<line x1="214.00" y1="109.00" x2="313.00" y2="109.00" class="k w1"/>
+<text x="215.20" y="70.75" class="t cb" text-anchor="start" style="font-size:2.2px">N°</text>
+<text x="222.20" y="70.75" class="t cb" text-anchor="start" style="font-size:2.2px">Élément</text>
+<text x="215.20" y="74.85" class="t cs" text-anchor="start" style="font-size:2.2px">1</text>
+<text x="222.20" y="74.85" class="t cs" text-anchor="start" style="font-size:2.2px">Cage inox 316L perforée 1900 × 500, 2 panneaux, trous Ø8 (soulevée)</text>
+<text x="215.20" y="78.95" class="t cs" text-anchor="start" style="font-size:2.2px">2</text>
+<text x="222.20" y="78.95" class="t cs" text-anchor="start" style="font-size:2.2px">Cadre scellé au radier, vis inviolables : cage au ras du fond</text>
+<text x="215.20" y="83.05" class="t cs" text-anchor="start" style="font-size:2.2px">3</text>
+<text x="222.20" y="83.05" class="t cs" text-anchor="start" style="font-size:2.2px">Crépine d'aspiration inox Ø110 perforée, au bout de A0</text>
+<text x="215.20" y="87.15" class="t cs" text-anchor="start" style="font-size:2.2px">4</text>
+<text x="222.20" y="87.15" class="t cs" text-anchor="start" style="font-size:2.2px">Fourreau à collerette + bague hydrogonflante dans le voile NO</text>
+<text x="215.20" y="91.25" class="t cs" text-anchor="start" style="font-size:2.2px">5</text>
+<text x="222.20" y="91.25" class="t cs" text-anchor="start" style="font-size:2.2px">Aspiration A0 Ø63 : remonte derrière le voile jusqu'à la pompe, dans le compartiment CT (-0.68)</text>
+<text x="215.20" y="95.35" class="t cs" text-anchor="start" style="font-size:2.2px">6</text>
+<text x="222.20" y="95.35" class="t cs" text-anchor="start" style="font-size:2.2px">L'eau du bassin traverse la cage et entre dans la crépine</text>
+<text x="215.20" y="99.45" class="t cs" text-anchor="start" style="font-size:2.2px">7</text>
+<text x="222.20" y="99.45" class="t cs" text-anchor="start" style="font-size:2.2px">Puisard 1.90 × 0.50 × 0.35, fond -3.00</text>
+<text x="215.20" y="103.55" class="t cs" text-anchor="start" style="font-size:2.2px">8</text>
+<text x="222.20" y="103.55" class="t cs" text-anchor="start" style="font-size:2.2px">Caisson BA 0.20 + membrane continue du bassin</text>
+<text x="215.20" y="107.65" class="t cs" text-anchor="start" style="font-size:2.2px">9</text>
+<text x="222.20" y="107.65" class="t cs" text-anchor="start" style="font-size:2.2px">Fond du bassin -2.65 (grand fond, 1.80 m d'eau)</text>
+<text x="215.20" y="111.75" class="t cs" text-anchor="start" style="font-size:2.2px">10</text>
+<text x="222.20" y="111.75" class="t cs" text-anchor="start" style="font-size:2.2px">Aucun appareil électrique dans le puisard ni dans le bassin, hors projecteurs 12 V</text>
+<text x="24.00" y="178.00" class="t cl" text-anchor="start">PRINCIPE DES DEUX TUBES - sans échelle</text>
+<polygon points="54.00,208.00 54.00,224.00 94.50,224.00 175.50,270.00 204.00,270.00 204.00,276.00 214.00,276.00 214.00,270.00 216.00,270.00 216.00,208.00" class="k w1 fw"/>
+<polyline points="54.00,204.00 54.00,224.00 94.50,224.00 175.50,270.00 204.00,270.00 204.00,276.00 214.00,276.00 214.00,270.00 216.00,270.00 216.00,191.00" class="k w4"/>
+<line x1="54.00" y1="208.00" x2="216.00" y2="208.00" class="k w2"/>
+<ellipse cx="205.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="206.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="207.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="208.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="209.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="210.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="211.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="212.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="213.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<ellipse cx="214.00" cy="270.30" rx="0.3" ry="0.2" style="fill:var(--ink)"/>
+<line x1="204.00" y1="270.00" x2="214.00" y2="270.00" class="k w3"/>
+<rect x="206.50" y="272.60" width="5" height="2.4" rx=".6" style="fill:#c3cdd4;stroke:var(--ink);stroke-width:.3"/>
+<text x="209.00" y="280.00" class="t tiny2 b" text-anchor="middle">PUISARD + CRÉPINE (prise d'eau)</text>
+<text x="135.00" y="217.00" class="t lab b red-t" text-anchor="middle">BASSIN</text>
+<text x="64.00" y="202.00" class="t tiny" text-anchor="start">petit bain, escalier</text>
+<rect x="216.00" y="191.00" width="8.00" height="21.00" class="red w3 fcc"/>
+<line x1="219.00" y1="195.00" x2="213.00" y2="195.00" class="red w4"/>
+<path d="M213.00 195.00 q -2.4 0.6 -2.8 13" style="fill:none;stroke:#1683a8;stroke-width:.8"/>
+<text x="220.00" y="188.00" class="t tiny2 b red-t" text-anchor="middle">CASCADE</text>
+<rect x="224.00" y="191.00" width="32.00" height="29.00" class="k w2 fs"/>
+<text x="240.00" y="188.00" class="t tiny2 b" text-anchor="middle">COMPARTIMENT CT (à clé)</text>
+<line x1="223.00" y1="208.00" x2="257.00" y2="208.00" class="k w1 dash"/>
+<text x="257.60" y="208.60" class="t tiny" text-anchor="start" style="font-size:1.7px">plan d'eau</text>
+<rect x="227.00" y="206.00" width="13.00" height="0.80" class="k w1 fk"/>
+<rect x="227.30" y="201.34" width="5.46" height="3.92" rx=".5" style="fill:#c9d1d7;stroke:var(--ink);stroke-width:.3"/>
+<circle cx="234.28" cy="203.30" r="2.52" style="fill:#c5d4de;stroke:var(--ink);stroke-width:.3"/>
+<rect x="236.10" y="201.06" width="3.51" height="4.94" style="fill:#dde7ee;stroke:var(--ink);stroke-width:.3"/>
+<rect x="235.84" y="199.80" width="4.03" height="1.26" style="fill:#7cc3dc;fill-opacity:.5;stroke:#1683a8;stroke-width:.3"/>
+<text x="233.50" y="211.40" class="t tiny2 b" text-anchor="middle" style="font-size:2.0px">POMPE A 230 V</text>
+<polyline points="214.00,273.80 250.00,273.80 250.00,203.16 240.00,203.16" style="fill:none;stroke:#3c4a55;stroke-width:1.6;stroke-linejoin:round"/>
+<polygon points="246.30,202.34 246.30,203.99 248.50,202.34 248.50,203.99" class="k w2 fs"/>
+<circle cx="247.40" cy="203.16" r="0.35" class="k w1 fk"/>
+<text x="247.40" y="201.16" class="t tiny" text-anchor="middle" style="font-size:1.7px">VA</text>
+<text x="251.50" y="264.00" class="t tiny2 b" text-anchor="start">A0</text>
+<polyline points="234.28,200.78 234.28,198.00" style="fill:none;stroke:#3c4a55;stroke-width:1.4"/>
+<polyline points="234.28,198.00 219.00,198.00 219.00,195.00" style="fill:none;stroke:#1b8a5a;stroke-width:1.4;stroke-linejoin:round"/>
+<polyline points="234.28,198.00 286.00,198.00" style="fill:none;stroke:#8a5a2b;stroke-width:1.4;stroke-dasharray:3 1"/>
+<polygon points="229.48,197.10 229.48,198.90 231.88,197.10 231.88,198.90" class="k w2 fs"/>
+<circle cx="230.68" cy="198.00" r="0.35" class="k w1 fk"/>
+<polygon points="239.58,197.10 239.58,198.90 241.98,197.10 241.98,198.90" class="k w2 fs"/>
+<circle cx="240.78" cy="198.00" r="0.35" class="k w1 fk"/>
+<text x="230.68" y="195.80" class="t tiny2 b" text-anchor="middle">V1</text>
+<text x="240.78" y="195.80" class="t tiny2 b" text-anchor="middle">V2</text>
+<text x="186.00" y="182.00" class="t tiny2 b" text-anchor="middle">TUBE 1 : vers la cascade, l'eau retombe dans le bassin</text>
+<polyline points="286.00,198.00 300.00,198.00 300.00,272.00" style="fill:none;stroke:#8a5a2b;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3 1"/>
+<circle cx="300.00" cy="275.00" r="3.20" class="k w2 fst"/>
+<text x="299.00" y="281.50" class="t tiny2" text-anchor="end">puits perdu / verger</text>
+<text x="303.50" y="243.00" class="t tiny2 b" text-anchor="middle" transform="rotate(-90.00 303.50 243.00)">TUBE 2 : vers le jardin</text>
+<rect x="268.00" y="234.00" width="12.00" height="7.00" class="k w2 fs"/>
+<text x="274.00" y="238.80" class="t tiny2 b" text-anchor="middle">AL</text>
+<text x="282.00" y="236.60" class="t tiny" text-anchor="start">230 V pompe</text>
+<text x="282.00" y="239.40" class="t tiny" text-anchor="start">12 V projecteurs</text>
+<line x1="274.00" y1="241.00" x2="274.00" y2="252.00" class="elec w2"/>
+<text x="275.50" y="251.00" class="t tiny" text-anchor="start">230 V villa</text>
+<polyline points="268.00,238.00 253.00,238.00 253.00,202.00" class="elec w2"/>
+<text x="254.00" y="236.20" class="t tiny" text-anchor="start" style="font-size:1.7px">porte ouverte = pompe coupée</text>
+<line x1="24.00" y1="204.00" x2="54.00" y2="204.00" class="k w1"/>
+<line x1="256.00" y1="204.00" x2="312.00" y2="204.00" class="k w1"/>
+<rect x="14.00" y="9.00" width="397.00" height="279.00" class="k w4"/>
+<line x1="315.00" y1="9.00" x2="315.00" y2="288.00" class="k w4"/>
+<text x="363.00" y="17.00" class="t cb" text-anchor="middle" style="font-size:4.2px">ROYAUME DU MAROC</text>
+<text x="363.00" y="23.00" class="t ar" text-anchor="middle" style="font-size:4.6px">المملكة المغربية</text>
+<text x="363.00" y="29.00" class="t cs" text-anchor="middle">Province de Tanger-Assilah</text>
+<text x="363.00" y="33.50" class="t cs" text-anchor="middle">Commune Sahel Chamali</text>
+<line x1="315.00" y1="37.00" x2="411.00" y2="37.00" class="k w2"/>
+<text x="318.00" y="43.00" class="t cl" text-anchor="start">PROJET</text>
+<text x="363.00" y="49.00" class="t cb" text-anchor="middle" style="font-size:3.6px">CONSTRUCTION D'UNE PISCINE</text>
+<text x="363.00" y="54.00" class="t cb" text-anchor="middle" style="font-size:3.6px">ET AMÉNAGEMENT DES ABORDS</text>
+<text x="363.00" y="59.00" class="t cs" text-anchor="middle">Variante C : pompe au compartiment CT, deux tubes</text>
+<line x1="315.00" y1="63.00" x2="411.00" y2="63.00" class="k w2"/>
+<text x="318.00" y="69.00" class="t cl" text-anchor="start">SITUATION</text>
+<text x="318.00" y="75.00" class="t cs" text-anchor="start">Douar Ghanem - Terrain dit « Gharsa Foquiya »</text>
+<text x="318.00" y="80.00" class="t cs" text-anchor="start">Superficie : 1551 m² (plan topographique)</text>
+<line x1="315.00" y1="84.00" x2="411.00" y2="84.00" class="k w2"/>
+<text x="318.00" y="90.00" class="t cl" text-anchor="start">MAÎTRE D'OUVRAGE</text>
+<text x="318.00" y="96.00" class="t cs" text-anchor="start">Le propriétaire</text>
+<line x1="315.00" y1="100.00" x2="411.00" y2="100.00" class="k w2"/>
+<text x="318.00" y="106.00" class="t cl" text-anchor="start">CONCEPTION</text>
+<text x="318.00" y="112.50" class="t cb" text-anchor="start" style="font-size:3.8px">AbodyStudio Limited</text>
+<text x="318.00" y="118.00" class="t cs" text-anchor="start">abodystudio.com - Support@abodystudio.com</text>
+<text x="318.00" y="122.50" class="t cs" text-anchor="start">WhatsApp +212 663 033 383</text>
+<line x1="315.00" y1="127.00" x2="411.00" y2="127.00" class="k w2"/>
+<text x="318.00" y="133.00" class="t cl" text-anchor="start">ENTREPRISE (EXÉCUTION)</text>
+<text x="318.00" y="139.50" class="t cb" text-anchor="start" style="font-size:3.8px">ABOUDI BTP Group</text>
+<text x="318.00" y="145.00" class="t cs" text-anchor="start">SARL - RC 168595 Tanger - ICE 003823697000094</text>
+<text x="318.00" y="149.50" class="t cs" text-anchor="start">Tél. +212 717 783 570 / +212 663 033 383</text>
+<line x1="315.00" y1="153.00" x2="411.00" y2="153.00" class="k w2"/>
+<text x="318.00" y="158.50" class="t cl" text-anchor="start">VISA BET / ARCHITECTE</text>
+<rect x="318.00" y="161.00" width="90.00" height="18.00" class="k w1 dash"/>
+<text x="363.00" y="171.50" class="t cs mute" text-anchor="middle">cachet et signature</text>
+<line x1="315.00" y1="233.00" x2="411.00" y2="233.00" class="k w3"/>
+<text x="318.00" y="239.00" class="t cl" text-anchor="start">PLAN</text>
+<text x="363.00" y="248.00" class="t ct" text-anchor="middle">PUISARD ET PRISE D'EAU</text>
+<text x="363.00" y="258.00" class="t cs mute" text-anchor="middle">Vue rapprochée : cage, crépine, aspiration A0, principe</text>
+<line x1="315.00" y1="262.00" x2="411.00" y2="262.00" class="k w2"/>
+<text x="331.00" y="267.00" class="t cl" text-anchor="middle">N°</text>
+<text x="331.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:4.2px">VC-01</text>
+<line x1="347.00" y1="262.00" x2="347.00" y2="276.00" class="k w1"/>
+<text x="363.00" y="267.00" class="t cl" text-anchor="middle">ÉCHELLE</text>
+<text x="363.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">s.é.</text>
+<line x1="379.00" y1="262.00" x2="379.00" y2="276.00" class="k w1"/>
+<text x="395.00" y="267.00" class="t cl" text-anchor="middle">INDICE</text>
+<text x="395.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">L - v2.5.0</text>
+<line x1="315.00" y1="276.00" x2="411.00" y2="276.00" class="k w2"/>
+<text x="318.00" y="281.00" class="t cs" text-anchor="start">Date : 11/12/2026</text>
+<text x="408.00" y="281.00" class="t cs" text-anchor="end">Phase : EXE</text>
+<text x="318.00" y="285.60" class="t cs mute" text-anchor="start">Cotes en mètres - niveaux / ±0.00 = sol fini RDC</text></svg>

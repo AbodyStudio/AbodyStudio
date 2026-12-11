@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" class="sheet" role="img" aria-label="VC-04 Puisard et cage"><style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Cairo:wght@600&amp;display=swap");</style><defs>
+<pattern id="hx" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.2" class="pat"/></pattern>
+<pattern id="cc" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="0.8" cy="0.8" r="0.22" class="patf"/><circle cx="2.2" cy="2.1" r="0.16" class="patf"/><path d="M1.9 0.6 l0.5 0.4 -0.6 0.1z" class="patf"/></pattern>
+<pattern id="ea" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="pat"/><line x1="2" y1="2" x2="2" y2="3.6" class="pat"/></pattern>
+<pattern id="gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.45" class="pat"/><circle cx="2.4" cy="2.3" r="0.35" class="pat"/></pattern>
+<pattern id="st" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 1.6 q1 -1.4 2.2 -0.2 q0.6 1 -0.6 1.6 q-1.4 0.4 -1.6 -1.4z" class="pat"/><path d="M3 3.2 q0.8 -1 1.7 0" class="pat"/></pattern>
+<pattern id="gz" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 3 l0.3 -1 M1.6 3 l0 -1.2 M2.2 3 l-0.3 -1" class="patg"/></pattern>
+<pattern id="tl" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0 V6 H0" class="patt"/></pattern>
+<marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6z" class="patk"/></marker>
+</defs><style>:root,svg{--sheet:#ffffff;--ink:#14212b;--ink-2:#5b6b76;--new:#c8372d;--parcel:#c8372d;--water:#1683a8;--water-f:#cdebf5;--light-f:#fff2b8;--paved-f:#eceff1;--chick-f:#f6efe2;--tree-f:#e3efd9;--green:#4f7f35;--hatch:#7d8b95;--head:#e8eef2;--demo:#d9a400;--demo-ink:#8a6a00;--p-s:#1683a8;--p-r:#1b8a5a;--p-e:#8a5a2b;--p-el:#7b3fb0}
+.sheet{display:block;width:100%;height:auto}
+.sh-bg{fill:var(--sheet)}
+.k{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.red{stroke:var(--new);fill:none;stroke-linejoin:round}
+.demo{stroke:var(--demo);fill:none;stroke-dasharray:2 1}
+.w1{stroke-width:.18}.w2{stroke-width:.3}.w3{stroke-width:.5}.w4{stroke-width:.75}
+.dash{stroke-dasharray:1.6 1}.axis{stroke-dasharray:7 1.2 1 1.2}.fence{stroke-dasharray:3 1 .6 1}
+.parcel{stroke:var(--parcel)}
+.pipe{stroke:var(--water);stroke-width:.7}
+.pipe-s{stroke:var(--p-s);fill:none}.pipe-r{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}
+.pipe-e{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.pipe-d{stroke:var(--green);fill:none;stroke-dasharray:.4 .8;stroke-linecap:round}
+.elec{stroke:var(--p-el);fill:none;stroke-dasharray:3 .8 .6 .8}
+.pipe-a1{stroke:var(--p-r);fill:none}.pipe-a2{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}.pipe-b{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.selv{stroke:var(--p-el);fill:none;stroke-dasharray:.7 .7}.memb{stroke:#0b5d7a;fill:none;stroke-width:.75}.pe{stroke:#3a8a3a;fill:none;stroke-width:.35;stroke-dasharray:2 .6 .6 .6}.z1{fill:#7b3fb0;fill-opacity:.07;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:2 1}.z2{fill:#7b3fb0;fill-opacity:.03;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:1 1}.water-l{stroke:var(--p-s);fill:none;stroke-dasharray:.8 .6}
+.arrow{marker-end:url(#ar)}
+.fk{fill:var(--ink)}.fs{fill:var(--sheet)}.fh{fill:var(--head)}.fred{fill:var(--new)}
+.fw{fill:var(--water-f)}.flt{fill:var(--light-f)}.fpv{fill:var(--paved-f)}.fch{fill:var(--chick-f)}
+.fcc2{fill:url(#cc);opacity:.45}.fhx{fill:url(#hx)}.fcc{fill:url(#cc)}.fea{fill:url(#ea)}.fea2{fill:url(#ea);opacity:.55}.fgr{fill:url(#gr)}
+.fst{fill:url(#st)}.fgz{fill:url(#gz)}.ftl{fill:url(#tl)}
+.tree{fill:var(--tree-f)}.shrub{fill:var(--tree-f)}.op{opacity:.85}
+.pat{stroke:var(--hatch);stroke-width:.15;fill:none}.patf{fill:var(--hatch)}.patk{fill:var(--ink)}
+.patg{stroke:var(--green);stroke-width:.22;fill:none}.patt{stroke:var(--hatch);stroke-width:.12;fill:none}
+.t{fill:var(--ink);font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-size:3.2px}
+.lab{font-size:3px}.b{font-weight:700}.dimt{font-size:2.9px}.lvl{font-size:2.7px}
+.borne{font-size:2.8px;fill:var(--parcel)}.tiny{font-size:1.9px;fill:var(--ink-2)}.tiny2{font-size:2.55px}
+.cl{font-size:2.4px;letter-spacing:.25px;fill:var(--ink-2);font-weight:600}.cs{font-size:2.8px}
+.cb{font-size:3.2px;font-weight:700}.ct{font-size:4.6px;font-weight:700;letter-spacing:.15px}
+svg .ar{font-family:"Cairo",sans-serif;font-size:4.4px;font-weight:600}
+.mute{fill:var(--ink-2)}.red-t{fill:var(--new)}.demo-t{fill:var(--demo-ink)}.road{font-style:italic}
+</style><defs><clipPath id="c4p-clip"><rect x="16" y="11" width="297" height="275"/></clipPath></defs><rect x="0" y="0" width="420" height="297" class="sh-bg"/><defs><clipPath id="c4pp"><rect x="24" y="30" width="132" height="80"/></clipPath></defs><g clip-path="url(#c4pp)">
+<rect x="28.00" y="38.50" width="125.00" height="12.50" class="k w1 fgr"/>
+<rect x="28.00" y="51.00" width="125.00" height="10.00" class="k w3 fcc"/>
+<rect x="28.00" y="61.00" width="125.00" height="61.50" class="k w1 fw"/>
+<rect x="33.00" y="62.50" width="115.00" height="35.00" class="k w1 dash"/>
+<rect x="43.00" y="62.50" width="95.00" height="25.00" class="k w3 fs"/>
+<rect x="41.50" y="62.50" width="98.00" height="26.50" class="k w1"/>
+<line x1="46.50" y1="38.50" x2="46.50" y2="69.50" style="stroke:#3c4a55;stroke-width:3.15"/>
+<rect x="43.75" y="69.50" width="5.50" height="7.00" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.35"/>
+<circle cx="44.93" cy="70.08" r="0.35" class="k w1 fk"/>
+<circle cx="46.50" cy="70.08" r="0.35" class="k w1 fk"/>
+<circle cx="48.07" cy="70.08" r="0.35" class="k w1 fk"/>
+<circle cx="44.93" cy="71.25" r="0.35" class="k w1 fk"/>
+<circle cx="46.50" cy="71.25" r="0.35" class="k w1 fk"/>
+<circle cx="48.07" cy="71.25" r="0.35" class="k w1 fk"/>
+<circle cx="44.93" cy="72.42" r="0.35" class="k w1 fk"/>
+<circle cx="46.50" cy="72.42" r="0.35" class="k w1 fk"/>
+<circle cx="48.07" cy="72.42" r="0.35" class="k w1 fk"/>
+<circle cx="44.93" cy="73.58" r="0.35" class="k w1 fk"/>
+<circle cx="46.50" cy="73.58" r="0.35" class="k w1 fk"/>
+<circle cx="48.07" cy="73.58" r="0.35" class="k w1 fk"/>
+<circle cx="44.93" cy="74.75" r="0.35" class="k w1 fk"/>
+<circle cx="46.50" cy="74.75" r="0.35" class="k w1 fk"/>
+<circle cx="48.07" cy="74.75" r="0.35" class="k w1 fk"/>
+<circle cx="44.93" cy="75.92" r="0.35" class="k w1 fk"/>
+<circle cx="46.50" cy="75.92" r="0.35" class="k w1 fk"/>
+<circle cx="48.07" cy="75.92" r="0.35" class="k w1 fk"/>
+<rect x="43.90" y="50.70" width="5.20" height="10.60" class="k w1 dash"/>
+</g>
+<text x="49.00" y="37.00" class="t tiny2 b" text-anchor="start">A0 → pompe (CT)</text>
+<text x="90.50" y="102.50" class="t tiny2 b" text-anchor="middle">BASSIN</text>
+<text x="52.50" y="80.10" class="t tiny2 b" text-anchor="start">crépine d'aspiration</text>
+<line x1="43.00" y1="89.80" x2="43.00" y2="94.20" class="k w1"/>
+<line x1="138.00" y1="89.80" x2="138.00" y2="94.20" class="k w1"/>
+<line x1="41.80" y1="93.00" x2="139.20" y2="93.00" class="k w1"/>
+<line x1="42.10" y1="93.90" x2="43.90" y2="92.10" class="k w3"/>
+<line x1="137.10" y1="93.90" x2="138.90" y2="92.10" class="k w3"/>
+<text x="90.50" y="92.10" class="t dimt" text-anchor="middle" style="font-size:2.4px">1.90</text>
+<line x1="145.80" y1="62.50" x2="146.20" y2="62.50" class="k w1"/>
+<line x1="145.80" y1="87.50" x2="146.20" y2="87.50" class="k w1"/>
+<line x1="145.00" y1="61.30" x2="145.00" y2="88.70" class="k w1"/>
+<line x1="144.10" y1="61.60" x2="145.90" y2="63.40" class="k w3"/>
+<line x1="144.10" y1="86.60" x2="145.90" y2="88.40" class="k w3"/>
+<text x="145.90" y="75.00" class="t dimt" text-anchor="middle" transform="rotate(90.00 145.90 75.00)" style="font-size:2.4px">0.50</text>
+<line x1="43.00" y1="55.70" x2="43.00" y2="55.30" class="k w1"/>
+<line x1="46.50" y1="55.70" x2="46.50" y2="55.30" class="k w1"/>
+<line x1="41.80" y1="56.50" x2="47.70" y2="56.50" class="k w1"/>
+<line x1="42.10" y1="57.40" x2="43.90" y2="55.60" class="k w3"/>
+<line x1="45.60" y1="57.40" x2="47.40" y2="55.60" class="k w3"/>
+<text x="44.75" y="55.60" class="t dimt" text-anchor="middle" style="font-size:2.2px">0.07</text>
+<text x="90.00" y="26.00" class="t ct" text-anchor="middle">PLAN DU PUISARD (cage déposée)  1/20</text>
+<defs><clipPath id="c4pa"><rect x="168" y="32" width="140" height="68"/></clipPath></defs><g clip-path="url(#c4pa)">
+<rect x="172.00" y="61.00" width="125.00" height="37.50" class="k w1 fea"/>
+<rect x="172.00" y="51.00" width="125.00" height="10.00" class="k w3 fcc"/>
+<rect x="177.00" y="51.00" width="115.00" height="27.50" class="k w3 fcc"/>
+<rect x="177.00" y="78.50" width="115.00" height="14.00" class="k w1 fst"/>
+<rect x="172.00" y="42.00" width="125.00" height="7.50" class="k w1 fw"/>
+<rect x="187.00" y="49.50" width="95.00" height="17.50" class="k w1 fw"/>
+<line x1="172.00" y1="49.50" x2="187.00" y2="49.50" class="memb"/>
+<polyline points="187.00,49.50 187.00,67.00 282.00,67.00 282.00,49.50" class="memb"/>
+<line x1="282.00" y1="49.50" x2="297.00" y2="49.50" class="memb"/>
+<rect x="185.50" y="49.35" width="98.00" height="0.80" class="k w2 fk"/>
+<circle cx="190.50" cy="61.00" r="2.75" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.35"/>
+<circle cx="190.50" cy="61.00" r="1.57" style="fill:#fbfcfd;stroke:var(--ink);stroke-width:.25"/>
+<line x1="214.50" y1="34.50" x2="202.00" y2="61.00" style="stroke:#1683a8;stroke-width:.4;stroke-dasharray:1.2 .8"/>
+<line x1="244.50" y1="34.50" x2="232.00" y2="61.00" style="stroke:#1683a8;stroke-width:.4;stroke-dasharray:1.2 .8"/>
+<line x1="269.50" y1="34.50" x2="257.00" y2="61.00" style="stroke:#1683a8;stroke-width:.4;stroke-dasharray:1.2 .8"/>
+</g>
+<polygon points="289.10,47.30 291.90,47.30 290.50,49.50" class="k w1 fk"/>
+<line x1="287.50" y1="49.50" x2="293.50" y2="49.50" class="k w1"/>
+<text x="292.70" y="46.90" class="t lvl" text-anchor="start">-2.65</text>
+<polygon points="289.10,64.80 291.90,64.80 290.50,67.00" class="k w1 fk"/>
+<line x1="287.50" y1="67.00" x2="293.50" y2="67.00" class="k w1"/>
+<text x="292.70" y="64.40" class="t lvl" text-anchor="start">-3.00</text>
+<line x1="176.30" y1="49.50" x2="176.70" y2="49.50" class="k w1"/>
+<line x1="176.30" y1="67.00" x2="176.70" y2="67.00" class="k w1"/>
+<line x1="175.50" y1="48.30" x2="175.50" y2="68.20" class="k w1"/>
+<line x1="174.60" y1="48.60" x2="176.40" y2="50.40" class="k w3"/>
+<line x1="174.60" y1="66.10" x2="176.40" y2="67.90" class="k w3"/>
+<text x="176.40" y="58.25" class="t dimt" text-anchor="middle" transform="rotate(90.00 176.40 58.25)" style="font-size:2.4px">0.35</text>
+<text x="193.90" y="57.80" class="t tiny2 b" text-anchor="start">crépine</text>
+<text x="244.50" y="31.50" class="t tiny2" text-anchor="middle">l'eau passe par la cage</text>
+<text x="172.00" y="104.50" class="t tiny2" text-anchor="start" style="font-size:2.2px">Niveaux : fond du bassin -2.65 - fond du puisard -3.00 - axe de la crépine et de A0 -2.88</text>
+<text x="239.00" y="26.00" class="t ct" text-anchor="middle">COUPE LONGITUDINALE DU PUISARD  1/20</text>
+<defs><clipPath id="c4pb"><rect x="24" y="124" width="150" height="88"/></clipPath></defs><g clip-path="url(#c4pb)">
+<rect x="30.00" y="132.00" width="39.00" height="130.00" class="k w1 fgr"/>
+<rect x="69.00" y="132.00" width="20.00" height="38.00" class="k w3 fcc"/>
+<rect x="69.00" y="170.00" width="133.00" height="75.00" class="k w1 fea"/>
+<rect x="69.00" y="150.00" width="128.00" height="20.00" class="k w3 fcc"/>
+<rect x="69.00" y="150.00" width="93.00" height="55.00" class="k w3 fcc"/>
+<rect x="89.00" y="134.00" width="108.00" height="13.00" class="k w1 fw"/>
+<rect x="92.00" y="147.00" width="50.00" height="35.00" class="k w1 fw"/>
+<polyline points="89.00,132.00 89.00,182.00 142.00,182.00 142.00,147.00 197.00,147.00" class="memb"/>
+<rect x="89.00" y="146.70" width="56.00" height="0.80" class="k w2 fk"/>
+<polyline points="106.00,170.00 37.00,170.00 37.00,130.00" style="fill:none;stroke:#3c4a55;stroke-width:6.3;stroke-linejoin:round;opacity:.9"/>
+<rect x="106.00" y="164.50" width="14.00" height="1.10" style="fill:#8c98a1;stroke:#8c98a1;stroke-width:.04"/>
+<rect x="106.00" y="165.60" width="14.00" height="1.65" style="fill:#dfe5e9;stroke:#dfe5e9;stroke-width:.04"/>
+<rect x="106.00" y="167.25" width="14.00" height="1.54" style="fill:#f8fafb;stroke:#f8fafb;stroke-width:.04"/>
+<rect x="106.00" y="168.79" width="14.00" height="1.10" style="fill:#c3ccd3;stroke:#c3ccd3;stroke-width:.04"/>
+<rect x="106.00" y="169.89" width="14.00" height="0.88" style="fill:#9ba7b0;stroke:#9ba7b0;stroke-width:.04"/>
+<rect x="106.00" y="170.77" width="14.00" height="1.87" style="fill:#e3e8ec;stroke:#e3e8ec;stroke-width:.04"/>
+<rect x="106.00" y="172.64" width="14.00" height="1.76" style="fill:#bcc6cd;stroke:#bcc6cd;stroke-width:.04"/>
+<rect x="106.00" y="174.40" width="14.00" height="1.10" style="fill:#86929b;stroke:#86929b;stroke-width:.04"/>
+<rect x="106.00" y="164.50" width="14.00" height="11.00" style="fill:none;stroke:var(--ink);stroke-width:0.35"/>
+<circle cx="107.17" cy="166.07" r="0.45" class="k w1 fk"/>
+<circle cx="107.17" cy="168.69" r="0.45" class="k w1 fk"/>
+<circle cx="107.17" cy="171.31" r="0.45" class="k w1 fk"/>
+<circle cx="107.17" cy="173.93" r="0.45" class="k w1 fk"/>
+<circle cx="109.50" cy="166.07" r="0.45" class="k w1 fk"/>
+<circle cx="109.50" cy="168.69" r="0.45" class="k w1 fk"/>
+<circle cx="109.50" cy="171.31" r="0.45" class="k w1 fk"/>
+<circle cx="109.50" cy="173.93" r="0.45" class="k w1 fk"/>
+<circle cx="111.83" cy="166.07" r="0.45" class="k w1 fk"/>
+<circle cx="111.83" cy="168.69" r="0.45" class="k w1 fk"/>
+<circle cx="111.83" cy="171.31" r="0.45" class="k w1 fk"/>
+<circle cx="111.83" cy="173.93" r="0.45" class="k w1 fk"/>
+<circle cx="114.17" cy="166.07" r="0.45" class="k w1 fk"/>
+<circle cx="114.17" cy="168.69" r="0.45" class="k w1 fk"/>
+<circle cx="114.17" cy="171.31" r="0.45" class="k w1 fk"/>
+<circle cx="114.17" cy="173.93" r="0.45" class="k w1 fk"/>
+<circle cx="116.50" cy="166.07" r="0.45" class="k w1 fk"/>
+<circle cx="116.50" cy="168.69" r="0.45" class="k w1 fk"/>
+<circle cx="116.50" cy="171.31" r="0.45" class="k w1 fk"/>
+<circle cx="116.50" cy="173.93" r="0.45" class="k w1 fk"/>
+<circle cx="118.83" cy="166.07" r="0.45" class="k w1 fk"/>
+<circle cx="118.83" cy="168.69" r="0.45" class="k w1 fk"/>
+<circle cx="118.83" cy="171.31" r="0.45" class="k w1 fk"/>
+<circle cx="118.83" cy="173.93" r="0.45" class="k w1 fk"/>
+<rect x="119.60" y="164.50" width="0.80" height="11.00" class="k w2 fs"/>
+<rect x="68.40" y="165.60" width="21.20" height="8.80" class="k w1 dash"/>
+</g>
+<text x="41.50" y="144.00" class="t tiny2 b" text-anchor="start">A0 Ø63 → pompe (CT)</text>
+<text x="147.00" y="145.50" class="t tiny2 b" text-anchor="start">cage au ras du fond</text>
+<text x="113.00" y="161.50" class="t tiny2 b" text-anchor="middle">crépine inox Ø110</text>
+<text x="79.00" y="179.00" class="t tiny2 b" text-anchor="middle">fourreau à collerette</text>
+<line x1="92.00" y1="186.20" x2="92.00" y2="185.80" class="k w1"/>
+<line x1="142.00" y1="186.20" x2="142.00" y2="185.80" class="k w1"/>
+<line x1="90.80" y1="187.00" x2="143.20" y2="187.00" class="k w1"/>
+<line x1="91.10" y1="187.90" x2="92.90" y2="186.10" class="k w3"/>
+<line x1="141.10" y1="187.90" x2="142.90" y2="186.10" class="k w3"/>
+<text x="117.00" y="186.10" class="t dimt" text-anchor="middle" style="font-size:2.4px">0.50</text>
+<text x="94.00" y="120.00" class="t ct" text-anchor="middle">COUPE TRANSVERSALE SUIVANT A0  1/10</text>
+<rect x="182.00" y="120.00" width="40.00" height="26.00" class="k w2 fs"/>
+<circle cx="184.40" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="185.60" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="184.40" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="185.60" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="184.40" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="185.60" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="184.40" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="185.60" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="184.40" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="185.60" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="184.40" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="186.80" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="188.00" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="186.80" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="188.00" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="186.80" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="188.00" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="186.80" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="188.00" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="186.80" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="188.00" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="186.80" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="189.20" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="190.40" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="189.20" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="190.40" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="189.20" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="190.40" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="189.20" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="190.40" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="189.20" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="190.40" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="189.20" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="191.60" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="192.80" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="191.60" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="192.80" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="191.60" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="192.80" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="191.60" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="192.80" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="191.60" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="192.80" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="191.60" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="194.00" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="195.20" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="194.00" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="195.20" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="194.00" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="195.20" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="194.00" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="195.20" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="194.00" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="195.20" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="194.00" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="196.40" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="197.60" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="196.40" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="197.60" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="196.40" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="197.60" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="196.40" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="197.60" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="196.40" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="197.60" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="196.40" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="198.80" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="200.00" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="198.80" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="200.00" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="198.80" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="200.00" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="198.80" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="200.00" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="198.80" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="200.00" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="198.80" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="201.20" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="202.40" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="201.20" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="202.40" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="201.20" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="202.40" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="201.20" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="202.40" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="201.20" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="202.40" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="201.20" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="203.60" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="204.80" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="203.60" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="204.80" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="203.60" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="204.80" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="203.60" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="204.80" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="203.60" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="204.80" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="203.60" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="206.00" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="207.20" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="206.00" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="207.20" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="206.00" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="207.20" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="206.00" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="207.20" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="206.00" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="207.20" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="206.00" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="208.40" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="209.60" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="208.40" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="209.60" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="208.40" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="209.60" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="208.40" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="209.60" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="208.40" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="209.60" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="208.40" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="210.80" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="212.00" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="210.80" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="212.00" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="210.80" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="212.00" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="210.80" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="212.00" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="210.80" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="212.00" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="210.80" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="213.20" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="214.40" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="213.20" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="214.40" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="213.20" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="214.40" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="213.20" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="214.40" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="213.20" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="214.40" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="213.20" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="215.60" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="216.80" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="215.60" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="216.80" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="215.60" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="216.80" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="215.60" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="216.80" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="215.60" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="216.80" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="215.60" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="218.00" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="219.20" cy="124.48" r="0.80" class="k w1"/>
+<circle cx="218.00" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="219.20" cy="128.64" r="0.80" class="k w1"/>
+<circle cx="218.00" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="219.20" cy="132.79" r="0.80" class="k w1"/>
+<circle cx="218.00" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="219.20" cy="136.95" r="0.80" class="k w1"/>
+<circle cx="218.00" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="219.20" cy="141.11" r="0.80" class="k w1"/>
+<circle cx="218.00" cy="143.18" r="0.80" class="k w1"/>
+<circle cx="220.40" cy="122.40" r="0.80" class="k w1"/>
+<circle cx="220.40" cy="126.56" r="0.80" class="k w1"/>
+<circle cx="220.40" cy="130.71" r="0.80" class="k w1"/>
+<circle cx="220.40" cy="134.87" r="0.80" class="k w1"/>
+<circle cx="220.40" cy="139.03" r="0.80" class="k w1"/>
+<circle cx="220.40" cy="143.18" r="0.80" class="k w1"/>
+<rect x="176.00" y="114.00" width="6.00" height="32.00" class="k w2 fhx"/>
+<circle cx="186.00" cy="124.00" r="1.20" class="k w2 fs"/>
+<line x1="184.40" y1="149.20" x2="184.40" y2="148.80" class="k w1"/>
+<line x1="186.80" y1="149.20" x2="186.80" y2="148.80" class="k w1"/>
+<line x1="183.20" y1="150.00" x2="188.00" y2="150.00" class="k w1"/>
+<line x1="183.50" y1="150.90" x2="185.30" y2="149.10" class="k w3"/>
+<line x1="185.90" y1="150.90" x2="187.70" y2="149.10" class="k w3"/>
+<text x="185.60" y="149.10" class="t dimt" text-anchor="middle" style="font-size:2.3px">12</text>
+<text x="202.00" y="117.00" class="t cl" text-anchor="middle">DÉTAIL DE LA CAGE  1/5</text>
+<text x="226.00" y="122.00" class="t tiny2" text-anchor="start" style="font-size:2.3px">Tôle inox 316L ép. 3 mm, trous Ø8</text>
+<text x="226.00" y="126.30" class="t tiny2" text-anchor="start" style="font-size:2.3px">en quinconce au pas de 12 mm</text>
+<text x="226.00" y="130.60" class="t tiny2" text-anchor="start" style="font-size:2.3px">vide 40 %, 2 panneaux</text>
+<text x="226.00" y="134.90" class="t tiny2" text-anchor="start" style="font-size:2.3px">cadre cornière 30 × 30 scellé,</text>
+<text x="226.00" y="139.20" class="t tiny2" text-anchor="start" style="font-size:2.3px">vis inox inviolables (clé spéciale)</text>
+<text x="176.00" y="160.00" class="t cl" text-anchor="start">CALCUL DU PUISARD ET DE L'ASPIRATION</text>
+<rect x="176.00" y="162.00" width="136.00" height="52.80" class="k w2 fs"/>
+<rect x="176.00" y="162.00" width="136.00" height="4.40" class="k w2 fh"/>
+<line x1="234.00" y1="162.00" x2="234.00" y2="214.80" class="k w1"/>
+<line x1="176.00" y1="166.40" x2="312.00" y2="166.40" class="k w1"/>
+<line x1="176.00" y1="170.80" x2="312.00" y2="170.80" class="k w1"/>
+<line x1="176.00" y1="175.20" x2="312.00" y2="175.20" class="k w1"/>
+<line x1="176.00" y1="179.60" x2="312.00" y2="179.60" class="k w1"/>
+<line x1="176.00" y1="184.00" x2="312.00" y2="184.00" class="k w1"/>
+<line x1="176.00" y1="188.40" x2="312.00" y2="188.40" class="k w1"/>
+<line x1="176.00" y1="192.80" x2="312.00" y2="192.80" class="k w1"/>
+<line x1="176.00" y1="197.20" x2="312.00" y2="197.20" class="k w1"/>
+<line x1="176.00" y1="201.60" x2="312.00" y2="201.60" class="k w1"/>
+<line x1="176.00" y1="206.00" x2="312.00" y2="206.00" class="k w1"/>
+<line x1="176.00" y1="210.40" x2="312.00" y2="210.40" class="k w1"/>
+<text x="177.20" y="165.05" class="t cb" text-anchor="start" style="font-size:2.2px">Grandeur</text>
+<text x="235.20" y="165.05" class="t cb" text-anchor="start" style="font-size:2.2px">Valeur</text>
+<text x="177.20" y="169.45" class="t cs" text-anchor="start" style="font-size:2.2px">Débit de la pompe vers la cascade</text>
+<text x="235.20" y="169.45" class="t cs" text-anchor="start" style="font-size:2.2px">9 m³/h - recyclage en 5.6 h</text>
+<text x="177.20" y="173.85" class="t cs" text-anchor="start" style="font-size:2.2px">Passage libre de la cage</text>
+<text x="235.20" y="173.85" class="t cs" text-anchor="start" style="font-size:2.2px">1.90 × 0.50 × 0.40 = 0.383 m²</text>
+<text x="177.20" y="178.25" class="t cs" text-anchor="start" style="font-size:2.2px">Vitesse au travers de la cage</text>
+<text x="235.20" y="178.25" class="t cs" text-anchor="start" style="font-size:2.2px">0.0065 m/s (limite usuelle 0.5 m/s)</text>
+<text x="177.20" y="182.65" class="t cs" text-anchor="start" style="font-size:2.2px">Cage plus grande qu'un corps</text>
+<text x="235.20" y="182.65" class="t cs" text-anchor="start" style="font-size:2.2px">≥ 457 × 584 mm : oui</text>
+<text x="177.20" y="187.05" class="t cs" text-anchor="start" style="font-size:2.2px">Vitesse dans l'aspiration A0 Ø63</text>
+<text x="235.20" y="187.05" class="t cs" text-anchor="start" style="font-size:2.2px">1.11 m/s (usuel ≤ 1.5 m/s)</text>
+<text x="177.20" y="191.45" class="t cs" text-anchor="start" style="font-size:2.2px">Pompe (dans le compartiment CT)</text>
+<text x="235.20" y="191.45" class="t cs" text-anchor="start" style="font-size:2.2px">axe d'aspiration -0.68, au-dessus du plan d'eau -0.85</text>
+<text x="177.20" y="195.85" class="t cs" text-anchor="start" style="font-size:2.2px">Hauteur d'aspiration, bassin plein</text>
+<text x="235.20" y="195.85" class="t cs" text-anchor="start" style="font-size:2.2px">0.85 m (pertes comprises)</text>
+<text x="177.20" y="200.25" class="t cs" text-anchor="start" style="font-size:2.2px">Hauteur d'aspiration, fin de vidange</text>
+<text x="235.20" y="200.25" class="t cs" text-anchor="start" style="font-size:2.2px">2.62 m &lt; 3 m (auto-amorçage de la pompe)</text>
+<text x="177.20" y="204.65" class="t cs" text-anchor="start" style="font-size:2.2px">NPSH disponible en fin de vidange</text>
+<text x="235.20" y="204.65" class="t cs" text-anchor="start" style="font-size:2.2px">7.4 m (pompe usuelle : 2 à 3 m requis)</text>
+<text x="177.20" y="209.05" class="t cs" text-anchor="start" style="font-size:2.2px">HMT tube 1 (cascade)</text>
+<text x="235.20" y="209.05" class="t cs" text-anchor="start" style="font-size:2.2px">1.60 mCE à 9 m³/h</text>
+<text x="177.20" y="213.45" class="t cs" text-anchor="start" style="font-size:2.2px">HMT tube 2 (jardin, début / fin de vidange)</text>
+<text x="235.20" y="213.45" class="t cs" text-anchor="start" style="font-size:2.2px">0.82 / 3.77 mCE à 6 m³/h</text>
+<text x="24.00" y="222.00" class="t cl" text-anchor="start">NOTES</text>
+<text x="24.00" y="228.00" class="t tiny2" text-anchor="start" style="font-size:2.3px">Cage vissée au ras du fond : rien ne dépasse, pas de prise pour les pieds. Aucun appareil électrique dans le puisard.</text>
+<text x="24.00" y="232.30" class="t tiny2" text-anchor="start" style="font-size:2.3px">Entretien de la crépine : fermer VA dans le compartiment CT (porte ouverte = pompe coupée), déposer la cage à la clé,</text>
+<text x="24.00" y="236.60" class="t tiny2" text-anchor="start" style="font-size:2.3px">dévisser la crépine et la rincer. La pompe se règle et s'entretient au sec, dans CT, sans vider le bassin.</text>
+<text x="24.00" y="240.90" class="t tiny2" text-anchor="start" style="font-size:2.3px">Membrane du bassin continue dans le puisard, angles en gorge 5 × 5 ; fourreau à collerette posé avant coulage.</text>
+<rect x="14.00" y="9.00" width="397.00" height="279.00" class="k w4"/>
+<line x1="315.00" y1="9.00" x2="315.00" y2="288.00" class="k w4"/>
+<text x="363.00" y="17.00" class="t cb" text-anchor="middle" style="font-size:4.2px">ROYAUME DU MAROC</text>
+<text x="363.00" y="23.00" class="t ar" text-anchor="middle" style="font-size:4.6px">المملكة المغربية</text>
+<text x="363.00" y="29.00" class="t cs" text-anchor="middle">Province de Tanger-Assilah</text>
+<text x="363.00" y="33.50" class="t cs" text-anchor="middle">Commune Sahel Chamali</text>
+<line x1="315.00" y1="37.00" x2="411.00" y2="37.00" class="k w2"/>
+<text x="318.00" y="43.00" class="t cl" text-anchor="start">PROJET</text>
+<text x="363.00" y="49.00" class="t cb" text-anchor="middle" style="font-size:3.6px">CONSTRUCTION D'UNE PISCINE</text>
+<text x="363.00" y="54.00" class="t cb" text-anchor="middle" style="font-size:3.6px">ET AMÉNAGEMENT DES ABORDS</text>
+<text x="363.00" y="59.00" class="t cs" text-anchor="middle">Variante C : pompe au compartiment CT, deux tubes</text>
+<line x1="315.00" y1="63.00" x2="411.00" y2="63.00" class="k w2"/>
+<text x="318.00" y="69.00" class="t cl" text-anchor="start">SITUATION</text>
+<text x="318.00" y="75.00" class="t cs" text-anchor="start">Douar Ghanem - Terrain dit « Gharsa Foquiya »</text>
+<text x="318.00" y="80.00" class="t cs" text-anchor="start">Superficie : 1551 m² (plan topographique)</text>
+<line x1="315.00" y1="84.00" x2="411.00" y2="84.00" class="k w2"/>
+<text x="318.00" y="90.00" class="t cl" text-anchor="start">MAÎTRE D'OUVRAGE</text>
+<text x="318.00" y="96.00" class="t cs" text-anchor="start">Le propriétaire</text>
+<line x1="315.00" y1="100.00" x2="411.00" y2="100.00" class="k w2"/>
+<text x="318.00" y="106.00" class="t cl" text-anchor="start">CONCEPTION</text>
+<text x="318.00" y="112.50" class="t cb" text-anchor="start" style="font-size:3.8px">AbodyStudio Limited</text>
+<text x="318.00" y="118.00" class="t cs" text-anchor="start">abodystudio.com - Support@abodystudio.com</text>
+<text x="318.00" y="122.50" class="t cs" text-anchor="start">WhatsApp +212 663 033 383</text>
+<line x1="315.00" y1="127.00" x2="411.00" y2="127.00" class="k w2"/>
+<text x="318.00" y="133.00" class="t cl" text-anchor="start">ENTREPRISE (EXÉCUTION)</text>
+<text x="318.00" y="139.50" class="t cb" text-anchor="start" style="font-size:3.8px">ABOUDI BTP Group</text>
+<text x="318.00" y="145.00" class="t cs" text-anchor="start">SARL - RC 168595 Tanger - ICE 003823697000094</text>
+<text x="318.00" y="149.50" class="t cs" text-anchor="start">Tél. +212 717 783 570 / +212 663 033 383</text>
+<line x1="315.00" y1="153.00" x2="411.00" y2="153.00" class="k w2"/>
+<text x="318.00" y="158.50" class="t cl" text-anchor="start">VISA BET / ARCHITECTE</text>
+<rect x="318.00" y="161.00" width="90.00" height="18.00" class="k w1 dash"/>
+<text x="363.00" y="171.50" class="t cs mute" text-anchor="middle">cachet et signature</text>
+<line x1="315.00" y1="233.00" x2="411.00" y2="233.00" class="k w3"/>
+<text x="318.00" y="239.00" class="t cl" text-anchor="start">PLAN</text>
+<text x="363.00" y="248.00" class="t ct" text-anchor="middle">PUISARD ET CAGE</text>
+<text x="363.00" y="258.00" class="t cs mute" text-anchor="middle">Plan, coupes, crépine d'aspiration et détail de la cage</text>
+<line x1="315.00" y1="262.00" x2="411.00" y2="262.00" class="k w2"/>
+<text x="331.00" y="267.00" class="t cl" text-anchor="middle">N°</text>
+<text x="331.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:4.2px">VC-04</text>
+<line x1="347.00" y1="262.00" x2="347.00" y2="276.00" class="k w1"/>
+<text x="363.00" y="267.00" class="t cl" text-anchor="middle">ÉCHELLE</text>
+<text x="363.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">1/20 - 1/10 - 1/5</text>
+<line x1="379.00" y1="262.00" x2="379.00" y2="276.00" class="k w1"/>
+<text x="395.00" y="267.00" class="t cl" text-anchor="middle">INDICE</text>
+<text x="395.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">L - v2.5.0</text>
+<line x1="315.00" y1="276.00" x2="411.00" y2="276.00" class="k w2"/>
+<text x="318.00" y="281.00" class="t cs" text-anchor="start">Date : 11/12/2026</text>
+<text x="408.00" y="281.00" class="t cs" text-anchor="end">Phase : EXE</text>
+<text x="318.00" y="285.60" class="t cs mute" text-anchor="start">Cotes en mètres - niveaux / ±0.00 = sol fini RDC</text></svg>

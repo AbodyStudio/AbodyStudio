@@ -1,4 +1,4 @@
-"""Variante C - pompe au puisard, deux tubes : planches VC-01 à VC-08 (dossier complet, indice H).
+"""Variante C - prise d'eau au puisard, pompe de piscine au compartiment CT, deux tubes : planches VC-01 à VC-08.
 
 Author: AbodyStudio Limited - https://abodystudio.com/
 """
@@ -13,23 +13,23 @@ import variant_c as C
 import sheets_b as SB
 from sheets_b import (Iso, iso_box, iso_cyl, iso_tube, _poly, place_callouts, valve, check, gauge, pump_sym, callout, sec_mark,
                       rot_view, draw_cascade_plan, route, _earth, _offset_poly, _brk, money, CASC_V, CASC_MID)
-from variant_c import PIT, CAGE, PUMP_C, STUB_Z, OUT_STUB_Y, CABLE_Y, RV, AL, OUTLET, ROUTES, WALL_OUT, R as RC
+from variant_c import PIT, CAGE, PUMP, STUB_Z, A0_Y, INTAKE, DRAIN, RV, AL, OUTLET, ROUTES, WALL_OUT, R as RC
 from variant_b import COFFRET, CASCADE, SLOT, CASC_BACK, NE_A2, SE_A2
 
 SB.TUBE.update({
-    "t0": ("#3c4a55", "T0 refoulement de la pompe"),
+    "t0": ("#3c4a55", "A0 aspiration : puisard → pompe"),
     "t2": ("#8a5a2b", "Tube 2 → jardin"),
     "t1": ("#1b8a5a", "Tube 1 → cascade → bassin"),
 })
 TUBE = SB.TUBE
 
 VC_SHEETS = [
-    ("VC-01", "Pompe immergée dans le puisard", "Vue rapprochée : pompe, cage, tubes 1 et 2", "s.é."),
+    ("VC-01", "Puisard et prise d'eau", "Vue rapprochée : cage, crépine, aspiration A0, principe", "s.é."),
     ("VC-02", "Plan général du bassin", "Puisard et cage, cascade et compartiment CT, réseaux", "1/50"),
-    ("VC-03", "Coupes A-A et B-B", "Coupe longitudinale, coupe dans l'axe de la pompe, aciers", "1/50"),
-    ("VC-04", "Puisard et cage de la pompe", "Plan, coupes et détail de la cage", "1/20 - 1/10 - 1/5"),
-    ("VC-05", "Pompe de forage 24 V", "Élévation, détail, boîtier AL, coupe et exigences", "1/10 - 1/5 - 1/2"),
-    ("VC-06", "Tubes 1 et 2, cascade, compartiment CT", "Tracés, coupe cascade - puisard, compartiment, pertes de charge", "1/200 - 1/25 - 1/20"),
+    ("VC-03", "Coupes A-A et B-B", "Coupe longitudinale, coupe dans l'axe du puisard, aciers", "1/50"),
+    ("VC-04", "Puisard et cage", "Plan, coupes, crépine d'aspiration et détail de la cage", "1/20 - 1/10 - 1/5"),
+    ("VC-05", "Pompe de piscine et compartiment CT", "Coupe D-D, coupe E-E du compartiment, pompe, boîtier AL, exigences", "1/25 - 1/20 - 1/10"),
+    ("VC-06", "Tubes 1 et 2, cascade, compartiment CT", "Tracés, coupe cascade - puisard, plan du compartiment, pertes de charge", "1/200 - 1/25 - 1/20"),
     ("VC-07", "Sécurité électrique", "Volumes, boîtier AL, unifilaire, liaisons", "1/100 - s.é."),
     ("VC-08", "Nomenclature et coûts", "Composants, coûts, exploitation, options", "-"),
     ("PL-01", "Plan de masse", "Implantation sur le plan topographique", "1/250"),
@@ -38,17 +38,20 @@ VC_SHEETS = [
 ]
 ZF = FLOOR_DEEP
 fin = FINISH
+INK = "var(--ink)"
+WATER_C = "#1683a8"
 
 
-def _dc_line(s, pts, w=0.9):
-    s.add(f'<polyline points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in pts)}" style="fill:none;stroke:#7b3fb0;stroke-width:{w};stroke-dasharray:2.4 .8 .6 .8;stroke-linejoin:round;stroke-linecap:round"/>')
+def _pts(pts):
+    return " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
 
 
 # ==========================================================================
 # Axonometric close-up of the pit (pool-local a = x from the NW wall, b = y from the SW wall)
 # ==========================================================================
 
-ISO_EXT = dict(xa=-0.50, xb=0.85, ya=1.25, yb=3.75, zb=-3.30, zt=-2.30)
+ISO_EXT = dict(xa=-0.70, xb=0.85, ya=1.25, yb=3.75, zb=-3.30, zt=-2.30)
+RISER_X = RV["pu"] - POOL["u0"]          # pool-local x of the suction riser behind the NW wall
 
 
 def fit_iso(S_, box):
@@ -58,6 +61,25 @@ def fit_iso(S_, box):
     pts = [I(a, b, z) for a in (e["xa"], e["xb"]) for b in (e["ya"], e["yb"]) for z in (e["zb"], ZF + 0.34)]
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return ((box[0] + box[2]) / 2 - (min(xs) + max(xs)) / 2, (box[1] + box[3]) / 2 - (min(ys) + max(ys)) / 2)
+
+
+def draw_intake_iso(s, I):
+    """Suction A0: puddle-flange stub through the NW wall, perforated intake strainer lying in the pit."""
+    ya, za = A0_Y, STUB_Z
+    r = INTAKE["D"] / 2
+    x0, x1 = INTAKE["x0"], INTAKE["x1"]
+    iso_tube(s, I, [(-0.02, ya, za), (x0, ya, za)], "t0", 0.063, arrows=False)
+    iso_cyl(s, I, "a", (ya, za), 0.050, -0.012, 0.012, body="#9aa6ae", cap="#c0c9d0", n=20, w=0.2)
+    iso_cyl(s, I, "a", (ya, za), r, x0, x1, body="#c3ccd3", cap="#e3e8ec", n=28, w=0.3)
+    for k_ in range(5):
+        xx = x0 + 0.015 + k_ * (x1 - x0 - 0.03) / 4
+        for t in range(-40, 140, 22):
+            px, py = I(xx, ya + r * math.cos(math.radians(t)), za + r * math.sin(math.radians(t)))
+            s.add(f'<ellipse cx="{px:.2f}" cy="{py:.2f}" rx="0.32" ry="0.22" style="fill:#2c3840"/>')
+    x_, y_ = I(x1, ya, za)
+    for k_ in range(-2, 3):
+        a_, b_ = I(x1, ya + k_ * r / 3, za - r * math.sqrt(1 - (k_ / 3) ** 2)), I(x1, ya + k_ * r / 3, za + r * math.sqrt(1 - (k_ / 3) ** 2))
+        s.line(a_, b_, "k w1")
 
 
 def draw_pit_iso(s, S_, box):
@@ -88,18 +110,12 @@ def draw_pit_iso(s, S_, box):
     _poly(s, [I(0, y0, ZF), I(0, y1, ZF), I(0, y1, zpf), I(0, y0, zpf)], "#bfe2ef")
     _poly(s, [I(0, y0, ZF), I(x1, y0, ZF), I(x1, y0, zpf), I(0, y0, zpf)], "#a9d6e8")
     _poly(s, [I(0, y0, zpf), I(x1, y0, zpf), I(x1, y1, zpf), I(0, y1, zpf)], "#d3ecf5")
-    # stubs through the NW wall: outlet T0, skimmers, cable conduit
-    for (yy, r_, cl) in ((OUT_STUB_Y, 0.035, "#3c4a55"), (CABLE_Y, 0.022, "#2a86d8")):
-        iso_cyl(s, I, "a", (yy, STUB_Z), r_, -0.01, 0.04, body="#9aa6ae", cap=cl, n=20, w=0.2)
-    # pipes outside the wall rising to the cut (behind the wall in this view: dashed)
-    for (yy, kind, d) in ((OUT_STUB_Y, "t0", 0.063),):
-        pts = [I(0.0, yy, STUB_Z), I(wall0 - 0.12, yy, STUB_Z), I(wall0 - 0.12, yy, zt)]
-        s.add(f'<polyline points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in pts)}" style="fill:none;stroke:{TUBE[kind][0]};stroke-width:{d * S_:.2f};stroke-linejoin:round;opacity:.45"/>')
-    s.add(f'<polyline points="{_pts([I(0.0, CABLE_Y, STUB_Z), I(wall0 / 2, CABLE_Y, STUB_Z), I(wall0 / 2, CABLE_Y, zt)])}" style="fill:none;stroke:{BLUE[1]};stroke-width:.9;stroke-linejoin:round;opacity:.55"/>')
-    # cage frame (rim) on the floor, drawn under the pump so that the pump stays readable (x-ray view)
+    # suction A0 behind the wall: horizontal to the riser, then up to the compartment CT (dashed: inside the backfill)
+    pts = [I(wall0, A0_Y, STUB_Z), I(RISER_X, A0_Y, STUB_Z), I(RISER_X, A0_Y, zt)]
+    s.add(f'<polyline points="{_pts(pts)}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:{0.063 * S_:.2f};stroke-linejoin:round;opacity:.45"/>')
+    # cage frame (rim) on the floor
     _poly(s, [I(x0 - 0.03, y0 - 0.03, ZF + 0.002), I(x1 + 0.03, y0 - 0.03, ZF + 0.002), I(x1 + 0.03, y1 + 0.03, ZF + 0.002), I(x0 - 0.03, y1 + 0.03, ZF + 0.002)], "none", stroke="var(--ink)", w=0.8)
-    # cradle + borehole-type pump lying along y, inside its cooling sleeve
-    draw_borehole_iso(s, I)
+    draw_intake_iso(s, I)
     # front cut of the pit box (x = x1 face and y = y1 face): section of the caisson
     _poly(s, [I(x1, y0 - 0.20, ZF), I(x1, y1 + 0.20, ZF), I(x1, y1 + 0.20, zpit_s), I(x1, y0 - 0.20, zpit_s)], "none", stroke="#5b6b76", w=0.25, extra=";stroke-dasharray:1.4 .9")
     _poly(s, [I(-0.0, y1, ZF), I(x1, y1, ZF), I(x1, y1, zpf), I(0, y1, zpf)], "none", stroke="#5b6b76", w=0.25, extra=";stroke-dasharray:1.4 .9")
@@ -122,193 +138,50 @@ def draw_pit_iso(s, S_, box):
             yy = y0 + (j + 0.5) * (y1 - y0) / ny
             x_, y_ = I(xx, yy, zl)
             s.add(f'<ellipse cx="{x_:.2f}" cy="{y_:.2f}" rx="0.62" ry="0.36" style="fill:#3c4a55;opacity:.75"/>')
-    # water level hint and break lines on the cut walls
-    for (yy, kind) in ((OUT_STUB_Y, "t0"),):
-        x_, y_ = I(wall0 - 0.12, yy, zt)
-        s.line((x_ - 2.6, y_ + 1.0), (x_ + 2.6, y_ - 1.0), "k w2")
-    x_, y_ = I(wall0 / 2, CABLE_Y, zt)
-    s.line((x_ - 2.0, y_ + 0.8), (x_ + 2.0, y_ - 0.8), "k w2")
+    # flow arrows: pool water through the cage, into the strainer
+    mk = f"arw-{s.id}"
+    s.add(f'<defs><marker id="{mk}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="{WATER_C}"/></marker></defs>')
+    for (xx, yy) in ((0.18, 2.10), (0.32, 2.70), (0.20, 3.10)):
+        a_, b_ = I(xx, yy, ZF + 0.22), I(xx, yy, ZF - 0.10)
+        s.add(f'<line x1="{a_[0]:.2f}" y1="{a_[1]:.2f}" x2="{b_[0]:.2f}" y2="{b_[1]:.2f}" style="stroke:{WATER_C};stroke-width:.5;marker-end:url(#{mk})"/>')
+    x_, y_ = I(RISER_X, A0_Y, zt)
+    s.line((x_ - 2.6, y_ + 1.0), (x_ + 2.6, y_ - 1.0), "k w2")
     return I
-
-
-# --------------------------------------------------------------------------
-# The pump drawn like the owner's photo: polished stainless body and motor, brass head and rings,
-# yellow band, white plates, perforated inlet, blue flat cable strapped along the body.
-# Shade bands: (angle from, angle to, colour) around the axis; visible half in the axonometric = -45..135 deg
-# --------------------------------------------------------------------------
-STEEL = [(-45, -25, "#8c98a1"), (-25, 5, "#c0c9d0"), (5, 24, "#edf1f4"), (24, 40, "#9ba7b0"),
-         (40, 72, "#f8fafb"), (72, 100, "#cbd3d9"), (100, 120, "#aab5bd"), (120, 135, "#838f98")]
-MESH = [(-45, -20, "#7d8a93"), (-20, 30, "#b3bec6"), (30, 80, "#dfe5e9"), (80, 135, "#99a5ae")]
-BRASS = [(-45, -20, "#8a6420"), (-20, 14, "#c4973c"), (14, 40, "#f2d68e"), (40, 58, "#b5862d"),
-         (58, 96, "#e9c76f"), (96, 135, "#9a7225")]
-YELLOW = [(-45, -15, "#c99a12"), (-15, 30, "#f2c230"), (30, 82, "#ffdb52"), (82, 135, "#d6a618")]
-DARK = [(-45, 20, "#1f272d"), (20, 80, "#4a565e"), (80, 135, "#283137")]
-BLUE = ("#1d5f9e", "#2a86d8", "#9ad0f6")      # flat cable: edge, body, highlight
-INK = "var(--ink)"
-CABLE_T = 100                                   # angle of the cable on the body (upper side, seen in the views)
-
-
-def _pts(pts):
-    return " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
-
-
-def _arc(I, px, pa, r, y, t0, t1, n=8):
-    return [I(px + r * math.cos(math.radians(t0 + (t1 - t0) * k / n)), y,
-              pa + r * math.sin(math.radians(t0 + (t1 - t0) * k / n))) for k in range(n + 1)]
-
-
-def metal_iso(s, I, px, pa, r, ya, yb, pal=STEEL, cap=None, w=0.16):
-    """Shaded cylinder along b (pool y) from ya to yb: bands, silhouettes, near rim, optional end face at yb."""
-    for (ta, tb, col) in pal:
-        _poly(s, _arc(I, px, pa, r, ya, ta, tb, 4) + _arc(I, px, pa, r, yb, ta, tb, 4)[::-1], col, stroke=col, w=0.05)
-    for t in (-45, 135):
-        s.add(f'<polyline points="{_pts([_arc(I, px, pa, r, ya, t, t, 1)[0], _arc(I, px, pa, r, yb, t, t, 1)[0]])}" style="fill:none;stroke:{INK};stroke-width:{w}"/>')
-    s.add(f'<polyline points="{_pts(_arc(I, px, pa, r, ya, -45, 135, 18))}" style="fill:none;stroke:{INK};stroke-width:{w}"/>')
-    if cap:
-        _poly(s, _arc(I, px, pa, r, yb, 0, 360, 32)[:-1], cap, stroke=INK, w=w)
-
-
-def patch_iso(s, I, px, pa, r, ta, tb, ya, yb, fill, stroke="none", w=0.1):
-    """Label or plate stuck on the body (angles ta..tb, from ya to yb)."""
-    rr = r * 1.004
-    _poly(s, _arc(I, px, pa, rr, ya, ta, tb, 6) + _arc(I, px, pa, rr, yb, ta, tb, 6)[::-1], fill, stroke=stroke, w=w)
-
-
-def ring_iso(s, I, px, pa, r, y, col="#5b6b76", w=0.18, t0=-45, t1=135):
-    s.add(f'<polyline points="{_pts(_arc(I, px, pa, r, y, t0, t1, 18))}" style="fill:none;stroke:{col};stroke-width:{w}"/>')
-
-
-def blue_cable(s, pts, w=0.9):
-    """Blue flat submersible cable, as in the photo (screen points)."""
-    p = _pts(pts)
-    for col, ww in ((BLUE[0], w + 0.35), (BLUE[1], w), (BLUE[2], w * 0.28)):
-        s.add(f'<polyline points="{p}" style="fill:none;stroke:{col};stroke-width:{ww:.2f};stroke-linejoin:round;stroke-linecap:round"/>')
-
-
-def draw_borehole_iso(s, I):
-    pc = PUMP_C
-    px, pa, r = pc["x"], pc["axis"], pc["D"] / 2
-    zpf = PIT["floor"]
-    y0, yh, yi, ym, y1 = pc["y0"], pc["y0"] + pc["head_L"], pc["y_inlet"], pc["y_motor"], pc["y1"]
-    sl0, sl1 = pc["sleeve"]
-    # cradle: two rails and three saddles
-    for xx in (px - 0.06, px + 0.06):
-        iso_box(s, I, xx - 0.012, y0 + 0.05, zpf, xx + 0.012, sl1 - 0.05, zpf + pc["cradle"] - 0.02, top="#9aa6ae", fa="#7d8b95", fb="#6b7a84", w=0.12)
-    for yy in (y0 + 0.25, (yi + y1) / 2, y1 - 0.12):
-        iso_box(s, I, px - 0.09, yy - 0.012, zpf + pc["cradle"] - 0.02, px + 0.09, yy + 0.012, pa - r * 0.6, top="#3c4a55", fa="#3c4a55", fb="#2c3840", w=0.1)
-    # outlet: hose T0 -> black barbed adapter -> brass nipple 1-1/4"
-    iso_tube(s, I, [(px, y0 - 0.075, pa), (px - 0.07, y0 - 0.10, pa - 0.02), (0.05, OUT_STUB_Y, STUB_Z)], "t0", 0.040, arrows=False)
-    metal_iso(s, I, px, pa, 0.019, y0 - 0.075, y0 - 0.035, DARK)
-    for k in range(3):
-        ring_iso(s, I, px, pa, 0.0195, y0 - 0.068 + k * 0.011, "#0e1316", 0.25)
-    metal_iso(s, I, px, pa, 0.024, y0 - 0.035, y0, BRASS)
-    for k in range(4):
-        ring_iso(s, I, px, pa, 0.024, y0 - 0.030 + k * 0.007, "#7a561a", 0.12)
-    # brass discharge head, stainless collar with two lifting lugs
-    metal_iso(s, I, px, pa, r, y0, y0 + 0.035, BRASS)
-    ring_iso(s, I, px, pa, r, y0 + 0.012, "#7a561a", 0.14)
-    metal_iso(s, I, px, pa, r, y0 + 0.035, yh, STEEL)
-    for t in (55, 125):
-        x_, y_ = I(px + r * 1.18 * math.cos(math.radians(t)), y0 + 0.048, pa + r * 1.18 * math.sin(math.radians(t)))
-        s.add(f'<circle cx="{x_:.2f}" cy="{y_:.2f}" r="0.75" style="fill:#c0c9d0;stroke:{INK};stroke-width:.14"/>')
-    # stainless pump end (stages) with its plate, yellow band and safety label
-    metal_iso(s, I, px, pa, r, yh, yi, STEEL)
-    patch_iso(s, I, px, pa, r, 30, 112, yh + 0.03, yh + 0.12, "#f3f5f6", "#8c98a1", 0.08)
-    patch_iso(s, I, px, pa, r, 30, 112, yh + 0.03, yh + 0.045, "#3c4a55")
-    for k in range(4):
-        ring_iso(s, I, px, pa, r * 1.006, yh + 0.058 + k * 0.016, "#9aa6ae", 0.1, 38, 104)
-    metal_iso(s, I, px, pa, r * 1.004, yh + 0.28, yh + 0.315, YELLOW, w=0.1)
-    patch_iso(s, I, px, pa, r * 1.006, 52, 92, yh + 0.288, yh + 0.307, "#1f272d")
-    patch_iso(s, I, px, pa, r, 40, 104, yh + 0.44, yh + 0.53, "#ffffff", "#e4572e", 0.16)
-    patch_iso(s, I, px, pa, r, 40, 104, yh + 0.44, yh + 0.455, "#e4572e")
-    # inlet: grooves, brass ring, perforated screen, brass ring
-    metal_iso(s, I, px, pa, r, yi, yi + 0.025, STEEL)
-    for k in range(3):
-        ring_iso(s, I, px, pa, r, yi + 0.006 + k * 0.006, "#4b5963", 0.14)
-    metal_iso(s, I, px, pa, r * 1.04, yi + 0.025, yi + 0.037, BRASS, w=0.12)
-    metal_iso(s, I, px, pa, r, yi + 0.037, ym - 0.012, MESH)
-    for j in range(6):
-        yy = yi + 0.043 + j * (ym - 0.012 - yi - 0.049) / 5
-        for t in range(-30 + (6 if j % 2 else 0), 130, 12):
-            x_, y_ = I(px + r * math.cos(math.radians(t)), yy, pa + r * math.sin(math.radians(t)))
-            s.add(f'<ellipse cx="{x_:.2f}" cy="{y_:.2f}" rx="0.34" ry="0.24" style="fill:#2c3840"/>')
-    metal_iso(s, I, px, pa, r * 1.04, ym - 0.012, ym, BRASS, w=0.12)
-    # motor: two bolts, plate, groove near the end, end face
-    metal_iso(s, I, px, pa, r, ym, y1, STEEL, cap="#cfd7dc")
-    for t in (25, 100):
-        x_, y_ = I(px + r * math.cos(math.radians(t)), ym + 0.025, pa + r * math.sin(math.radians(t)))
-        s.add(f'<circle cx="{x_:.2f}" cy="{y_:.2f}" r="0.45" style="fill:#5b6b76;stroke:{INK};stroke-width:.1"/>')
-    patch_iso(s, I, px, pa, r, 34, 108, ym + 0.08, ym + 0.28, "#eef1f3", "#8c98a1", 0.08)
-    for k in range(7):
-        ring_iso(s, I, px, pa, r * 1.006, ym + 0.10 + k * 0.024, "#9aa6ae", 0.1, 42, 100)
-    for dy in (0.0, 0.006):
-        ring_iso(s, I, px, pa, r, y1 - 0.20 + dy, "#5b6b76", 0.16)
-    x_, y_ = I(px, y1, pa)
-    s.circ(x_, y_, 0.9, "k w1 fs")
-    # blue flat cable: from the motor head, along the inlet and the pump end, off the body at the conduit
-    rc = r * 1.03
-    on_body = [I(px + rc * math.cos(math.radians(CABLE_T)), yy, pa + rc * math.sin(math.radians(CABLE_T)))
-               for yy in (ym + 0.01, CABLE_Y)]
-    lift = I(px - 0.03, CABLE_Y - 0.02, pa + r + 0.05)
-    loop = I(0.10, CABLE_Y + 0.08, STUB_Z + 0.12)
-    blue_cable(s, on_body + [lift, loop, I(0.03, CABLE_Y, STUB_Z + 0.02)])
-    for yy in (yh + 0.20, yh + 0.40, yh + 0.58, yi + 0.012):
-        ring_iso(s, I, px, pa, r * 1.05, yy, "#3c4a55", 0.35, 60, 135)
-    # cooling sleeve (transparent), cable gland at its front, end cap with the skimmer hose and the diaphragm
-    rs = pc["sleeve_D"] / 2
-    e0 = _arc(I, px, pa, rs, sl0, 0, 360, 28)[:-1]
-    e1 = _arc(I, px, pa, rs, sl1, 0, 360, 28)[:-1]
-    from sheets_b import _hull
-    _poly(s, _hull(e0 + e1), "#7cc3dc", stroke="#1683a8", w=0.3, extra=";fill-opacity:.16;stroke-dasharray:1.2 .7")
-    ring_iso(s, I, px, pa, rs, sl0, "#1683a8", 0.35)
-    x_, y_ = I(px + rs * math.cos(math.radians(CABLE_T)), sl0, pa + rs * math.sin(math.radians(CABLE_T)))
-    s.add(f'<circle cx="{x_:.2f}" cy="{y_:.2f}" r="0.8" style="fill:#2c3840;stroke:{INK};stroke-width:.12"/>')
-    _poly(s, e1, "#7cc3dc", stroke="#1683a8", w=0.35, extra=";fill-opacity:.35")
-    for k in range(-3, 4):
-        a_, b_ = I(px + k * rs / 4, sl1, pa - rs * math.sqrt(1 - (k / 4) ** 2)), I(px + k * rs / 4, sl1, pa + rs * math.sqrt(1 - (k / 4) ** 2))
-        s.line(a_, b_, "k w1")
-    for (yy, d) in ((OUT_STUB_Y, 0.04),):
-        x_, y_ = I(0.06, yy, STUB_Z + 0.01)
-        s.rect(x_ - 1.4, y_ - 1.8, 2.8, 3.6, "k w2 fs")
-        s.line((x_ - 1.4, y_ - 1.8), (x_ + 1.4, y_ + 1.8), "k w1")
 
 
 def pit_items():
     x0, x1, y0, y1 = PIT["x0"], PIT["x1"], PIT["y0"], PIT["y1"]
-    pc = PUMP_C
-    px, pa, r = pc["x"], pc["axis"], pc["D"] / 2
-    yh = pc["y0"] + pc["head_L"]
     zl = ZF + 0.32
     wall0 = -(fin + WALL)
-    cz = pa + r * math.sin(math.radians(CABLE_T))
-    cx = px + r * math.cos(math.radians(CABLE_T))
     return [
         ("CG", (x1 - 0.05, (y0 + y1) / 2 + 0.3, zl), f"Cage inox 316L perforée {CAGE['L'] * 1000:.0f} × {CAGE['W'] * 1000:.0f}, 2 panneaux, trous Ø8 (soulevée)"),
         ("CA", (x1 + 0.03, y1, ZF), "Cadre scellé au radier, vis inviolables : cage au ras du fond"),
-        ("TE", (px, pc["y0"] + 0.02, pa + r), f"Tête laiton, sortie {pc['outlet']}, anneaux de levage"),
-        ("RC", (px, pc["y0"] - 0.055, pa + 0.019), "Raccord cannelé + mamelon laiton (comme sur la photo)"),
-        ("ET", (px + r, yh + 0.20, pa), f"Corps inox 4\" (Ø{pc['D'] * 1000:.0f}) : plaque, bande jaune, étiquette"),
-        ("CB", (cx, yh + 0.47, cz + 0.004), f"Câble plat bleu 2 × {pc['cable_s']:g} mm² (TBTS), colliers inox"),
-        ("AS", (px + r, (pc["y_inlet"] + pc["y_motor"]) / 2, pa - r * 0.3), "Crépine perforée entre deux bagues laiton (aspiration)"),
-        ("MO", (px + r * 0.9, (pc["y_motor"] + pc["y1"]) / 2, pa - r * 0.4), f"Moteur {C.U_DC:.0f} V CC immergé (pompe totale {pc['L']:.2f} m)"),
-        ("CH", (px + pc["sleeve_D"] / 2, pc["sleeve"][1] - 0.15, pa), f"Chemise de refroidissement Ø{pc['sleeve_D'] * 1000:.0f} (eau le long du moteur)"),
-        ("EM", (px, pc["sleeve"][1], pa - 0.03), "Embout à grille : l'eau du puisard entre dans la chemise"),
-        ("FR", (px - 0.06, pc["y0"] - 0.10, pa - 0.02), f"Flexible de refoulement {pc['outlet']} et raccord rapide"),
-        ("T0", (wall0 - 0.12, OUT_STUB_Y, -2.40), "Tube T0 Ø63 vers le compartiment CT (té, V1, V2), sous la cascade"),
-        ("BE", (px + 0.06, pc["y0"] + 0.25, PIT["floor"] + 0.02), "Berceau inox, selles sur plots caoutchouc"),
-        ("BC", (0.10, CABLE_Y + 0.08, STUB_Z + 0.12), "Boucle de câble (1 m de mou pour sortir la pompe)"),
-        ("FO", (wall0 / 2, CABLE_Y, -2.45), "Fourreau Ø40 noyé dans le voile → boîtier AL"),
+        ("CR", ((INTAKE["x0"] + INTAKE["x1"]) / 2, A0_Y, STUB_Z + INTAKE["D"] / 2), f"Crépine d'aspiration inox Ø{INTAKE['D'] * 1000:.0f} perforée, au bout de A0"),
+        ("FC", (0.0, A0_Y, STUB_Z), "Fourreau à collerette + bague hydrogonflante dans le voile NO"),
+        ("A0", (RISER_X, A0_Y, -2.45), f"Aspiration A0 Ø63 : remonte derrière le voile jusqu'à la pompe, dans le compartiment CT ({RV['z_in']:+.2f})"),
+        ("EA", (0.32, 2.70, ZF + 0.10), "L'eau du bassin traverse la cage et entre dans la crépine"),
         ("PU", (x1, y0 + 0.15, PIT["floor"]), f"Puisard {CAGE['L']:.2f} × {CAGE['W']:.2f} × {PIT['depth']:.2f}, fond {PIT['floor']:+.2f}"),
         ("CS", (x1, y1 + 0.20, PIT["floor"] - 0.10), "Caisson BA 0.20 + membrane continue du bassin"),
         ("RA", (0.75, 3.60, ZF), f"Fond du bassin {ZF:+.2f} (grand fond, 1.80 m d'eau)"),
+        ("SE", (wall0 / 2, 2.40, -2.30), "Aucun appareil électrique dans le puisard ni dans le bassin, hors projecteurs 12 V"),
     ]
 
 
+def pump_mini(s, x, yb, w=9.0, h=5.0):
+    """Small pool-pump symbol for diagrams: motor, volute, pot with lid (side view), base at yb."""
+    s.rect(x, yb - 0.8, w, 0.8, "k w1 fk")
+    s.add(f'<rect x="{x + 0.3:.2f}" y="{yb - h * 0.78:.2f}" width="{w * 0.42:.2f}" height="{h * 0.56:.2f}" rx=".5" style="fill:#c9d1d7;stroke:var(--ink);stroke-width:.3"/>')
+    s.add(f'<circle cx="{x + w * 0.56:.2f}" cy="{yb - h * 0.50:.2f}" r="{h * 0.36:.2f}" style="fill:#c5d4de;stroke:var(--ink);stroke-width:.3"/>')
+    s.add(f'<rect x="{x + w * 0.70:.2f}" y="{yb - h * 0.82:.2f}" width="{w * 0.27:.2f}" height="{h * 0.82 - 0.8:.2f}" style="fill:#dde7ee;stroke:var(--ink);stroke-width:.3"/>')
+    s.add(f'<rect x="{x + w * 0.68:.2f}" y="{yb - h:.2f}" width="{w * 0.31:.2f}" height="{h * 0.18:.2f}" style="fill:#7cc3dc;fill-opacity:.5;stroke:{WATER_C};stroke-width:.3"/>')
+    return (x + w, yb - h * 0.52), (x + w * 0.56, yb - h * 0.86)
+
+
 def draw_principle(s, x0, y0, w, h):
-    """Whole path, not to scale: pit -> T0 -> compartment CT (tee, V1, V2) -> tube 1 -> cascade above the pit -> pool ;
-    tube 2 -> soakaway / orchard. The cascade and the CT are at the deep end, on the right."""
+    """Whole path, not to scale: pit (intake under the cage) -> A0 -> compartiment CT (VA, pump, tee, V1, V2) -> tube 1 -> cascade
+    above the pit -> pool ; tube 2 -> soakaway / orchard. The cascade and the CT are at the deep end, on the right."""
     wl = y0 + 22
-    xl, xr = x0 + 30, x0 + w - 86      # pool: shallow (SE, steps) on the left, deep (NW, pit + cascade) on the right
+    xl, xr = x0 + 30, x0 + w - 96      # pool: shallow (SE, steps) on the left, deep (NW, pit + cascade) on the right
     yd, ys = y0 + h - 8, y0 + 38
     s.pl([(xl, wl), (xl, ys), (xl + (xr - xl) * 0.25, ys), (xr - (xr - xl) * 0.25, yd), (xr - 12, yd), (xr - 12, yd + 6), (xr - 2, yd + 6), (xr - 2, yd), (xr, yd), (xr, wl)], "k w1 fw", True)
     s.pl([(xl, wl - 4), (xl, ys), (xl + (xr - xl) * 0.25, ys), (xr - (xr - xl) * 0.25, yd), (xr - 12, yd), (xr - 12, yd + 6), (xr - 2, yd + 6), (xr - 2, yd), (xr, yd), (xr, wl - 17)], "k w4")
@@ -316,48 +189,55 @@ def draw_principle(s, x0, y0, w, h):
     for i in range(10):
         s.add(f'<ellipse cx="{xr - 11 + i:.2f}" cy="{yd + 0.3:.2f}" rx="0.3" ry="0.2" style="fill:var(--ink)"/>')
     s.line((xr - 12, yd), (xr - 2, yd), "k w3")
-    s.add(f'<rect x="{xr - 11.5:.2f}" y="{yd + 2.4:.2f}" width="9" height="1.8" rx=".9" style="fill:#c3cdd4;stroke:var(--ink);stroke-width:.3"/>')
-    s.t(xr - 7, yd + 10, "PUISARD + POMPE 24 V", "t tiny2 b")
+    s.add(f'<rect x="{xr - 9.5:.2f}" y="{yd + 2.6:.2f}" width="5" height="2.4" rx=".6" style="fill:#c3cdd4;stroke:var(--ink);stroke-width:.3"/>')
+    s.t(xr - 7, yd + 10, "PUISARD + CRÉPINE (prise d'eau)", "t tiny2 b", "middle")
     s.t((xl + xr) / 2, wl + 9, "BASSIN", "t lab b red-t")
     s.t(xl + 10, wl - 6, "petit bain, escalier", "t tiny", "start")
     # cascade wall on the deep end, lip over the water, sheet falling back above the pit
     s.rect(xr, wl - 17, 8, 21, "red w3 fcc")
     s.line((xr + 3, wl - 13), (xr - 3, wl - 13), "red w4")
-    s.add(f'<path d="M{xr - 3:.2f} {wl - 13:.2f} q -2.4 0.6 -2.8 13" style="fill:none;stroke:#1683a8;stroke-width:.8"/>')
+    s.add(f'<path d="M{xr - 3:.2f} {wl - 13:.2f} q -2.4 0.6 -2.8 13" style="fill:none;stroke:{WATER_C};stroke-width:.8"/>')
     s.t(xr + 4, wl - 20, "CASCADE", "t tiny2 b red-t")
-    # compartment CT beside the cascade: tee, V1 (tube 1 to the cascade), V2 (tube 2 to the garden), 24 V control
-    cx0, cx1 = xr + 8, xr + 26
-    s.rect(cx0, wl - 17, cx1 - cx0, 27, "k w2 fs")
-    s.t((cx0 + cx1) / 2, wl - 20, "CT", "t tiny2 b")
-    tx = cx0 + 7
-    s.add(f'<polyline points="{xr - 2:.2f},{yd + 3.2:.2f} {tx:.2f},{yd + 3.2:.2f} {tx:.2f},{wl + 4:.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:1.6;stroke-linejoin:round"/>')
-    s.add(f'<polyline points="{tx:.2f},{wl + 4:.2f} {tx:.2f},{wl - 9:.2f} {xr + 3:.2f},{wl - 9:.2f} {xr + 3:.2f},{wl - 13:.2f}" style="fill:none;stroke:{TUBE["t1"][0]};stroke-width:1.4;stroke-linejoin:round"/>')
-    s.add(f'<polyline points="{tx:.2f},{wl + 4:.2f} {cx1 + 30:.2f},{wl + 4:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.4;stroke-dasharray:3 1"/>')
-    valve(s, tx, wl - 3, horiz=False, r=1.3)
-    valve(s, tx + 6, wl + 4, r=1.3)
-    s.t(tx - 2.2, wl - 2, "V1", "t tiny2 b", "end")
-    s.t(tx + 6, wl + 8, "V2", "t tiny2 b")
-    s.rect(cx1 - 7, wl - 15, 5.5, 4, "k w1 fs")
-    s.t(cx1 - 4.25, wl - 12.2, "24 V", "t tiny", "middle", size=1.6)
-    s.t(tx + 1.5, yd - 6, "T0", "t tiny2 b", "start")
+    # compartment CT beside the cascade: VA, pump (above the water line), tee, V1 (tube 1), V2 (tube 2)
+    cx0, cx1 = xr + 8, xr + 40
+    s.rect(cx0, wl - 17, cx1 - cx0, 29, "k w2 fs")
+    s.t((cx0 + cx1) / 2, wl - 20, "COMPARTIMENT CT (à clé)", "t tiny2 b")
+    s.line((cx0 - 1, wl), (cx1 + 1, wl), "k w1 dash")
+    s.t(cx1 + 1.6, wl + 0.6, "plan d'eau", "t tiny", "start", size=1.7)
+    (ix, iy), (ox, oy) = pump_mini(s, cx0 + 3, wl - 1.2, 13, 7)
+    s.t(cx0 + 9.5, wl + 3.4, "POMPE A 230 V", "t tiny2 b", "middle", size=2.0)
+    # suction A0: from the pit up behind the wall, VA, into the pump (from the right)
+    ax = cx1 - 6
+    s.add(f'<polyline points="{xr - 2:.2f},{yd + 3.8:.2f} {ax:.2f},{yd + 3.8:.2f} {ax:.2f},{iy:.2f} {ix:.2f},{iy:.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:1.6;stroke-linejoin:round"/>')
+    valve(s, ax - 2.6, iy, r=1.1)
+    s.t(ax - 2.6, iy - 2.0, "VA", "t tiny", "middle", size=1.7)
+    s.t(ax + 1.5, yd - 6, "A0", "t tiny2 b", "start")
+    # discharge to the tee, V1 to the cascade, V2 to the garden
+    tx, ty = ox, wl - 10
+    s.add(f'<polyline points="{ox:.2f},{oy:.2f} {tx:.2f},{ty:.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:1.4"/>')
+    s.add(f'<polyline points="{tx:.2f},{ty:.2f} {xr + 3:.2f},{ty:.2f} {xr + 3:.2f},{wl - 13:.2f}" style="fill:none;stroke:{TUBE["t1"][0]};stroke-width:1.4;stroke-linejoin:round"/>')
+    s.add(f'<polyline points="{tx:.2f},{ty:.2f} {cx1 + 30:.2f},{ty:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.4;stroke-dasharray:3 1"/>')
+    valve(s, tx - 3.6, ty, r=1.2)
+    valve(s, tx + 6.5, ty, r=1.2)
+    s.t(tx - 3.6, ty - 2.2, "V1", "t tiny2 b")
+    s.t(tx + 6.5, ty - 2.2, "V2", "t tiny2 b")
     s.t(xr - 30, wl - 26, "TUBE 1 : vers la cascade, l'eau retombe dans le bassin", "t tiny2 b", "middle")
     # tube 2 : CT -> garden (orchard, soakaway)
     bx = x0 + w - 12
-    s.add(f'<polyline points="{cx1 + 30:.2f},{wl + 4:.2f} {bx:.2f},{wl + 4:.2f} {bx:.2f},{yd + 2:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3 1"/>')
+    s.add(f'<polyline points="{cx1 + 30:.2f},{ty:.2f} {bx:.2f},{ty:.2f} {bx:.2f},{yd + 2:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3 1"/>')
     s.circ(bx, yd + 5, 3.2, "k w2 fst")
     s.t(bx - 1, yd + 11.5, "puits perdu / verger", "t tiny2", "end")
     s.t(bx + 3.5, (wl + yd) / 2 + 4, "TUBE 2 : vers le jardin", "t tiny2 b", "middle", -90)
-    # electrical: one box AL (24 V DC for the pump, 12 V for the lights), fed in 230 V from the villa
-    ax = cx1 + 10
-    s.rect(ax, ys + 10, 12, 7, "k w2 fs")
-    s.t(ax + 6, ys + 14.8, "AL", "t tiny2 b")
-    s.t(ax + 14, ys + 12.6, "24 V CC", "t tiny", "start")
-    s.t(ax + 14, ys + 15.4, "12 V", "t tiny", "start")
-    s.line((ax + 6, ys + 17), (ax + 6, ys + 28), "elec w2")
-    s.t(ax + 7.5, ys + 27, "230 V villa", "t tiny", "start")
-    _dc_line(s, [(ax, ys + 14), (cx1 - 3, ys + 14), (cx1 - 3, wl - 11)], 0.7)
-    _dc_line(s, [(cx0 + 3, wl + 10), (cx0 + 3, yd + 1.5), (xr - 4, yd + 1.5)], 0.7)
-    s.t(cx0 + 4.5, ys + 22, "câble 24 V", "t tiny", "start")
+    # electrical: box AL on a post (230 V to the pump in CT, 12 V for the lights and the control), fed from the villa
+    ax_ = cx1 + 12
+    s.rect(ax_, ys + 10, 12, 7, "k w2 fs")
+    s.t(ax_ + 6, ys + 14.8, "AL", "t tiny2 b")
+    s.t(ax_ + 14, ys + 12.6, "230 V pompe", "t tiny", "start")
+    s.t(ax_ + 14, ys + 15.4, "12 V projecteurs", "t tiny", "start")
+    s.line((ax_ + 6, ys + 17), (ax_ + 6, ys + 28), "elec w2")
+    s.t(ax_ + 7.5, ys + 27, "230 V villa", "t tiny", "start")
+    s.pl([(ax_, ys + 14), (cx1 - 3, ys + 14), (cx1 - 3, wl - 6)], "elec w2")
+    s.t(cx1 - 2, ys + 12.2, "porte ouverte = pompe coupée", "t tiny", "start", size=1.7)
     s.line((x0, wl - 4), (xl, wl - 4), "k w1")
     s.line((cx1, wl - 4), (x0 + w, wl - 4), "k w1")
 
@@ -372,157 +252,137 @@ def vc01():
     items = pit_items()
     place_callouts(s, I, items, bounds=(22, 20, 208, 172), dist=17, r=2.6)
     s.t(214, 22, "VOTRE SCHÉMA : UNE POMPE, DEUX TUBES", "t cl red-t", "start")
-    for i, t_ in enumerate(["Pompe couchée au point le plus bas, sous une cage",
-                            "métallique ajourée : l'eau entre par la cage. Tube 2 :",
-                            "dehors, vers le jardin. Tube 1 : vers la cascade, l'eau",
-                            "retombe dans le bassin. Ni local, ni filtre, ni skimmer.",
-                            "Votre pompe 1 HP 220 V ne peut pas être dans l'eau :",
-                            f"en volume 0, seule la TBTS est admise. Même forme, en {C.U_DC:.0f} V CC,",
-                            f"alimentée par le boîtier AL à {POOL['u0'] - AL['u']:.2f} m du bassin.",
-                            "Votre pompe 220 V reste utilisable dans le puits."]):
+    for i, t_ in enumerate(["L'eau est prise au point le plus bas, sous une cage",
+                            "métallique ajourée. La pompe n'est plus dans l'eau :",
+                            f"pompe de piscine {C.U_PUMP:.0f} V auto-amorçante avec préfiltre,",
+                            "au sec dans le compartiment CT fermé à clé, au bout",
+                            "de la cascade. Tube 1 : vers la cascade, l'eau retombe",
+                            "dans le bassin. Tube 2 : dehors, vers le jardin.",
+                            "Ni local, ni filtre, ni skimmer. Dans l'eau : seulement",
+                            "les projecteurs 12 V. La porte de CT coupe la pompe."]):
         s.t(214, 28 + i * 4.3, t_, "t tiny2", "start", size=2.3)
     rows = [(str(i + 1), t_) for i, (_, _, t_) in enumerate(items)]
     s.t(214, 66, "REPÈRES DE LA VUE", "t cl", "start")
     table(s, 214, 68, ("N°", "Élément"), rows, (7, 92), rh=4.1, size=2.2, align="ll")
     s.t(24, 178, "PRINCIPE DES DEUX TUBES - sans échelle", "t cl", "start")
     draw_principle(s, 24, 186, 288, 92)
-    _sub = SH.FRAME_SUB
-    SH.FRAME_SUB = C.SUBTITLE
-    frame(s, "VC-01")
-    SH.FRAME_SUB = _sub
-    s.title = "VC-01 Pompe au puisard"
-    return s
+    return _frame(s, "VC-01", "VC-01 Puisard et prise d'eau")
 
 
 # ==========================================================================
-# 2D pump views (side / top), shared by VC-02, VC-04 and the page figure; same look as the photo
+# 2D views of pump A (pool pump with strainer basket), shared by VC-05 and the page figure
 # ==========================================================================
 
 # shade bands across the diameter: (from, to) as fractions of the radius, -1 = upper edge on the sheet
 STEEL2 = [(-1.0, -0.80, "#8c98a1"), (-0.80, -0.50, "#dfe5e9"), (-0.50, -0.22, "#f8fafb"), (-0.22, -0.02, "#c3ccd3"),
           (-0.02, 0.14, "#9ba7b0"), (0.14, 0.48, "#e3e8ec"), (0.48, 0.80, "#bcc6cd"), (0.80, 1.0, "#86929b")]
-MESH2 = [(-1.0, -0.6, "#8c98a1"), (-0.6, 0.0, "#dfe5e9"), (0.0, 0.6, "#b3bec6"), (0.6, 1.0, "#7d8a93")]
-BRASS2 = [(-1.0, -0.70, "#9a7225"), (-0.70, -0.30, "#f2d68e"), (-0.30, 0.10, "#c4973c"), (0.10, 0.50, "#e9c76f"), (0.50, 1.0, "#8a6420")]
-YELLOW2 = [(-1.0, -0.6, "#d6a618"), (-0.6, 0.2, "#ffdb52"), (0.2, 1.0, "#e0b020")]
 DARK2 = [(-1.0, -0.4, "#4a565e"), (-0.4, 0.4, "#2a3339"), (0.4, 1.0, "#161c20")]
+PLAST2 = [(-1.0, -0.62, "#8fa3b1"), (-0.62, -0.18, "#dde7ee"), (-0.18, 0.30, "#c5d4de"), (0.30, 0.72, "#a9bcc9"), (0.72, 1.0, "#7f94a3")]
+MOTOR2 = [(-1.0, -0.70, "#6f7d87"), (-0.70, -0.30, "#c9d1d7"), (-0.30, 0.05, "#e9eef1"), (0.05, 0.45, "#aeb9c1"), (0.45, 1.0, "#76848e")]
+PVC2 = [(-1.0, -0.5, "#c9d1d6"), (-0.5, 0.25, "#fbfcfd"), (0.25, 1.0, "#bfc8ce")]
 
 
 def bands2(s, xa, xb, zc, r, pal=STEEL2, w=0.3):
+    xa, xb = min(xa, xb), max(xa, xb)
     for (f0, f1, col) in pal:
         s.add(f'<rect x="{xa:.2f}" y="{zc + f0 * r:.2f}" width="{xb - xa:.2f}" height="{(f1 - f0) * r:.2f}" style="fill:{col};stroke:{col};stroke-width:.04"/>')
     s.add(f'<rect x="{xa:.2f}" y="{zc - r:.2f}" width="{xb - xa:.2f}" height="{2 * r:.2f}" style="fill:none;stroke:var(--ink);stroke-width:{w}"/>')
 
 
-def pump_side(s, Y, zc, k, sleeve=True, brk=None, cable=True, cable_off=-1.0, text=None):
-    """Borehole-type pump seen from the side (or from above), drawn like the owner's photo.
-    Y(y) -> screen x, zc = screen y of the axis, k = mm per m.
-    brk = (ya, yb): motor portion removed from the view (break lines); Y must already skip it.
-    cable_off: where the flat cable runs, as a fraction of the radius (-1 = upper edge, side view).
-    text: write '24 V CC' on the yellow band (large scales only). Returns the screen point where the cable leaves the body."""
-    pc = PUMP_C
-    r = pc["D"] / 2 * k
-    u = k / 200                                   # 1 at 1/5
-    lw = max(0.35 * u, 0.18)
-    y0, yh, yi, ym, y1 = pc["y0"], pc["y0"] + pc["head_L"], pc["y_inlet"], pc["y_motor"], pc["y1"]
-    if text is None:
-        text = k >= 150
-    vis = lambda a, b: not brk or b <= brk[0] or a >= brk[1]
-    # barbed hose adapter (black), brass nipple 1-1/4"
-    ra, rn = 0.019 * k, 0.024 * k
-    bands2(s, Y(y0 - 0.075), Y(y0 - 0.035), zc, ra, DARK2, lw)
-    for i in range(3):
-        xx = Y(y0 - 0.072 + i * 0.012)
-        s.add(f'<path d="M{xx:.2f} {zc - ra:.2f} l {0.008 * k:.2f} {-0.003 * k:.2f} l 0 {2 * ra + 0.006 * k:.2f} l {-0.008 * k:.2f} {-0.003 * k:.2f}" style="fill:#1f272d;stroke:var(--ink);stroke-width:{lw * 0.6:.2f}"/>')
-    bands2(s, Y(y0 - 0.035), Y(y0), zc, rn, BRASS2, lw)
-    for i in range(1, 7):
-        xx = Y(y0 - 0.035) + i * (Y(y0) - Y(y0 - 0.035)) / 7
-        s.line((xx, zc - rn), (xx, zc + rn), "k w1")
-    # brass discharge head, stainless collar with two lifting lugs
-    bands2(s, Y(y0), Y(y0 + 0.035), zc, r, BRASS2, lw)
-    for f in (-0.55, 0.55):
-        s.line((Y(y0) + 0.3, zc + f * r), (Y(y0 + 0.035) - 0.3, zc + f * r), "k w1")
-    for t in (-1, 1):
-        s.add(f'<rect x="{Y(y0 + 0.040):.2f}" y="{(zc - r - 0.014 * k) if t < 0 else (zc + r):.2f}" width="{0.016 * k:.2f}" height="{0.014 * k:.2f}" rx="{0.004 * k:.2f}" style="fill:#c0c9d0;stroke:var(--ink);stroke-width:{lw * 0.7:.2f}"/>')
-    bands2(s, Y(y0 + 0.035), Y(yh), zc, r, STEEL2, lw)
-    # pump end (stages): plate, yellow band, safety label
-    bands2(s, Y(yh), Y(yi), zc, r, STEEL2, lw)
-    s.add(f'<rect x="{Y(yh + 0.03):.2f}" y="{zc - 0.62 * r:.2f}" width="{0.09 * k:.2f}" height="{1.17 * r:.2f}" style="fill:#f3f5f6;stroke:#8c98a1;stroke-width:{lw * 0.5:.2f}"/>')
-    s.add(f'<rect x="{Y(yh + 0.03):.2f}" y="{zc - 0.62 * r:.2f}" width="{0.015 * k:.2f}" height="{1.17 * r:.2f}" style="fill:#3c4a55"/>')
-    for i in range(4):
-        xx = Y(yh + 0.058 + i * 0.016)
-        s.line((xx, zc - 0.5 * r), (xx, zc + 0.45 * r), "k w1")
-    bands2(s, Y(yh + 0.28), Y(yh + 0.315), zc, r * 1.004, YELLOW2, lw * 0.6)
-    if text:
-        s.t((Y(yh + 0.28) + Y(yh + 0.315)) / 2 + 0.9 * u, zc, f"{C.U_DC:.0f} V CC", "t tiny2 b", "middle", -90, size=2.4 * u)
-    else:
-        s.add(f'<rect x="{Y(yh + 0.288):.2f}" y="{zc - 0.45 * r:.2f}" width="{0.019 * k:.2f}" height="{0.9 * r:.2f}" style="fill:#1f272d"/>')
-    s.add(f'<rect x="{Y(yh + 0.44):.2f}" y="{zc - 0.55 * r:.2f}" width="{0.09 * k:.2f}" height="{1.05 * r:.2f}" style="fill:#ffffff;stroke:#e4572e;stroke-width:{max(0.3 * u, 0.15):.2f}"/>')
-    s.add(f'<rect x="{Y(yh + 0.44):.2f}" y="{zc - 0.55 * r:.2f}" width="{0.016 * k:.2f}" height="{1.05 * r:.2f}" style="fill:#e4572e"/>')
-    tx, ty, th = Y(yh + 0.47), zc - 0.15 * r, 0.25 * r
-    s.add(f'<path d="M{tx:.2f} {ty:.2f} l {th:.2f} {th * 0.55:.2f} l {-th:.2f} {th * 0.55:.2f} z" style="fill:#ffd94d;stroke:#1f272d;stroke-width:{max(0.15 * u, 0.08):.2f}"/>')
-    # inlet: grooves, brass ring, perforated screen, brass ring
-    bands2(s, Y(yi), Y(yi + 0.025), zc, r, STEEL2, lw)
-    for i in range(3):
-        xx = Y(yi + 0.006 + i * 0.006)
-        s.line((xx, zc - r), (xx, zc + r), "k w2")
-    bands2(s, Y(yi + 0.025), Y(yi + 0.037), zc, r * 1.04, BRASS2, lw)
-    bands2(s, Y(yi + 0.037), Y(ym - 0.012), zc, r, MESH2, lw)
-    nx = max(3, int((ym - 0.012 - yi - 0.037) / 0.009))
-    for i in range(nx):
-        xx = Y(yi + 0.037) + (i + 0.5) * (Y(ym - 0.012) - Y(yi + 0.037)) / nx
-        ny = 9
-        for j in range(ny):
-            off = 0.5 if i % 2 else 0
-            yy = zc - r + (j + 0.5 + off * 0.5) * 2 * r / (ny + 0.5)
-            s.add(f'<circle cx="{xx:.2f}" cy="{yy:.2f}" r="{max(0.0028 * k, 0.12):.2f}" style="fill:#2c3840"/>')
-    bands2(s, Y(ym - 0.012), Y(ym), zc, r * 1.04, BRASS2, lw)
-    # motor: bolts, plate, groove near the end, end cap
-    parts = [(ym, brk[0]), (brk[1], y1)] if brk else [(ym, y1)]
-    for (a_, b_) in parts:
-        bands2(s, Y(a_), Y(b_), zc, r, STEEL2, lw)
-    for f in (-0.55, 0.55):
-        s.add(f'<circle cx="{Y(ym + 0.025):.2f}" cy="{zc + f * r:.2f}" r="{max(0.004 * k, 0.25):.2f}" style="fill:#5b6b76;stroke:var(--ink);stroke-width:{lw * 0.4:.2f}"/>')
-    if vis(ym + 0.08, ym + 0.28):
-        s.add(f'<rect x="{Y(ym + 0.08):.2f}" y="{zc - 0.6 * r:.2f}" width="{0.20 * k:.2f}" height="{1.15 * r:.2f}" style="fill:#eef1f3;stroke:#8c98a1;stroke-width:{lw * 0.5:.2f}"/>')
-        for i in range(7):
-            xx = Y(ym + 0.10 + i * 0.024)
-            s.line((xx, zc - 0.48 * r), (xx, zc + 0.42 * r), "k w1")
-    if vis(y1 - 0.20, y1 - 0.19):
-        for dy in (0.0, 0.006):
-            s.line((Y(y1 - 0.20 + dy), zc - r), (Y(y1 - 0.20 + dy), zc + r), "k w2")
-    s.add(f'<rect x="{Y(y1) - 0.012 * k:.2f}" y="{zc - r * 0.92:.2f}" width="{0.014 * k:.2f}" height="{r * 1.84:.2f}" rx="{0.006 * k:.2f}" style="fill:#aab5bd;stroke:var(--ink);stroke-width:{lw * 0.7:.2f}"/>')
-    if brk:
-        for xx in (Y(brk[0]), Y(brk[1]) if Y(brk[1]) != Y(brk[0]) else Y(brk[0])):
-            s.add(f'<path d="M{xx:.2f} {zc - r - 1.5:.2f} q 1.2 {r * 0.5:.2f} 0 {r + 1.5:.2f} q -1.2 {r * 0.5:.2f} 0 {r + 1.5:.2f}" style="fill:var(--sheet);stroke:var(--ink);stroke-width:.35"/>')
-    # blue flat cable along the body, from the motor head to where it leaves the pump
-    exit_pt = (Y(CABLE_Y), zc + cable_off * r)
-    if cable:
-        cz = zc + cable_off * r - (max(0.005 * k, 0.35) if cable_off <= -1 else 0)
-        blue_cable(s, [(Y(ym + 0.01), cz), (Y(CABLE_Y), cz)], max(0.010 * k, 0.6))
-        for yy in (yh + 0.20, yh + 0.40, yh + 0.58, yi + 0.012):
-            s.add(f'<rect x="{Y(yy) - 0.004 * k:.2f}" y="{cz - max(0.007 * k, 0.5):.2f}" width="{0.008 * k:.2f}" height="{2 * max(0.007 * k, 0.5):.2f}" style="fill:#3c4a55"/>')
-        exit_pt = (Y(CABLE_Y), cz)
-    # cooling sleeve (transparent, in front), cable gland at its front, end cap with the diaphragm
-    if sleeve:
-        sl0, sl1 = pc["sleeve"]
-        rs = pc["sleeve_D"] / 2 * k
-        s.add(f'<rect x="{Y(sl0):.2f}" y="{zc - rs:.2f}" width="{Y(sl1) - Y(sl0):.2f}" height="{2 * rs:.2f}" style="fill:#7cc3dc;fill-opacity:.16;stroke:#1683a8;stroke-width:{lw:.2f};stroke-dasharray:1.4 .8"/>')
-        s.add(f'<rect x="{Y(sl0) - 0.004 * k:.2f}" y="{zc - rs:.2f}" width="{0.008 * k:.2f}" height="{2 * rs:.2f}" style="fill:#1683a8;opacity:.55"/>')
-        s.rect(Y(sl1) - 0.6, zc - rs, 1.2, 2 * rs, "k w2 fs")
-        for j in range(1, 6):
-            s.line((Y(sl1) - 0.6, zc - rs + j * rs / 3), (Y(sl1) + 0.6, zc - rs + j * rs / 3), "k w1")
-    return exit_pt
+def vbands(s, xa, xb, ya, yb, pal=PLAST2, w=0.3):
+    """Vertical cylinder seen from the side: shading bands across x, from ya (top) to yb (bottom)."""
+    xa, xb = min(xa, xb), max(xa, xb)
+    c, r = (xa + xb) / 2, (xb - xa) / 2
+    for (f0, f1, col) in pal:
+        s.add(f'<rect x="{c + f0 * r:.2f}" y="{ya:.2f}" width="{(f1 - f0) * r:.2f}" height="{yb - ya:.2f}" style="fill:{col};stroke:{col};stroke-width:.04"/>')
+    s.add(f'<rect x="{xa:.2f}" y="{ya:.2f}" width="{xb - xa:.2f}" height="{yb - ya:.2f}" style="fill:none;stroke:var(--ink);stroke-width:{w}"/>')
 
+
+def pool_pump_side(s, X, zb, k):
+    """Pump A seen from the side: X(p) -> screen x for pump-local p (0 = motor fan end, L = end of the inlet nozzle),
+    zb = screen y of the base, k = mm per m. Returns the screen points of the inlet, the outlet and the parts."""
+    pm = PUMP
+    Z = lambda z: zb - z * k
+    lw = max(0.30 * k / 100, 0.15)
+    zc = Z(pm["z_axis"])
+    seg = lambda a, b: (min(X(a), X(b)), max(X(a), X(b)))
+    # plastic base with two feet
+    xa, xb = seg(0.04, 0.60)
+    s.add(f'<rect x="{xa:.2f}" y="{Z(0.035):.2f}" width="{xb - xa:.2f}" height="{0.035 * k:.2f}" rx="{0.006 * k:.2f}" style="fill:#3c4a55;stroke:var(--ink);stroke-width:{lw:.2f}"/>')
+    for (a_, b_) in ((0.10, 0.26), (0.34, 0.44)):
+        xa, xb = seg(a_, b_)
+        s.add(f'<path d="M{xa:.2f} {Z(0.035):.2f} L{xa + 0.02 * k:.2f} {Z(pm["z_axis"] - pm["r_motor"] * 0.6):.2f} L{xb - 0.02 * k:.2f} {Z(pm["z_axis"] - pm["r_motor"] * 0.6):.2f} L{xb:.2f} {Z(0.035):.2f} z" style="fill:#4a565e;stroke:var(--ink);stroke-width:{lw * 0.7:.2f}"/>')
+    # fan cover with its slots
+    xa, xb = seg(*pm["fan"])
+    bands2(s, xa, xb, zc, 0.085 * k, DARK2, lw)
+    for f in (-0.55, -0.2, 0.15, 0.5):
+        s.line((xa + 0.008 * k, zc + f * 0.085 * k), (xb - 0.008 * k, zc + f * 0.085 * k), "k w1")
+    # motor with axial cooling fins
+    xa, xb = seg(*pm["motor"])
+    r = pm["r_motor"] * k
+    bands2(s, xa, xb, zc, r, MOTOR2, lw)
+    for f in (-0.78, -0.56, -0.34, -0.12, 0.10, 0.32, 0.54, 0.76):
+        s.add(f'<line x1="{xa + 0.01 * k:.2f}" y1="{zc + f * r:.2f}" x2="{xb - 0.01 * k:.2f}" y2="{zc + f * r:.2f}" style="stroke:#5b6b76;stroke-width:{lw * 0.5:.2f}"/>')
+    # terminal box with cable gland on top of the motor
+    xa, xb = seg(0.13, 0.23)
+    s.add(f'<rect x="{xa:.2f}" y="{zc - r - 0.045 * k:.2f}" width="{xb - xa:.2f}" height="{0.05 * k:.2f}" rx="{0.005 * k:.2f}" style="fill:#aeb9c1;stroke:var(--ink);stroke-width:{lw:.2f}"/>')
+    tb = ((xa + xb) / 2, zc - r - 0.045 * k)
+    # motor plate
+    xa, xb = seg(0.16, 0.25)
+    s.add(f'<rect x="{xa:.2f}" y="{zc - 0.25 * r:.2f}" width="{xb - xa:.2f}" height="{0.5 * r:.2f}" style="fill:#f3f5f6;stroke:#8c98a1;stroke-width:{lw * 0.5:.2f}"/>')
+    # flange (motor / pump body)
+    xa, xb = seg(*pm["flange"])
+    bands2(s, xa, xb, zc, 0.10 * k, DARK2, lw)
+    # volute (larger round housing) and its outlet socket on top
+    xa, xb = seg(*pm["volute"])
+    rv = pm["r_volute"] * k
+    bands2(s, xa, xb, zc, rv, PLAST2, lw)
+    xa, xb = seg(pm["p_out"] - 0.0375, pm["p_out"] + 0.0375)
+    vbands(s, xa, xb, Z(pm["z_out"]), zc - rv + 0.2, PVC2, lw)
+    s.line((xa, Z(pm["z_out"] - 0.02)), (xb, Z(pm["z_out"] - 0.02)), "k w1")
+    # strainer pot, transparent lid with locking ring, basket seen through
+    xa, xb = seg(*pm["pot"])
+    vbands(s, xa, xb, Z(pm["pot_top"]), Z(0.035), PLAST2, lw)
+    s.add(f'<rect x="{xa - 0.008 * k:.2f}" y="{Z(pm["pot_top"] + pm["lid"]):.2f}" width="{xb - xa + 0.016 * k:.2f}" height="{pm["lid"] * k:.2f}" rx="{0.008 * k:.2f}" style="fill:#7cc3dc;fill-opacity:.35;stroke:{WATER_C};stroke-width:{lw:.2f}"/>')
+    s.add(f'<rect x="{xa - 0.012 * k:.2f}" y="{Z(pm["pot_top"] + 0.012):.2f}" width="{xb - xa + 0.024 * k:.2f}" height="{0.014 * k:.2f}" style="fill:#3c4a55;stroke:var(--ink);stroke-width:{lw * 0.6:.2f}"/>')
+    s.add(f'<rect x="{xa + 0.025 * k:.2f}" y="{Z(pm["pot_top"] + pm["lid"] - 0.008):.2f}" width="{xb - xa - 0.05 * k:.2f}" height="{0.13 * k:.2f}" style="fill:none;stroke:#5b6b76;stroke-width:{lw * 0.6:.2f};stroke-dasharray:{0.01 * k:.2f} {0.006 * k:.2f}"/>')
+    # inlet nozzle (PVC) with union nut
+    xa, xb = seg(*pm["nozzle"])
+    zi = Z(pm["z_in"])
+    bands2(s, xa, xb, zi, 0.0375 * k, PVC2, lw)
+    xa, xb = seg(pm["nozzle"][1] - 0.025, pm["nozzle"][1])
+    bands2(s, xa, xb, zi, 0.045 * k, DARK2, lw)
+    return dict(inlet=(X(pm["nozzle"][1]), zi), outlet=(X(pm["p_out"]), Z(pm["z_out"])), terminal=tb,
+                pot=((X(pm["pot"][0]) + X(pm["pot"][1])) / 2, Z(0.15)), lid=((X(pm["pot"][0]) + X(pm["pot"][1])) / 2, Z(pm["pot_top"] + pm["lid"] * 0.6)),
+                motor=(X(0.20), zc + 0.4 * r), fan=(X(0.03), zc), volute=(X(0.39), zc + 0.5 * rv), base=(X(0.48), Z(0.018)),
+                nozzle=(X(0.62), zi))
+
+
+def pool_pump_end(s, U, zb, k):
+    """Pump A seen from the inlet end (D-D): U(d) -> screen x for the lateral offset d (m), zb = screen y of the base."""
+    pm = PUMP
+    Z = lambda z: zb - z * k
+    lw = max(0.30 * k / 100, 0.15)
+    s.add(f'<rect x="{U(-pm["W"] / 2):.2f}" y="{Z(0.035):.2f}" width="{pm["W"] * k:.2f}" height="{0.035 * k:.2f}" style="fill:#3c4a55;stroke:var(--ink);stroke-width:{lw:.2f}"/>')
+    s.add(f'<circle cx="{U(0):.2f}" cy="{Z(pm["z_axis"]):.2f}" r="{pm["r_volute"] * k:.2f}" style="fill:#c5d4de;stroke:var(--ink);stroke-width:{lw:.2f}"/>')
+    vbands(s, U(-0.08), U(0.08), Z(pm["pot_top"]), Z(0.035), PLAST2, lw)
+    s.add(f'<rect x="{U(-0.088):.2f}" y="{Z(pm["pot_top"] + pm["lid"]):.2f}" width="{0.176 * k:.2f}" height="{pm["lid"] * k:.2f}" rx="{0.008 * k:.2f}" style="fill:#7cc3dc;fill-opacity:.35;stroke:{WATER_C};stroke-width:{lw:.2f}"/>')
+    s.add(f'<circle cx="{U(0):.2f}" cy="{Z(pm["z_in"]):.2f}" r="{0.045 * k:.2f}" style="fill:#2a3339;stroke:var(--ink);stroke-width:{lw:.2f}"/>')
+    s.add(f'<circle cx="{U(0):.2f}" cy="{Z(pm["z_in"]):.2f}" r="{0.0315 * k:.2f}" style="fill:#fbfcfd;stroke:var(--ink);stroke-width:{lw * 0.6:.2f}"/>')
+
+
+# ==========================================================================
+# VC-04  Puisard et cage : plan 1/20, coupes 1/20 et 1/10, détail de la cage 1/5, calcul
+# ==========================================================================
 
 def vc04():
     s = S("c4p")
     x0, x1, y0, y1 = PIT["x0"], PIT["x1"], PIT["y0"], PIT["y1"]
     zpf = PIT["floor"]
     wall0 = -(fin + WALL)
-    pc = PUMP_C
-    px, pa = pc["x"], pc["axis"]
     zslab = ZF - fin - SLAB
     zps = zpf - fin - 0.20
+    ix0, ix1, ir = INTAKE["x0"], INTAKE["x1"], INTAKE["D"] / 2
     # ---- plan 1/20 : y to the right, x downwards (pool interior at the bottom)
     K = 50
     PX = lambda y: 28 + (y - 1.25) * K
@@ -534,21 +394,21 @@ def vc04():
     s.rect(PX(y0 - 0.20), PY(0), (y1 - y0 + 0.40) * K, (x1 + 0.20) * K, "k w1 dash")
     s.rect(PX(y0), PY(x0), (y1 - y0) * K, (x1 - x0) * K, "k w3 fs")
     s.rect(PX(y0 - 0.03), PY(x0), (y1 - y0 + 0.06) * K, (x1 - x0 + 0.03) * K, "k w1")
-    ex, ez = pump_side(s, PX, PY(px), K, cable_off=-0.2)
-    for (yy, d, kind) in ((OUT_STUB_Y, 0.063, "t0"),):
-        s.add(f'<line x1="{PX(yy):.2f}" y1="{PY(wall0 - 0.25):.2f}" x2="{PX(yy):.2f}" y2="{PY(0.06):.2f}" style="stroke:{TUBE[kind][0]};stroke-width:{d * K:.2f}"/>')
-    s.add(f'<polyline points="{PX(OUT_STUB_Y):.2f},{PY(0.06):.2f} {PX(OUT_STUB_Y):.2f},{PY(px - 0.04):.2f} {PX(pc["y0"] - 0.06):.2f},{PY(px):.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:2;stroke-linejoin:round"/>')
-    s.add(f'<line x1="{PX(CABLE_Y):.2f}" y1="{PY(wall0 - 0.25):.2f}" x2="{PX(CABLE_Y):.2f}" y2="{PY(0.0):.2f}" style="stroke:#c9d1d6;stroke-width:{0.04 * K:.2f}"/>')
-    blue_cable(s, [(PX(CABLE_Y), PY(wall0 - 0.25)), (PX(CABLE_Y), PY(0.03)), (PX(CABLE_Y) + 3, PY(0.10)), (ex, ez)], 0.7)
+    s.add(f'<line x1="{PX(A0_Y):.2f}" y1="{PY(wall0 - 0.25):.2f}" x2="{PX(A0_Y):.2f}" y2="{PY(ix0):.2f}" style="stroke:{TUBE["t0"][0]};stroke-width:{0.063 * K:.2f}"/>')
+    s.add(f'<rect x="{PX(A0_Y - ir):.2f}" y="{PY(ix0):.2f}" width="{2 * ir * K:.2f}" height="{(ix1 - ix0) * K:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.35"/>')
+    for i in range(6):
+        for j in range(3):
+            s.circ(PX(A0_Y - ir) + (j + 0.75) * 2 * ir * K / 3.5, PY(ix0) + (i + 0.5) * (ix1 - ix0) * K / 6, 0.35, "k w1 fk")
+    s.rect(PX(A0_Y) - 2.6, PY(wall0) - 0.3, 5.2, WALL * K + 0.6, "k w1 dash")
     s.add("</g>")
-    for t_, (xx, yy), a in (("T0 → CT", (PX(OUT_STUB_Y) + 1.5, PY(wall0 - 0.28)), "end"), 
-                            ("câble → AL", (PX(CABLE_Y) - 1.0, PY(wall0 - 0.28)), "start"), ("BASSIN", (PX(2.50), PY(0.80)), "middle")):
+    for t_, (xx, yy), a in (("A0 → pompe (CT)", (PX(A0_Y) + 2.5, PY(wall0 - 0.28)), "start"), ("BASSIN", (PX(2.50), PY(0.80)), "middle"),
+                            ("crépine d'aspiration", (PX(A0_Y + 0.12), PY(ix1) + 3.6), "start")):
         s.t(xx, yy, t_, "t tiny2 b", a)
     s.dim((PX(y0), PY(x1 + 0.03)), (PX(y1), PY(x1 + 0.03)), -4, f"{y1 - y0:.2f}", size=2.4)
     s.dim((PX(y1 + 0.14), PY(x0)), (PX(y1 + 0.14), PY(x1)), 0, f"{x1 - x0:.2f}", size=2.4)
-    s.dim((PX(pc["y0"]), PY(px - 0.12)), (PX(pc["y1"]), PY(px - 0.12)), 0, f"{pc['L']:.2f}", size=2.4)
+    s.dim((PX(y0), PY(-0.12)), (PX(A0_Y), PY(-0.12)), 0, f"{A0_Y - y0:.2f}", size=2.2)
     s.t(90, 26, "PLAN DU PUISARD (cage déposée)  1/20", "t ct")
-    # ---- long section 1/20 along the pump axis, looking NW
+    # ---- long section 1/20 along the pit, through the strainer axis, looking NW
     AX = lambda y: 172 + (y - 1.25) * K
     AZ = lambda z: 42 + (-2.50 - z) * K
     s.add('<defs><clipPath id="c4pa"><rect x="168" y="32" width="140" height="68"/></clipPath></defs><g clip-path="url(#c4pa)">')
@@ -562,22 +422,19 @@ def vc04():
     s.pl([(AX(y0), AZ(ZF)), (AX(y0), AZ(zpf)), (AX(y1), AZ(zpf)), (AX(y1), AZ(ZF))], "memb")
     s.line((AX(y1), AZ(ZF)), (AX(3.75), AZ(ZF)), "memb")
     s.rect(AX(y0 - 0.03), AZ(ZF + 0.003), (y1 - y0 + 0.06) * K, 0.8, "k w2 fk")
-    for yy in (pc["y0"] + 0.25, (pc["y_inlet"] + pc["y1"]) / 2, pc["y1"] - 0.12):
-        s.rect(AX(yy) - 0.6, AZ(pa - pc["sleeve_D"] / 2), 1.2, (pa - pc["sleeve_D"] / 2 - zpf) * K, "k w1 fk")
-    s.rect(AX(pc["y0"] + 0.05), AZ(zpf + 0.02), (pc["sleeve"][1] - pc["y0"] - 0.10) * K, 0.02 * K, "k w1 fs")
-    ex, ez = pump_side(s, AX, AZ(pa), K)
-    blue_cable(s, [(ex, ez), (ex - 1.5, ez - 3.5), (ex - 5, ez - 3), (AX(CABLE_Y) - 4, AZ(STUB_Z)), (AX(CABLE_Y), AZ(STUB_Z))], 0.6)
-    s.add(f'<polyline points="{AX(pc["y0"] - 0.06):.2f},{AZ(pa):.2f} {AX(OUT_STUB_Y):.2f},{AZ(STUB_Z):.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:2;stroke-linejoin:round"/>')
-    for yy in (OUT_STUB_Y,):
-        s.circ(AX(yy), AZ(STUB_Z), 1.6, "k w2 fs")
-    s.circ(AX(CABLE_Y), AZ(STUB_Z), 1.0, "k w2 fs")
+    s.add(f'<circle cx="{AX(A0_Y):.2f}" cy="{AZ(STUB_Z):.2f}" r="{ir * K:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.35"/>')
+    s.add(f'<circle cx="{AX(A0_Y):.2f}" cy="{AZ(STUB_Z):.2f}" r="{0.0315 * K:.2f}" style="fill:#fbfcfd;stroke:var(--ink);stroke-width:.25"/>')
+    for (yy, zz) in ((2.10, ZF + 0.30), (2.70, ZF + 0.30), (3.20, ZF + 0.30)):
+        s.add(f'<line x1="{AX(yy):.2f}" y1="{AZ(zz):.2f}" x2="{AX(yy - 0.25):.2f}" y2="{AZ(zpf + 0.12):.2f}" style="stroke:{WATER_C};stroke-width:.4;stroke-dasharray:1.2 .8"/>')
     s.add("</g>")
     for z, t_, yy in ((ZF, f"{ZF:+.2f}", 3.62), (zpf, f"{zpf:+.2f}", 3.62)):
         s.level(AX(yy), AZ(z), t_, side="r", section=True)
     s.dim((AX(1.32), AZ(ZF)), (AX(1.32), AZ(zpf)), 0, f"{PIT['depth']:.2f}", size=2.4)
-    s.t(172, AZ(zps - 0.40) + 6, f"Niveaux : fond du bassin {ZF:+.2f} - fond du puisard {zpf:+.2f} - axe de la pompe {pa:+.2f} - sorties {STUB_Z:+.2f}", "t tiny2", "start", size=2.2)
-    s.t(239, 26, "COUPE SUIVANT L'AXE DE LA POMPE  1/20", "t ct")
-    # ---- cross section 1/10 through the inlet, looking NE
+    s.t(AX(A0_Y) + 3.4, AZ(STUB_Z) - 3.2, "crépine", "t tiny2 b", "start")
+    s.t(AX(2.70), AZ(ZF + 0.36), "l'eau passe par la cage", "t tiny2", "middle")
+    s.t(172, AZ(zps - 0.40) + 6, f"Niveaux : fond du bassin {ZF:+.2f} - fond du puisard {zpf:+.2f} - axe de la crépine et de A0 {STUB_Z:+.2f}", "t tiny2", "start", size=2.2)
+    s.t(239, 26, "COUPE LONGITUDINALE DU PUISARD  1/20", "t ct")
+    # ---- cross section 1/10 along A0, looking NE: strainer, stub through the wall, riser to CT
     K2 = 100
     BX = lambda x: 30 + (x + 0.62) * K2
     BZ = lambda z: 132 + (-2.50 - z) * K2
@@ -591,22 +448,21 @@ def vc04():
     s.rect(BX(x0), BZ(ZF), (x1 - x0) * K2, PIT["depth"] * K2, "k w1 fw")
     s.pl([(BX(-fin), BZ(-2.50)), (BX(-fin), BZ(zpf)), (BX(x1), BZ(zpf)), (BX(x1), BZ(ZF)), (BX(1.05), BZ(ZF))], "memb")
     s.rect(BX(x0 - 0.03), BZ(ZF + 0.003), (x1 - x0 + 0.06) * K2, 0.8, "k w2 fk")
-    s.circ(BX(px), BZ(pa), pc["sleeve_D"] / 2 * K2, "k w1 dash")
-    s.circ(BX(px), BZ(pa), pc["D"] / 2 * K2, "k w2 fs")
-    s.add(f'<circle cx="{BX(px):.2f}" cy="{BZ(pa):.2f}" r="{pc["D"] / 2 * K2:.2f}" style="fill:#d9e0e5;stroke:var(--ink);stroke-width:.35"/>')
-    ccx = BX(px + pc["D"] / 2 * 1.08 * math.cos(math.radians(CABLE_T)))
-    s.add(f'<rect x="{ccx - 0.9:.2f}" y="{BZ(pa) - pc["D"] / 2 * K2 - 1.5:.2f}" width="1.8" height="0.9" rx=".3" style="fill:{BLUE[1]};stroke:{BLUE[0]};stroke-width:.2"/>')
-    s.rect(BX(px - 0.09), BZ(pa - pc["sleeve_D"] / 2), 0.18 * K2, (pa - pc["sleeve_D"] / 2 - zpf) * K2, "k w1 fhx")
-    s.add(f'<polyline points="{BX(0.05):.2f},{BZ(STUB_Z):.2f} {BX(wall0 - 0.12):.2f},{BZ(STUB_Z):.2f} {BX(wall0 - 0.12):.2f},{BZ(-2.48):.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:6.3;stroke-linejoin:round;opacity:.9"/>')
+    rx = RISER_X if RISER_X > -0.62 else -0.58
+    s.add(f'<polyline points="{BX(ix0):.2f},{BZ(STUB_Z):.2f} {BX(rx):.2f},{BZ(STUB_Z):.2f} {BX(rx):.2f},{BZ(-2.48):.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:6.3;stroke-linejoin:round;opacity:.9"/>')
+    bands2(s, BX(ix0), BX(ix1), BZ(STUB_Z), ir * K2, STEEL2, 0.35)
+    for i in range(6):
+        for j in range(4):
+            s.circ(BX(ix0) + (i + 0.5) * (ix1 - ix0) * K2 / 6, BZ(STUB_Z) - ir * K2 + (j + 0.6) * 2 * ir * K2 / 4.2, 0.45, "k w1 fk")
+    s.rect(BX(ix1) - 0.4, BZ(STUB_Z) - ir * K2, 0.8, 2 * ir * K2, "k w2 fs")
     s.rect(BX(wall0) - 0.6, BZ(STUB_Z) - 4.4, WALL * K2 + 1.2, 8.8, "k w1 dash")
-    blue_cable(s, [(BX(wall0 / 2), BZ(-2.48)), (BX(wall0 / 2), BZ(STUB_Z - 0.08)), (BX(0.02), BZ(STUB_Z - 0.08))], 0.8)
     s.add("</g>")
-    for t_, (xx, yy), a in (("T0 Ø63 (vers CT)", (BX(wall0 - 0.12) - 4.5, BZ(-2.62)), "end"), ("fourreau Ø40 + câble plat", (BX(wall0 / 2) + 1, BZ(-2.62)), "start"),
-                            ("cage au ras du fond", (BX(0.55), BZ(ZF) - 1.5), "start"), ("pompe Ø100 dans sa", (BX(px + 0.03), BZ(pa) - 14), "middle"),
-                            ("chemise Ø150", (BX(px + 0.03), BZ(pa) - 10), "middle")):
+    for t_, (xx, yy), a in (("A0 Ø63 → pompe (CT)", (BX(rx) + 4.5, BZ(-2.62)), "start"),
+                            ("cage au ras du fond", (BX(0.55), BZ(ZF) - 1.5), "start"), (f"crépine inox Ø{INTAKE['D'] * 1000:.0f}", (BX((ix0 + ix1) / 2), BZ(STUB_Z) - 8.5), "middle"),
+                            ("fourreau à collerette", (BX(wall0 + WALL / 2), BZ(STUB_Z) + 9), "middle")):
         s.t(xx, yy, t_, "t tiny2 b", a)
     s.dim((BX(x0), BZ(zpf) + 5), (BX(x1), BZ(zpf) + 5), 0, f"{x1 - x0:.2f}", size=2.4)
-    s.t(94, 120, "COUPE TRANSVERSALE  1/10", "t ct")
+    s.t(94, 120, "COUPE TRANSVERSALE SUIVANT A0  1/10", "t ct")
     # ---- cage detail 1/5
     D = 200
     cx0, cy0 = 182, 120
@@ -625,209 +481,325 @@ def vc04():
                             "vis inox inviolables (clé spéciale)"]):
         s.t(cx0 + 0.20 * D + 4, cy0 + 2 + i * 4.3, t_, "t tiny2", "start", size=2.3)
     # ---- calculation table
-    rows = [("Débit de la pompe", f"{C.Q_C:.0f} m³/h - recyclage en {RC['turnover']:.1f} h"),
+    rows = [("Débit de la pompe vers la cascade", f"{C.Q_C:.0f} m³/h - recyclage en {RC['turnover']:.1f} h"),
             ("Passage libre de la cage", f"{CAGE['L']:.2f} × {CAGE['W']:.2f} × {CAGE['open_ratio']:.2f} = {RC['cage_open']:.3f} m²"),
             ("Vitesse au travers de la cage", f"{RC['v_cage']:.4f} m/s (limite usuelle 0.5 m/s)"),
             ("Cage plus grande qu'un corps", f"≥ 457 × 584 mm : {'oui' if RC['unblockable'] else 'non'}"),
-            ("Vitesse le long du moteur", f"{RC['v_sleeve']:.2f} m/s dans la chemise (mini usuel 0.08 m/s)"),
+            ("Vitesse dans l'aspiration A0 Ø63", f"{RC['v_a0']:.2f} m/s (usuel ≤ 1.5 m/s)"),
+            ("Pompe (dans le compartiment CT)", f"axe d'aspiration {RV['z_in']:+.2f}, au-dessus du plan d'eau {LV['water']:+.2f}"),
+            ("Hauteur d'aspiration, bassin plein", f"{RC['lift_full']:.2f} m (pertes comprises)"),
+            ("Hauteur d'aspiration, fin de vidange", f"{RC['lift_end']:.2f} m < {PUMP['self_prime']:.0f} m (auto-amorçage de la pompe)"),
+            ("NPSH disponible en fin de vidange", f"{RC['npsh_a']:.1f} m (pompe usuelle : 2 à 3 m requis)"),
             ("HMT tube 1 (cascade)", f"{RC['tdh_1'][1]:.2f} mCE à {C.Q_C:.0f} m³/h"),
-            ("HMT tube 2 (jardin, début / fin de vidange)", f"{RC['tdh_2'][1]:.2f} / {RC['tdh_2_end'][1]:.2f} mCE à {C.Q_GARDEN:.0f} m³/h"),
-            ("Pompe retenue", f"{C.Q_C:.0f} m³/h à {pc['head']} mCE et {C.Q_GARDEN:.0f} m³/h à {pc['head_2']} mCE, {C.U_DC:.0f} V CC, {pc['L']:.2f} m"),
-            ("Puissance absorbée (cascade / nominale)", f"{RC['p1']:.0f} / {RC['p1_max']:.0f} W (rendement {C.ETA:.2f})"),
-            ("Courant à 24 V (moyen / maxi)", f"{RC['cable']['i_avg']:.1f} / {RC['i_dc']:.1f} A"),
-            ("Câble du moteur", f"2 × {RC['cable']['s']:g} mm², {C.L['pump_cable']:.1f} m : chute {RC['cable']['drop_avg_pct']:.1f} / {RC['cable']['drop_pct']:.1f} %")]
-    s.t(176, 160, "CALCUL DU PUISARD ET DE LA POMPE", "t cl", "start")
+            ("HMT tube 2 (jardin, début / fin de vidange)", f"{RC['tdh_2'][1]:.2f} / {RC['tdh_2_end'][1]:.2f} mCE à {C.Q_GARDEN:.0f} m³/h")]
+    s.t(176, 160, "CALCUL DU PUISARD ET DE L'ASPIRATION", "t cl", "start")
     table(s, 176, 162, ("Grandeur", "Valeur"), rows, (58, 78), rh=4.4, size=2.2, align="ll")
-    notes = ["Cage vissée au ras du fond : rien ne dépasse, pas de prise pour les pieds.",
-             "Entretien : couper le boîtier AL (I0 cadenassé), déposer la cage à la clé, défaire le raccord",
-             "rapide à la perche, remonter la pompe par ses anneaux ; le câble coulisse dans le fourreau.",
-             "Membrane du bassin continue dans le puisard, angles en gorge 5 × 5."]
+    notes = ["Cage vissée au ras du fond : rien ne dépasse, pas de prise pour les pieds. Aucun appareil électrique dans le puisard.",
+             "Entretien de la crépine : fermer VA dans le compartiment CT (porte ouverte = pompe coupée), déposer la cage à la clé,",
+             "dévisser la crépine et la rincer. La pompe se règle et s'entretient au sec, dans CT, sans vider le bassin.",
+             "Membrane du bassin continue dans le puisard, angles en gorge 5 × 5 ; fourreau à collerette posé avant coulage."]
     s.t(24, 222, "NOTES", "t cl", "start")
     for i, t_ in enumerate(notes):
         s.t(24, 228 + i * 4.3, t_, "t tiny2", "start", size=2.3)
-    _sub = SH.FRAME_SUB
-    SH.FRAME_SUB = C.SUBTITLE
-    frame(s, "VC-04")
-    SH.FRAME_SUB = _sub
-    s.title = "VC-04 Puisard et cage"
-    return s
+    return _frame(s, "VC-04", "VC-04 Puisard et cage")
 
 
 # ==========================================================================
-# VC-04  La pompe de forage TBTS 24 V : élévation 1/10 entière, détail 1/5, boîtier AL, coupe 1/2, exigences
+# VC-05  Pompe A et compartiment CT : coupe D-D 1/25, coupe E-E 1/20, pompe 1/10, boîtier AL, exigences
 # ==========================================================================
 
 def draw_al_box(s, x, y, k=100):
-    """SELV supply box AL, drawn like the white control box of the photo (0.30 x 0.40 x 0.16 m)."""
+    """Box AL on its post (0.30 x 0.40 x 0.16 m)."""
     w, h = 0.30 * k, 0.40 * k
     s.rect(x + w * 0.35, y + h, w * 0.30, 0.06 * k, "k w1 fhx")                 # post
     s.add(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="1.6" style="fill:#f4f6f7;stroke:var(--ink);stroke-width:.4"/>')
     s.add(f'<rect x="{x + 1.4:.2f}" y="{y + 1.4:.2f}" width="{w - 2.8:.2f}" height="{h - 2.8:.2f}" rx="1.0" style="fill:#fbfcfc;stroke:#9aa6ae;stroke-width:.25"/>')
     for (xx, yy) in ((x + 2.6, y + 2.6), (x + w - 2.6, y + 2.6), (x + 2.6, y + h - 2.6), (x + w - 2.6, y + h - 2.6)):
         s.add(f'<circle cx="{xx:.2f}" cy="{yy:.2f}" r=".6" style="fill:#cfd7dc;stroke:var(--ink);stroke-width:.15"/>')
-    # label plate with the lightning sign
-    s.add(f'<rect x="{x + 4:.2f}" y="{y + 12:.2f}" width="{w * 0.52:.2f}" height="{h * 0.36:.2f}" style="fill:#fff7d6;stroke:#9aa6ae;stroke-width:.2"/>')
-    s.add(f'<path d="M{x + 7.4:.2f} {y + 14:.2f} l 2.4 4.2 l -4.8 0 z" style="fill:#ffd94d;stroke:#1f272d;stroke-width:.2"/>')
-    for i in range(5):
-        s.line((x + 11, y + 15 + i * 1.9), (x + 4 + w * 0.52 - 1.2, y + 15 + i * 1.9), "k w1")
-    # red rocker switch and indicator
-    s.add(f'<rect x="{x + w - 9.5:.2f}" y="{y + 7:.2f}" width="5.6" height="8" rx=".6" style="fill:#1f272d;stroke:var(--ink);stroke-width:.2"/>')
-    s.add(f'<rect x="{x + w - 8.7:.2f}" y="{y + 7.8:.2f}" width="4" height="6.4" rx=".4" style="fill:#d63031"/>')
-    s.add(f'<circle cx="{x + w - 6.7:.2f}" cy="{y + 21:.2f}" r="1.5" style="fill:#2ecc71;stroke:var(--ink);stroke-width:.2"/>')
-    # glands: 230 V in (from CP), 24 V out (blue flat cable to the pump)
-    for (xx, col) in ((x + w * 0.30, "#5b6b76"), (x + w * 0.70, BLUE[1])):
+    # din rail with the modules: I0, RCD, breakers, contactor KM1, timer
+    s.rect(x + 3, y + 5, w - 6, 9, "k w1 fs")
+    for i, c_ in enumerate(("#d9dfe3", "#ffffff", "#d9dfe3", "#d9dfe3", "#f3e3b5", "#d9dfe3")):
+        s.add(f'<rect x="{x + 4 + i * 3.6:.2f}" y="{y + 6:.2f}" width="3.2" height="7" style="fill:{c_};stroke:var(--ink);stroke-width:.15"/>')
+    s.add(f'<rect x="{x + 4:.2f}" y="{y + 16:.2f}" width="{w * 0.52:.2f}" height="{h * 0.30:.2f}" style="fill:#fff7d6;stroke:#9aa6ae;stroke-width:.2"/>')
+    s.add(f'<path d="M{x + 7.4:.2f} {y + 18:.2f} l 2.4 4.2 l -4.8 0 z" style="fill:#ffd94d;stroke:#1f272d;stroke-width:.2"/>')
+    for i in range(4):
+        s.line((x + 11, y + 19 + i * 1.9), (x + 4 + w * 0.52 - 1.2, y + 19 + i * 1.9), "k w1")
+    s.add(f'<rect x="{x + w - 9.5:.2f}" y="{y + 17:.2f}" width="5.6" height="8" rx=".6" style="fill:#1f272d;stroke:var(--ink);stroke-width:.2"/>')
+    s.add(f'<rect x="{x + w - 8.7:.2f}" y="{y + 17.8:.2f}" width="4" height="6.4" rx=".4" style="fill:#d63031"/>')
+    s.add(f'<circle cx="{x + w - 6.7:.2f}" cy="{y + 30:.2f}" r="1.5" style="fill:#2ecc71;stroke:var(--ink);stroke-width:.2"/>')
+    for xx in (x + w * 0.25, x + w * 0.50, x + w * 0.75):
         s.add(f'<rect x="{xx - 2.0:.2f}" y="{y + h:.2f}" width="4" height="2.4" style="fill:#9aa6ae;stroke:var(--ink);stroke-width:.2"/>')
-    s.add(f'<path d="M{x + w * 0.30:.2f} {y + h + 2.4:.2f} q 0 6 -6 9" style="fill:none;stroke:#5b6b76;stroke-width:1.2;stroke-linecap:round"/>')
-    blue_cable(s, [(x + w * 0.70, y + h + 2.4), (x + w * 0.70, y + h + 6), (x + w * 0.70 + 4, y + h + 9), (x + w * 0.70 + 12, y + h + 9)], 1.0)
-    return [("interrupteur marche / arrêt", (x + w - 4.5, y + 9)), ("voyant de marche", (x + w - 5.2, y + 21)),
-            ("transformateur de sécurité + contrôleur", (x + w * 0.5, y + h * 0.75)),
-            ("entrée 230 V depuis le TGBT (3G2.5)", (x + w * 0.30, y + h + 1.2)), ("câble plat bleu 24 V CC → pompe", (x + w * 0.70 + 10, y + h + 9))]
+    s.add(f'<path d="M{x + w * 0.25:.2f} {y + h + 2.4:.2f} q 0 6 -6 9" style="fill:none;stroke:#5b6b76;stroke-width:1.2;stroke-linecap:round"/>')
+    s.add(f'<path d="M{x + w * 0.50:.2f} {y + h + 2.4:.2f} q 0 6 6 9" style="fill:none;stroke:#3c4a55;stroke-width:1.2;stroke-linecap:round"/>')
+    s.add(f'<path d="M{x + w * 0.75:.2f} {y + h + 2.4:.2f} q 0 5 8 6" style="fill:none;stroke:#7b3fb0;stroke-width:.9;stroke-linecap:round"/>')
+    return [("I0, DDR 30 mA, disjoncteurs, KM1, horloge", (x + 14, y + 9.5)), ("interrupteur marche / arrêt", (x + w - 4.5, y + 19)),
+            ("voyant de marche de la pompe", (x + w - 5.2, y + 30)), ("transfo 12 V (projecteurs, commande)", (x + w * 0.35, y + h * 0.62)),
+            ("entrée 230 V depuis le TGBT (3G2.5)", (x + w * 0.25, y + h + 1.2)), ("230 V → pompe A (3G2.5) + 12 V → CT", (x + w * 0.50 + 5, y + h + 10))]
+
+
+def draw_ct_long(s, x0, y0, K=50, marks=True):
+    """Compartment CT, section E-E along the pump axis, looking NW (v to the right). Returns the marker points."""
+    vmin = RV["v0"] - 0.22
+    V = lambda v: x0 + (v - vmin) * K
+    Z = lambda z: y0 + (0.0 - z) * K
+    vmax = RV["v1"] + 0.30
+    zlow = -1.40
+    pm = PUMP
+    lw = 0.3
+    # ground, gravel bed, walls, floor, cap
+    s.rect(V(vmin), Z(LV["tn"]), (vmax - vmin) * K, (LV["tn"] - zlow) * K, "k w1 fea")
+    s.rect(V(RV["v0"] - 0.10), Z(RV["bottom"]), (RV["v1"] - RV["v0"] + 0.20) * K, 0.12 * K, "k w1 fgr")
+    s.line((V(vmin), Z(LV["tn"])), (V(RV["v0"]), Z(LV["tn"])), "k w2")
+    s.line((V(RV["v1"]), Z(LV["tn"])), (V(vmax), Z(LV["tn"])), "k w2")
+    s.rect(V(RV["iv0"]), Z(RV["top"] - 0.08), (RV["iv1"] - RV["iv0"]) * K, (RV["top"] - 0.08 - RV["floor"]) * K, "k w1 fs")
+    for (a_, b_) in ((RV["v0"], RV["iv0"]), (RV["iv1"], RV["v1"])):
+        s.rect(V(a_), Z(RV["top"] - 0.08), (b_ - a_) * K, (RV["top"] - 0.08 - RV["bottom"]) * K, "k w3 fcc")
+    s.rect(V(RV["v0"]), Z(RV["floor"]), (RV["v1"] - RV["v0"]) * K, (RV["floor"] - RV["bottom"]) * K, "k w3 fcc")
+    s.rect(V(RV["v0"] - 0.03), Z(RV["top"]), (RV["v1"] - RV["v0"] + 0.06) * K, 0.08 * K, "k w2 fs")
+    # door on the far (NW) face, with its ventilation grilles
+    d0, d1, dw = RV["door"]
+    dv0, dv1 = RV["v"] - dw / 2, RV["v"] + dw / 2
+    s.rect(V(dv0), Z(d1), dw * K, (d1 - d0) * K, "k w1 dash")
+    for zz in (d0 + 0.04, d1 - 0.12):
+        for i in range(4):
+            s.line((V(dv0 + 0.10), Z(zz + i * 0.022)), (V(dv1 - 0.10), Z(zz + i * 0.022)), "k w1")
+    # water line of the pool, carried through the compartment
+    zw = Z(LV["water"])
+    s.add(f'<line x1="{V(vmin):.2f}" y1="{zw:.2f}" x2="{V(vmax):.2f}" y2="{zw:.2f}" style="stroke:{WATER_C};stroke-width:.4;stroke-dasharray:2.2 1"/>')
+    # plinth and anti-vibration pads
+    s.rect(V(RV["pv0"] + 0.03), Z(RV["base"]), 0.56 * K, RV["plinth"] * K, "k w2 fcc")
+    for vv in (RV["pv0"] + 0.10, RV["pv0"] + 0.50):
+        s.rect(V(vv) - 1.2, Z(RV["base"]) - 0.5, 2.4, 0.5, "k w1 fk")
+    # pump
+    pts = pool_pump_side(s, lambda p: V(RV["pv0"] + p), Z(RV["base"]), K)
+    ix, iy = pts["inlet"]
+    # suction: VA between the nozzle and the riser elbow, riser down through the floor (puddle flange), break
+    rv_ = V(RV["riser_v"])
+    tube(s, [(ix, iy), (rv_, iy), (rv_, Z(zlow + 0.02))], "t0", 0.063 * K)
+    valve(s, (ix + rv_) / 2 - 1.0, iy, r=2.0)
+    s.line(((ix + rv_) / 2 - 1.0, iy - 2.0), ((ix + rv_) / 2 - 1.0, iy - 4.6), "k w2")
+    s.line(((ix + rv_) / 2 - 1.0, iy - 4.6), ((ix + rv_) / 2 + 2.0, iy - 4.6), "red w4")
+    s.rect(rv_ - 2.6, Z(RV["floor"] - 0.06) - 0.5, 5.2, 1.0, "k w2 fk")
+    s.add(f'<path d="M{rv_ - 3.5:.2f} {Z(zlow) - 0.6:.2f} l 1.5 -1.2 l 1.6 2.0 l 1.6 -2.0 l 1.6 2.0 l 1.5 -1.2" style="fill:none;stroke:var(--ink);stroke-width:.3"/>')
+    # discharge: outlet up to the tee level, then towards the door (away from the viewer)
+    ox, oy = pts["outlet"]
+    zt = Z(RV["z_tee"])
+    tube(s, [(ox, oy), (ox, zt)], "t0", 0.063 * K)
+    s.rect(ox - 2.2, zt - 2.2, 4.4, 4.4, "k w2 fs")
+    s.circ(ox, zt, 0.6, "k w1 fk")
+    # tee branches (beyond, near the door): V1 -> tube 1 through the NE wall, V2 -> tube 2 down through the floor
+    vt2 = RV["iv0"] + 0.12
+    tube(s, [(ox + 2.2, zt), (V(vmax), zt)], "t1", 0.063 * K)
+    tube(s, [(ox - 2.2, zt), (V(vt2), zt), (V(vt2), Z(RV["z_t2"]))], "t2", 0.05 * K)
+    x_v1, x_v2 = V(RV["pv_out"] + 0.30), V(RV["pv_out"] - 0.20)
+    for xv, r_ in ((x_v1, 2.0), (x_v2, 1.8)):
+        valve(s, xv, zt, r=r_)
+        s.line((xv, zt - r_), (xv, zt - r_ - 2.8), "k w2")
+        s.line((xv, zt - r_ - 2.8), (xv + 3.0, zt - r_ - 2.8), "red w4")
+    s.circ(V(vt2), Z(RV["z_t2"]), 1.4, "k w2 fs")
+    s.line((V(vt2) - 1.0, Z(RV["z_t2"]) - 1.0), (V(vt2) + 1.0, Z(RV["z_t2"]) + 1.0), "k w1")
+    s.line((V(vt2) - 1.0, Z(RV["z_t2"]) + 1.0), (V(vt2) + 1.0, Z(RV["z_t2"]) - 1.0), "k w1")
+    # floor drain with check valve, into tube 2 under the floor
+    dv = DRAIN["v"]
+    s.rect(V(dv) - 2.4, Z(RV["floor"]) - 0.4, 4.8, 0.8, "k w2 fk")
+    s.pl([(V(dv), Z(RV["floor"])), (V(dv), Z(RV["z_t2"] + 0.05)), (V(vt2) + 1.4, Z(RV["z_t2"] + 0.05))], "k w2")
+    check(s, V(dv), Z(RV["floor"] - 0.09), d=1, horiz=False, r=1.2)
+    # float switch on the floor, door contact at the door head (control circuit 12 V)
+    fv = RV["riser_v"] - 0.20
+    s.add(f'<rect x="{V(fv) - 1.6:.2f}" y="{Z(RV["floor"]) - 2.6:.2f}" width="3.2" height="2.6" rx="1.0" style="fill:#f2c230;stroke:var(--ink);stroke-width:.3"/>')
+    s.add(f'<rect x="{V(dv1) - 2.6:.2f}" y="{Z(d1) - 1.6:.2f}" width="2.6" height="3.2" style="fill:#f2c230;stroke:var(--ink);stroke-width:.3"/>')
+    # 230 V cable from AL, through the far wall to the terminal box of the motor
+    cv = RV["v0"] + 0.18
+    tx_, ty_ = pts["terminal"]
+    s.pl([(V(cv), Z(-0.25)), (tx_, Z(-0.25)), (tx_, ty_)], "elec w3")
+    s.circ(V(cv), Z(-0.25), 1.0, "k w2 fs")
+    # levels and dims
+    for z, t_, vv, sd in [(RV["top"], f"{RV['top']:+.2f}", RV["v1"] + 0.16, "r"), (RV["z_tee"], f"{RV['z_tee']:+.2f} té", RV["v1"] + 0.16, "r"),
+                          (RV["z_in"], f"{RV['z_in']:+.2f}", RV["v1"] + 0.16, "r"), (LV["water"], f"{LV['water']:+.2f} eau", RV["v1"] + 0.16, "r"),
+                          (RV["floor"], f"{RV['floor']:+.2f} fond", RV["v1"] + 0.16, "r")]:
+        s.level(V(vv), Z(z), t_, side=sd, section=True)
+    s.dim((V(RV["iv0"]), Z(zlow) + 4), (V(RV["iv1"]), Z(zlow) + 4), 0, f"{RV['av']:.2f}", size=2.4)
+    s.dim((V(RV["v0"]), Z(zlow) + 9), (V(RV["v1"]), Z(zlow) + 9), 0, f"{RV['v1'] - RV['v0']:.2f}", size=2.4)
+    s.t(V(RV["v1"] + 0.04), Z(RV["z_tee"]) + 3.9, "tube 1 → cascade", "t tiny2 b", "start", size=2.1)
+    s.t(V(RV["riser_v"]) + 4.2, Z(zlow) - 0.6, "A0 ← puisard", "t tiny2 b", "start", size=2.1)
+    return [("Pompe A 0,5 CV 230 V, auto-amorçante, classe I", pts["motor"]),
+            ("Préfiltre : panier sous couvercle transparent", pts["lid"]),
+            ("Vanne d'isolement VA (aspiration)", ((ix + rv_) / 2 - 1.0, iy + 1.5)),
+            (f"Aspiration A0 Ø63 depuis le puisard ({STUB_Z:+.2f})", (rv_ + 1.6, Z(-1.20))),
+            ("Refoulement de la pompe → té", (ox + 1.6, (oy + zt) / 2)),
+            ("V1 → tube 1 → cascade", (x_v1, zt + 2.0)),
+            ("V2 → tube 2 → jardin (sous le fond)", (x_v2, zt + 1.8)),
+            ("Socle BA + plots antivibratiles", (V(RV["pv0"] + 0.25), Z(RV["floor"] + 0.05))),
+            ("Siphon de sol + clapet → tube 2", (V(dv) + 2.4, Z(RV["floor"]) + 0.2)),
+            ("Flotteur : de l'eau au sol coupe la pompe", (V(fv) + 1.6, Z(RV["floor"]) - 1.3)),
+            ("Contact de porte : porte ouverte = pompe coupée", (V(dv1) - 1.3, Z(d1) + 1.6)),
+            ("Câble 230 V 3G2,5 depuis AL, PE relié", (V(cv) + 1.0, Z(-0.25))),
+            ("Porte basse à clé, grilles d'aération haute et basse", (V(dv0 + 0.06), Z(d1 - 0.06)))]
+
+
+def _num_marks(s, pts, places, r=1.9, size=2.2):
+    """Numbered circles at the given places, with a leader to each point."""
+    for i, ((xx, yy), (qx, qy)) in enumerate(zip([p for _, p in pts], places)):
+        s.line((xx, yy), (qx, qy), "k w1")
+        s.circ(xx, yy, 0.45, "k w1 fk")
+        s.circ(qx, qy, r, "k w2 fw")
+        s.t(qx, qy + 0.8, str(i + 1), "t tiny2 b", "middle", size=size)
+
+
+def _num_list(s, x, y, pts, dy=4.1, size=2.15):
+    for i, (txt, _) in enumerate(pts):
+        ly = y + i * dy
+        s.circ(x, ly - 0.8, 1.7, "k w1 fw")
+        s.t(x, ly, str(i + 1), "t tiny b", "middle", size=1.9)
+        s.t(x + 3, ly, txt, "t tiny2", "start", size=size)
+
+
+def draw_dd(s, x0, y0, K=40):
+    """Section D-D through the suction A0, looking SW (pool on the left): pit, intake, A0, riser, compartment CT, pump."""
+    ZB1, ZB2 = -1.25, -2.40
+    zmap = lambda z: z if z >= ZB1 else (z + (ZB1 - ZB2) - 0.05 if z <= ZB2 else ZB1 - 0.025)
+    U0_ = POOL["u0"]
+    umax, umin = U0_ + 0.75, RV["u0"] - 0.22
+    FX = lambda u: x0 + (umax - u) * K
+    FZ = lambda z: y0 + (0.05 - zmap(z)) * K
+    pf, ps = PIT["floor"], PIT["floor"] - FINISH - 0.20
+    zb_deep = FLOOR_DEEP - FINISH - SLAB
+    zlow = -3.40
+    w = (umax - umin) * K
+    s.add(f'<defs><clipPath id="c5d"><rect x="{x0:.2f}" y="{y0 - 6:.2f}" width="{w:.2f}" height="{FZ(zlow) - y0 + 6:.2f}"/></clipPath></defs><g clip-path="url(#c5d)">')
+    s.pl([(FX(WALL_OUT), FZ(LV["tn"])), (FX(umin), FZ(LV["tn"])), (FX(umin), FZ(zlow)), (FX(WALL_OUT), FZ(zlow))], "k w1 fea", True)
+    s.pl([(FX(WALL_OUT), FZ(RV["bottom"] - 0.10)), (FX(WALL_OUT - 0.45), FZ(RV["bottom"] - 0.10)), (FX(WALL_OUT - 0.45), FZ(zlow)), (FX(WALL_OUT), FZ(zlow))], "k w1 fgr", True)
+    s.pl([(FX(umax), FZ(zb_deep)), (FX(U0_ - 0.23), FZ(zb_deep)), (FX(U0_ - 0.23), FZ(ps - 0.28)), (FX(umax), FZ(ps - 0.28))], "k w1 fst", True)
+    s.pl([(FX(umax), FZ(FLOOR_DEEP - FINISH)), (FX(U0_ + PIT["x1"] + 0.23), FZ(FLOOR_DEEP - FINISH)), (FX(U0_ + PIT["x1"] + 0.23), FZ(ps)), (FX(U0_ - 0.23), FZ(ps)),
+          (FX(U0_ - 0.23), FZ(zb_deep)), (FX(umax), FZ(zb_deep))], "k w3 fcc", True)
+    s.pl([(FX(U0_ - FINISH), FZ(LV["beam_top"])), (FX(WALL_OUT), FZ(LV["beam_top"])), (FX(WALL_OUT), FZ(zb_deep)), (FX(U0_ - FINISH), FZ(zb_deep))], "k w3 fcc", True)
+    s.pl([(FX(U0_ + 0.03), FZ(LV["coping"])), (FX(WALL_OUT), FZ(LV["coping"])), (FX(WALL_OUT), FZ(LV["beam_top"])), (FX(U0_ + 0.03), FZ(LV["beam_top"]))], "k w2 fs", True)
+    s.pl([(FX(umax), FZ(LV["water"])), (FX(U0_), FZ(LV["water"])), (FX(U0_), FZ(FLOOR_DEEP)), (FX(umax), FZ(FLOOR_DEEP))], "k w1 fw", True)
+    s.pl([(FX(U0_ + PIT["x0"]), FZ(FLOOR_DEEP)), (FX(U0_ + PIT["x1"]), FZ(FLOOR_DEEP)), (FX(U0_ + PIT["x1"]), FZ(pf)), (FX(U0_ + PIT["x0"]), FZ(pf))], "k w1 fw", True)
+    s.pl([(FX(U0_), FZ(LV["beam_top"])), (FX(U0_), FZ(pf)), (FX(U0_ + PIT["x1"]), FZ(pf)), (FX(U0_ + PIT["x1"]), FZ(FLOOR_DEEP)), (FX(umax), FZ(FLOOR_DEEP))], "memb")
+    s.line((FX(U0_ + PIT["x0"]), FZ(FLOOR_DEEP)), (FX(U0_ + PIT["x1"] + 0.03), FZ(FLOOR_DEEP)), "k w4")
+    # compartment CT cut across: SE and NW walls, floor slab, cap; gravel bed
+    s.rect(FX(RV["u1"] + 0.02), FZ(RV["bottom"]), (RV["u1"] - RV["u0"] + 0.04) * K, 0.12 * K, "k w1 fgr")
+    s.rect(FX(RV["iu1"]), FZ(RV["top"] - 0.08), (RV["iu1"] - RV["iu0"]) * K, (RV["top"] - 0.08 - RV["floor"]) * K, "k w1 fs")
+    for (a_, b_) in ((RV["iu1"], RV["u1"]), (RV["u0"], RV["iu0"])):
+        s.rect(FX(b_), FZ(RV["top"] - 0.08), (b_ - a_) * K, (RV["top"] - 0.08 - RV["bottom"]) * K, "k w3 fcc")
+    s.rect(FX(RV["u1"]), FZ(RV["floor"]), (RV["u1"] - RV["u0"]) * K, (RV["floor"] - RV["bottom"]) * K, "k w3 fcc")
+    s.rect(FX(RV["u1"] + 0.02), FZ(RV["top"]), (RV["u1"] - RV["u0"] + 0.04) * K, 0.08 * K, "k w2 fs")
+    s.line((FX(RV["u0"]), FZ(LV["tn"])), (FX(umin), FZ(LV["tn"])), "k w2")
+    # pump A seen from its inlet end, on the plinth; tee and valves beyond, near the door
+    s.rect(FX(RV["pu"] + 0.14), FZ(RV["base"]), 0.28 * K, RV["plinth"] * K, "k w2 fcc")
+    pool_pump_end(s, lambda d: FX(RV["pu"] - d), FZ(RV["base"]), K)
+    tube(s, [(FX(RV["pu"]), FZ(RV["z_out"])), (FX(RV["pu"]), FZ(RV["z_tee"])), (FX(RV["tee_u"]), FZ(RV["z_tee"]))], "t0", 0.063 * K)
+    s.circ(FX(RV["tee_u"]), FZ(RV["z_tee"]), 0.063 * K / 2 + 0.5, "k w2 fs")
+    # suction A0: strainer in the pit, through the wall, riser behind the wall, up through the floor into the pump inlet
+    ix0, ix1, ir = U0_ + INTAKE["x0"], U0_ + INTAKE["x1"], INTAKE["D"] / 2
+    tube(s, [(FX(ix0), FZ(STUB_Z)), (FX(RV["pu"]), FZ(STUB_Z)), (FX(RV["pu"]), FZ(RV["z_in"]))], "t0", 0.063 * K)
+    bands2(s, FX(ix0), FX(ix1), FZ(STUB_Z), ir * K, STEEL2, 0.3)
+    for i in range(4):
+        s.circ(FX(ix0) - (i + 0.5) * (ix1 - ix0) * K / 4, FZ(STUB_Z), 0.4, "k w1 fk")
+    s.rect(FX(WALL_OUT) - 0.4, FZ(STUB_Z) - 2.0, WALL * K + 0.8, 4.0, "k w1 dash")
+    s.rect(FX(RV["pu"]) - 2.2, FZ(RV["floor"] - 0.06) - 0.5, 4.4, 1.0, "k w2 fk")
+    # water line carried through the compartment: the pump inlet is above it
+    zw = FZ(LV["water"])
+    s.add(f'<line x1="{FX(U0_):.2f}" y1="{zw:.2f}" x2="{FX(umin):.2f}" y2="{zw:.2f}" style="stroke:{WATER_C};stroke-width:.4;stroke-dasharray:2.2 1"/>')
+    s.add("</g>")
+    for yb in (FZ(ZB1 - 0.01) - 0.4, FZ(ZB2 + 0.01) + 0.4):
+        s.add(f'<path d="M{x0:.2f} {yb:.2f} l {w * 0.30:.2f} 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l {w * 0.70 - 6:.2f} 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>')
+    for z, t_, u_, sd in [(RV["top"], f"{RV['top']:+.2f}", RV["u0"] - 0.08, "r"), (RV["z_in"], f"{RV['z_in']:+.2f} aspiration", RV["u0"] - 0.08, "r"),
+                          (LV["water"], f"{LV['water']:+.2f} eau", U0_ + 0.45, "l"),
+                          (FLOOR_DEEP, f"{FLOOR_DEEP:+.2f} fond", U0_ + 0.70, "r"), (pf, f"{pf:+.2f}", U0_ + 0.53, "l")]:
+        s.level(FX(u_), FZ(z), t_, side=sd, section=True)
+    s.dim((FX(RV["pu"] - 0.30), FZ(pf)), (FX(RV["pu"] - 0.30), FZ(RV["z_in"])), 0, f"{RV['z_in'] - pf:.2f}", size=2.3)
+    s.t(FX(RV["pu"] - 0.36), (FZ(pf) + FZ(RV["z_in"])) / 2 + 9, "levée en fin", "t tiny2", "start", size=1.9)
+    s.t(FX(RV["pu"] - 0.36), (FZ(pf) + FZ(RV["z_in"])) / 2 + 11.5, "de vidange", "t tiny2", "start", size=1.9)
+    s.t(FX(RV["u"]), FZ(RV["top"]) - 2.0, "CT", "t tiny2 b red-t", "middle")
+    s.t(FX(U0_ + 0.37), FZ(LV["water"]) + 12, "BASSIN", "t tiny2 b", "middle")
+    s.t(FX((ix0 + ix1) / 2), FZ(STUB_Z) - 4.2, "crépine", "t tiny2 b", "middle", size=2.0)
+    s.t(FX(RV["pu"]) + 1.8, FZ(-1.10), "A0", "t tiny2 b", "start")
+    s.t(FX(RV["pu"]), FZ(RV["top"] - 0.08) + 3.0, "pompe A (vue en bout)", "t tiny2", "middle", size=1.9)
+    return FX, FZ
 
 
 def vc05():
     s = S("c5")
-    pc = PUMP_C
-    y0, yh, yi, ym, y1 = pc["y0"], pc["y0"] + pc["head_L"], pc["y_inlet"], pc["y_motor"], pc["y1"]
-    sl0, sl1 = pc["sleeve"]
-    # ---- 1/10 : the whole pump, lying as in the pit
-    K1 = 100
-    Y1 = lambda y: 32 + (y - (y0 - 0.085)) * K1
-    z1 = 38
-    s.t(24, 18, f"ÉLÉVATION 1/10 : LA POMPE ENTIÈRE ({pc['L']:.2f} m), COUCHÉE COMME DANS LE PUISARD", "t cl", "start")
-    for yy in (y0 + 0.25, (yi + y1) / 2, y1 - 0.12):
-        s.rect(Y1(yy) - 1.2, z1 + pc["sleeve_D"] / 2 * K1, 2.4, 2.6, "k w1 fhx")
-    s.rect(Y1(y0 + 0.05), z1 + pc["sleeve_D"] / 2 * K1 + 2.6, (sl1 - y0 - 0.10) * K1, 1.0, "k w1 fs")
-    ex, ez = pump_side(s, Y1, z1, K1)
-    blue_cable(s, [(ex, ez), (ex - 3, ez - 4), (ex - 9, ez - 6)], 0.9)
-    s.t(ex - 10, ez - 6.6, "câble → fourreau → AL", "t tiny", "end")
-    s.dim((Y1(sl0), z1 - 11), (Y1(sl1), z1 - 11), 0, f"chemise {sl1 - sl0:.2f}", size=2.3)
-    s.dim((Y1(y0), z1 + 15), (Y1(ym), z1 + 15), 0, f"pompe {ym - y0:.2f}", size=2.4)
-    s.dim((Y1(ym), z1 + 15), (Y1(y1), z1 + 15), 0, f"moteur {y1 - ym:.2f}", size=2.4)
-    s.dim((Y1(y0), z1 + 22), (Y1(y1), z1 + 22), 0, f"{pc['L']:.2f} (longueur totale, comme votre pompe)", size=2.6)
+    # ---- D-D 1/25 : the whole suction, pit to pump
+    s.t(22, 18, "COUPE D-D : PUISARD → ASPIRATION A0 → POMPE  1/25", "t cl", "start")
+    draw_dd(s, 22, 30, 40)
+    s.t(22, 126, f"Pompe au-dessus du plan d'eau : une fuite côté aspiration fait entrer de l'air, elle ne vide pas le bassin.", "t tiny2", "start", size=2.15)
+    # ---- E-E 1/20 : the compartment along the pump
+    s.t(122, 18, "COUPE E-E : COMPARTIMENT CT, VUE VERS LA PORTE (NO)  1/20", "t cl", "start")
+    pts = draw_ct_long(s, 122, 30, 50)
+    places = [(150, 58), (172, 44), (199, 46), (216, 90), (182, 46), (196, 40), (148, 40), (151, 92), (138, 92), (192, 92), (168, 34), (128, 40), (160, 36)]
+    _num_marks(s, pts, places)
     # ---- AL box 1/10
-    s.t(214, 18, "BOÎTIER AL  1/10 (sur poteau, hors volumes)", "t cl", "start")
-    pts = draw_al_box(s, 220, 24)
-    for i, (txt, (xx, yy)) in enumerate(pts):
-        ly = 27 + i * 7.6
+    s.t(222, 18, "BOÎTIER AL  1/10 (sur poteau, hors volumes)", "t cl", "start")
+    alp = draw_al_box(s, 224, 24)
+    for i, (txt, (xx, yy)) in enumerate(alp):
+        ly = 26 + i * 6.6
         s.add(f'<polyline points="{xx:.2f},{yy:.2f} {262:.2f},{ly:.2f} {264:.2f},{ly:.2f}" style="fill:none;stroke:var(--ink);stroke-width:.18"/>')
         s.circ(xx, yy, 0.45, "k w1 fk")
-        s.t(265, ly + 0.8, txt, "t tiny2", "start", size=2.2)
-    s.t(265, 27 + 5 * 7.6 + 0.8, f"IP65, fermé à clé, à {POOL['u0'] - AL['u']:.2f} m du bassin", "t tiny2 b", "start", size=2.2)
-    # ---- 1/5 detail: head, body and inlet, like the photo
-    K = 200
-    Y = lambda y: 30 + (y - (y0 - 0.085)) * K
-    zc = 110
-    xcut = Y(ym + 0.16)
-    s.t(24, 72, "DÉTAIL 1/5 : TÊTE, CORPS ET CRÉPINE (même aspect que la pompe de la photo)", "t cl", "start")
-    s.add(f'<defs><clipPath id="c4d"><rect x="24" y="84" width="{xcut - 24:.2f}" height="44"/></clipPath></defs><g clip-path="url(#c4d)">')
-    ex, ez = pump_side(s, Y, zc, K)
-    blue_cable(s, [(ex, ez), (ex - 4, ez - 5), (ex - 10, ez - 7)], 2.0)
-    s.add("</g>")
-    rs = pc["sleeve_D"] / 2 * K
-    s.add(f'<path d="M{xcut:.2f} {zc - rs - 2:.2f} l 1.6 {rs * 0.6:.2f} l -3.2 {rs * 0.5:.2f} l 1.6 {rs * 0.9 + 4:.2f}" style="fill:none;stroke:var(--ink);stroke-width:.35"/>')
-    r = pc["D"] / 2 * K
-    cz = zc - r - 1.0
-    marks = [(Y(y0 - 0.055), zc - 0.019 * K, "raccord cannelé (comme celui de la photo)"),
-             (Y(y0 - 0.018), zc - 0.024 * K, f"mamelon laiton {pc['outlet']}"),
-             (Y(y0 + 0.017), zc - r, "tête de refoulement laiton"),
-             (Y(y0 + 0.048), zc - r - 2.8, "anneaux de levage"),
-             (Y(yh + 0.075), zc - 0.62 * r, "plaque signalétique"),
-             (Y(yh + 0.20), zc - 0.3 * r, "corps inox 4\" : étages de la pompe"),
-             (Y(yh + 0.30), zc - 0.7 * r, f"bande jaune ({C.U_DC:.0f} V CC)"),
-             (Y(yh + 0.36), cz, f"câble plat bleu 2 × {pc['cable_s']:g} mm²"),
-             (Y(yh + 0.40), cz, "colliers inox du câble"),
-             (Y(yh + 0.49), zc - 0.55 * r, "étiquette de sécurité"),
-             (Y(sl0), zc - rs, "passe-câble étanche de la chemise"),
-             (Y(yi + 0.031), zc - r * 1.04, "bagues laiton"),
-             (Y(yi + 0.07), zc - 0.6 * r, "crépine perforée : l'eau entre ici"),
-             (Y(sl0 + 0.20), zc - rs, "chemise de refroidissement (transparente)"),
-             (Y(ym + 0.10), zc - 0.3 * r, f"moteur {C.U_DC:.0f} V CC (suite sur l'élévation 1/10)")]
-    for i, (xx, yy, txt) in enumerate(marks):
-        n = str(i + 1)
-        s.line((xx, yy), (xx, 86.4), "k w1")
-        s.circ(xx, yy, 0.45, "k w1 fk")
-        s.circ(xx, 84.2, 2.2, "k w2 fw")
-        s.t(xx, 85.1, n, "t tiny2 b", "middle", size=2.4)
-        ly = 82 + i * 4.1
-        s.circ(254.6, ly - 0.8, 1.7, "k w1 fw")
-        s.t(254.6, ly, n, "t tiny b", "middle", size=1.9)
-        s.t(257.6, ly, txt, "t tiny2", "start", size=2.15)
-    yd = zc + rs + 6
-    ch = [y0, yh, yi, ym]
-    labs = [f"{pc['head_L']:.2f}", f"{pc['stages_L']:.2f}", f"{pc['inlet_L']:.2f}"]
-    for (a_, b_), lb in zip(zip(ch, ch[1:]), labs):
-        s.dim((Y(a_), yd), (Y(b_), yd), 0, lb, size=2.5)
-    s.t(Y(ym) + 3, yd + 0.9, "→ moteur 0.69", "t tiny2", "start", size=2.3)
-    s.dim((Y(y0 - 0.075) - 4, zc - r), (Y(y0 - 0.075) - 4, zc + r), 0, f"Ø{pc['D'] * 1000:.0f}", size=2.3)
-    # ---- cross section 1/2 through the inlet
-    K2 = 500
-    cx, cy = 66, 194
-    rs2, rp = pc["sleeve_D"] / 2 * K2, pc["D"] / 2 * K2
-    s.add(f'<circle cx="{cx}" cy="{cy}" r="{rs2:.2f}" style="fill:#7cc3dc;fill-opacity:.16;stroke:#1683a8;stroke-width:.4;stroke-dasharray:1.6 .9"/>')
-    s.add(f'<circle cx="{cx}" cy="{cy}" r="{rp:.2f}" style="fill:#dfe5e9;stroke:var(--ink);stroke-width:.45"/>')
-    for i in range(36):
-        t = 2 * math.pi * i / 36
-        s.add(f'<circle cx="{cx + (rp - 1.4) * math.cos(t):.2f}" cy="{cy + (rp - 1.4) * math.sin(t):.2f}" r=".55" style="fill:#2c3840"/>')
-    s.add(f'<circle cx="{cx}" cy="{cy}" r="{rp * 0.62:.2f}" style="fill:#c3cdd4;stroke:var(--ink);stroke-width:.3"/>')
-    s.circ(cx, cy, 2.0, "k w2 fk")
-    ca = math.radians(CABLE_T)
-    ccx, ccy = cx + (rp + 1.8) * math.cos(ca), cy - (rp + 1.8) * math.sin(ca)
-    s.add(f'<rect x="{ccx - 4.5:.2f}" y="{ccy - 1.5:.2f}" width="9" height="3" rx="1.2" transform="rotate({90 - CABLE_T} {ccx:.2f} {ccy:.2f})" style="fill:{BLUE[1]};stroke:{BLUE[0]};stroke-width:.3"/>')
-    s.circ(ccx - 1.8, ccy + 0.2, 0.9, "k w1 fs")
-    s.circ(ccx + 1.8, ccy - 0.2, 0.9, "k w1 fs")
-    s.rect(cx - 0.09 * K2 / 2, cy + rs2, 0.09 * K2, 8, "k w1 fhx")
-    for txt, (xx, yy), (qx, qy) in [(f"chemise Ø{pc['sleeve_D'] * 1000:.0f}", (cx + rs2 * 0.7, cy - rs2 * 0.7), (cx + 46, cy - 34)),
-                                   (f"crépine perforée Ø{pc['D'] * 1000:.0f}", (cx + rp * 0.7, cy + rp * 0.7), (cx + 46, cy + 18)),
-                                   ("câble plat bleu", (ccx + 3, ccy - 1), (cx + 46, cy - 24)),
-                                   ("arbre", (cx, cy), (cx + 46, cy + 2)),
-                                   ("eau de refroidissement", (cx + (rp + 9) * 0.766, cy + (rp + 9) * 0.643), (cx + 46, cy + 34))]:
-        s.line((xx, yy), (qx - 1, qy - 1), "k w1")
-        s.t(qx, qy, txt, "t tiny2", "start" if qx > cx else "middle", size=2.4)
-    s.t(66, 150, "COUPE PAR LA CRÉPINE  1/2", "t cl", "middle")
-    # ---- requirements table
-    rows = [("Type", "pompe de forage 4\" immergée, multicellulaire, moteur sans balais"),
-            ("Tension", f"{C.U_DC:.0f} V CC (TBTS ≤ 30 V CC) - contrôleur dans le boîtier AL, hors volumes"),
-            ("Points de fonctionnement", f"{C.Q_C:.0f} m³/h à {pc['head']} mCE (cascade) et {C.Q_GARDEN:.0f} m³/h à {pc['head_2']} mCE (fin de vidange)"),
-            ("Puissance / courant", f"{RC['p1']:.0f} W en cascade, {RC['p1_max']:.0f} W nominal - {RC['i_dc']:.1f} A à {C.U_DC:.0f} V"),
-            ("Dimensions maximales", f"Ø{pc['D'] * 1000:.0f} × {pc['L']:.2f} m, sortie {pc['outlet']}"),
-            ("Pose", "horizontale admise par le fabricant (butée), sur berceau, dans sa chemise"),
-            ("Refroidissement", f"chemise Ø{pc['sleeve_D'] * 1000:.0f} : {RC['v_sleeve']:.2f} m/s le long du moteur (mini usuel 0.08)"),
-            ("Matériaux", "inox 316 (eau chlorée), tête laiton ou inox, joints pour eau de piscine"),
-            ("Protections", "thermique du moteur, marche à sec et blocage par le contrôleur"),
-            ("Câble", f"plat bleu 2 × {pc['cable_s']:g} mm², {math.ceil(C.L['pump_cable'])} m d'un seul tenant jusqu'au boîtier AL")]
-    s.t(142, 152, "CARACTÉRISTIQUES EXIGÉES", "t cl", "start")
-    table(s, 142, 154, ("Critère", "Exigence"), rows, (36, 134), rh=4.5, size=2.3, align="ll")
-    cmp_rows = [("Forme", "4\" inox, tête laiton, crépine", "identique"), ("Longueur", "≈ 1.50 m", f"{pc['L']:.2f} m"),
-                ("Sortie", "1-1/4\" + raccord cannelé", "identique"), ("Tension", "220 V", f"{C.U_DC:.0f} V CC"),
-                ("Puissance", "1 HP (0.75 kW)", f"{RC['p1_max']:.0f} W nominal"), ("Câble", "plat bleu", f"plat bleu 2 × {pc['cable_s']:g} mm²"),
-                ("Coffret", "boîtier blanc 220 V", "boîtier AL 24 V CC (TBTS)")]
-    s.t(142, 211, "VOTRE POMPE (PHOTO) ET LA POMPE DU PUISARD", "t cl", "start")
-    table(s, 142, 213, ("", "Pompe de la photo", "Pompe du puisard"), cmp_rows, (30, 64, 76), rh=4.4, size=2.3, align="lll")
-    notes = ["La pompe de la photo (220 V) ne doit pas être placée dans le bassin : un défaut d'isolement dans l'eau peut être mortel.",
-             "Elle reste utilisable dans le puits du terrain. La pompe du puisard a la même forme et la même longueur, en 24 V CC.",
-             f"Les pompes de forage sont faites pour de grandes hauteurs : le modèle 24 V choisi doit avoir ses points {C.Q_C:.0f} m³/h à {pc['head']} mCE",
-             f"et {C.Q_GARDEN:.0f} m³/h à {pc['head_2']} mCE sur sa courbe, et accepter la pose horizontale : à vérifier sur la fiche du fabricant avant l'achat."]
-    s.t(24, 256, "À SAVOIR", "t cl red-t", "start")
+        s.t(265, ly + 0.8, txt, "t tiny2", "start", size=2.0)
+    s.t(265, 26 + 6 * 6.6 + 0.8, f"IP65, fermé à clé, à {POOL['u0'] - AL['u']:.2f} m du bassin", "t tiny2 b", "start", size=2.1)
+    s.t(222, 82, "REPÈRES DE LA COUPE E-E", "t cl", "start")
+    _num_list(s, 224, 88, pts, dy=3.75, size=2.05)
+    # ---- pump A 1/10 with its parts
+    K = 100
+    s.t(22, 140, f"POMPE A : POMPE DE PISCINE AUTO-AMORÇANTE {PUMP['cv']:g} CV {C.U_PUMP:.0f} V AVEC PRÉFILTRE  1/10", "t cl", "start")
+    X = lambda p: 30 + p * K
+    zb = 188
+    pp = pool_pump_side(s, X, zb, K)
+    s.dim((X(0), zb + 5), (X(PUMP["L"]), zb + 5), 0, f"≈ {PUMP['L']:.2f}", size=2.4)
+    s.dim((X(PUMP["L"]) + 6, zb), (X(PUMP["L"]) + 6, zb - (PUMP["pot_top"] + PUMP["lid"]) * K), 0, f"≈ {PUMP['pot_top'] + PUMP['lid']:.2f}", size=2.4)
+    s.dim((X(PUMP["L"]) + 12, zb), (X(PUMP["L"]) + 12, pp["inlet"][1]), 0, f"{PUMP['z_in']:.2f}", size=2.2)
+    parts = [("ventilateur et capot du moteur", pp["fan"]), ("moteur 230 V mono, condensateur, protection thermique", pp["motor"]),
+             ("boîte à bornes : câble 3G2,5 depuis AL (PE)", pp["terminal"]), ("corps de pompe (volute) et turbine", pp["volute"]),
+             ("refoulement Ø63 vers le té", pp["outlet"]), ("couvercle transparent à bague de serrage", pp["lid"]),
+             ("panier du préfiltre : arrête feuilles et cheveux", pp["pot"]), ("aspiration Ø63 + raccord union (vers VA)", pp["nozzle"]),
+             ("socle et pattes de fixation (plots antivibratiles)", pp["base"])]
+    places = [(26, 152), (44, 150), (52, 146), (68, 148), (73, 146), (84, 148), (100, 160), (97, 182), (60, 196)]
+    _num_marks(s, parts, places)
+    _num_list(s, 112, 152, parts, dy=4.0, size=2.15)
+    # ---- comparison with the v2.4 pump
+    cmp_rows = [("Place", "couchée au fond, sous la cage", "au sec, dans CT fermé à clé"),
+                ("Tension", "24 V CC (TBTS)", "230 V mono, classe I, DDR 30 mA"),
+                ("Dans l'eau", "pompe et câble", "rien (projecteurs 12 V seulement)"),
+                ("Entretien", "sortir la pompe à la perche", "ouvrir le couvercle, vider le panier"),
+                ("Bruit", "aucun (sous l'eau)", "léger ronronnement, CT en pierre"),
+                ("Coût pompe et alimentation", "9 400 MAD HT", f"{money(PUMP['cost'] + 900 + 1000)} MAD HT"),
+                ("Électricité par an", "≈ 340 MAD", f"≈ {money(round(C.ops_costs()['cost']))} MAD")]
+    s.t(206, 142, "POMPE 24 V AU PUISARD (v2.4) OU POMPE A (v2.5)", "t cl", "start")
+    table(s, 206, 144, ("", "v2.4.1", "v2.5.0 (retenue)"), cmp_rows, (30, 37, 39), rh=4.4, size=2.1, align="lll")
+    # ---- requirements
+    rows = [("Type", f"pompe de piscine centrifuge auto-amorçante avec préfiltre intégré (panier, couvercle transparent), {PUMP['cv']:g} CV (P2 ≈ {PUMP['p2']:.2f} kW)"),
+            ("Alimentation", f"{C.U_PUMP:.0f} V monophasé, classe I (PE relié), IPX5, protection thermique intégrée ; P1 ≤ {PUMP['p1_max']:.0f} W, {RC['i_pump']:.1f} A"),
+            ("Points de fonctionnement", f"≥ {C.Q_C:.0f} m³/h à {PUMP['head']} mCE (cascade, V1 règle le débit) et ≥ {C.Q_GARDEN:.0f} m³/h à {PUMP['head_2']} mCE (fin de vidange)"),
+            ("Auto-amorçage", f"≥ {PUMP['self_prime']:.0f} m : hauteur d'aspiration en fin de vidange {RC['lift_end']:.2f} m pertes comprises ; NPSH disponible {RC['npsh_a']:.1f} m"),
+            ("Raccords", "aspiration et refoulement Ø63 à coller ou raccords union Ø63 ; manchons souples des deux côtés"),
+            ("Encombrement", f"≈ {PUMP['L']:.2f} × {PUMP['W']:.2f} × {PUMP['H']:.2f} m : entre dans CT ({RV['av']:.2f} × {RV['au']:.2f} intérieur) avec VA et 10 cm devant le ventilateur"),
+            ("Bruit", "≤ 60 dB(A) à 1 m ; posée sur plots antivibratiles, porte de CT fermée, marche de jour à l'horloge"),
+            ("Consommation", f"≈ {RC['p1']:.0f} W en cascade (V1 réglée), {money(C.ops_costs()['hours'])} h/an : ≈ {money(round(C.ops_costs()['energy']))} kWh, {money(round(C.ops_costs()['cost']))} MAD/an")]
+    s.t(22, 212, "CARACTÉRISTIQUES EXIGÉES DE LA POMPE A", "t cl", "start")
+    table(s, 22, 214, ("Critère", "Exigence"), rows, (34, 254), rh=4.4, size=2.2, align="ll")
+    notes = ["La pompe ne va jamais dans l'eau. Dans le compartiment CT (volume 1), elle est admise parce que CT n'est accessible qu'avec une clé",
+             "et que l'ouverture de la porte coupe tous les conducteurs actifs (contact de porte → KM1 dans AL), avec DDR 30 mA et liaison équipotentielle.",
+             "Conformité non vérifiée : un électricien qualifié valide ce concept (NF C 15-100 section 702 / CEI 60364-7-702) avant l'achat."]
+    s.t(22, 260, "À SAVOIR", "t cl red-t", "start")
     for i, t_ in enumerate(notes):
-        s.t(24, 262 + i * 4.6, t_, "t tiny2", "start", size=2.4)
-    _sub = SH.FRAME_SUB
-    SH.FRAME_SUB = C.SUBTITLE
-    frame(s, "VC-05")
-    SH.FRAME_SUB = _sub
-    s.title = "VC-05 Pompe de forage 24 V"
-    return s
+        s.t(22, 266 + i * 4.5, t_, "t tiny2", "start", size=2.3)
+    return _frame(s, "VC-05", "VC-05 Pompe et compartiment CT")
 
 
 def pump_figure():
     s = S("pumpfig")
-    pc = PUMP_C
     K = 160
-    Y = lambda y: 12 + (y - (pc["y0"] - 0.085)) * K
-    zc = 22
-    ex, ez = pump_side(s, Y, zc, K)
-    blue_cable(s, [(ex, ez), (ex - 4, ez - 5), (ex - 12, ez - 7)], 1.5)
-    s.dim((Y(pc["y0"]), zc + 18), (Y(pc["y1"]), zc + 18), 0, f"longueur {pc['L']:.2f} m", size=4.6)
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 6 290 46" class="sheet conn" role="img" aria-label="Pompe de forage 24 V, élévation, 1.50 m">'
+    X = lambda p: 14 + p * K
+    zb = 60
+    pool_pump_side(s, X, zb, K)
+    s.dim((X(0), zb + 7), (X(PUMP["L"]), zb + 7), 0, f"≈ {PUMP['L']:.2f} m", size=4.4)
+    s.t(X(0.25), 8, "moteur 230 V", "t tiny2 b", "middle", size=4.0)
+    s.t(X(0.52), 0, "couvercle et panier du préfiltre", "t tiny2 b", "middle", size=4.0)
+    s.t(X(0.80), zb - 22, "aspiration (A0)", "t tiny2 b", "start", size=4.0)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -6 170 82" class="sheet conn" role="img" aria-label="Pompe de piscine auto-amorçante avec préfiltre, élévation">'
             + "\n".join(s.o) + "</svg>")
 
 
@@ -837,9 +809,10 @@ def pump_figure():
 
 U0, V0 = POOL["u0"], POOL["v0"]
 SEC_A_Y = 2.70                 # A-A cut, pool-local y (through the pit and the cascade)
-SEC_B_X = PUMP_C["x"]          # B-B cut, pool-local x (pump axis)
-NET_C = [("t0", "T0 Ø63 : pompe → compartiment CT"), ("t1", "Tube 1 Ø63 : CT → cascade"), ("t2", "Tube 2 PEHD Ø50 : CT → jardin"),
-         ("elec", "230 V : villa → boîtier AL"), ("selv", "TBTS : 24 V pompe, 12 V projecteurs"), ("drain", "Drain périphérique")]
+SEC_B_X = (PIT["x0"] + PIT["x1"]) / 2   # B-B cut, pool-local x (axis of the pit)
+SEC_D_V = V0 + A0_Y                     # D-D cut (VC-05), along the suction A0
+NET_C = [("t0", "A0 Ø63 : puisard → pompe (CT)"), ("t1", "Tube 1 Ø63 : CT → cascade"), ("t2", "Tube 2 PEHD Ø50 : CT → jardin"),
+         ("elec", "230 V : villa → AL → pompe (CT)"), ("selv", "TBTS 12 V : projecteurs"), ("drain", "Drain périphérique")]
 
 
 def _frame(s, num, title):
@@ -884,8 +857,8 @@ def draw_pit_plan(s, P, holes=True, pump=True):
                 x_, y_ = P(u0 + 0.05 + i * 0.10, v0 + 0.05 + j * 0.10)
                 s.circ(x_, y_, max(0.012 * s.k, 0.16), "k w1 fk")
     if pump:
-        pc = PUMP_C
-        s.pl([P(*p) for p in rect_uv(U0 + pc["x"] - pc["D"] / 2, V0 + pc["y0"], U0 + pc["x"] + pc["D"] / 2, V0 + pc["y1"])], "k w1 dash", True)
+        r = INTAKE["D"] / 2
+        s.pl([P(*p) for p in rect_uv(U0 + INTAKE["x0"], V0 + A0_Y - r, U0 + INTAKE["x1"], V0 + A0_Y + r)], "k w1 dash", True)
 
 
 CASCADE = C.CASC                                  # the cascade is now on the NW wall (deep end), above the pit
@@ -899,12 +872,14 @@ def draw_cascade_plan(s, P):
     s.line(P(U0 + 0.06, CASC_MID - SLOT["width"] / 2), P(U0 + 0.06, CASC_MID + SLOT["width"] / 2), "red w4")
 
 
-def draw_rv_plan(s, P, c="red w3 fcc"):
+def draw_rv_plan(s, P, c="red w3 fcc", pump=False):
     """Technical compartment CT at the SW end of the cascade wall (outer walls, inner space, door on the NW face)."""
     s.pl([P(*p) for p in rect_uv(RV["u0"], RV["v0"], RV["u1"], RV["v1"])], c, True)
-    w = RV["wall"]
-    s.pl([P(*p) for p in rect_uv(RV["u0"] + w, RV["v0"] + w, RV["u1"] - w, RV["v1"] - w)], "k w1 fs", True)
-    s.line(P(RV["u0"] - 0.02, RV["v0"] + 0.10), P(RV["u0"] - 0.02, RV["v1"] - 0.10), "k w4")
+    s.pl([P(*p) for p in rect_uv(RV["iu0"], RV["iv0"], RV["iu1"], RV["iv1"])], "k w1 fs", True)
+    dw = RV["door"][2]
+    s.line(P(RV["u0"] - 0.02, RV["v"] - dw / 2), P(RV["u0"] - 0.02, RV["v"] + dw / 2), "k w4")
+    if pump:
+        s.pl([P(*p) for p in rect_uv(RV["pu"] - PUMP["W"] / 2, RV["pv0"], RV["pu"] + PUMP["W"] / 2, RV["pv_in"])], "k w1 fk", True)
 
 
 def draw_al_plan(s, P):
@@ -950,14 +925,18 @@ def vc02():
     draw_pit_plan(s, P)
     # networks
     s.pl([P(*p) for p in rect_uv(POOL["u0"] - 0.53, POOL["v0"] - 0.53, POOL["u1"] + 0.53, POOL["v1"] + 0.53)], "pipe-d w1", True)
-    tube(s, [Lp(PUMP_C["x"], PUMP_C["y0"] - 0.06), Lp(0.05, OUT_STUB_Y)] + [P(*p) for p in ROUTES["T0"]], "t0", 1.3)
+    tube(s, [Lp(INTAKE["x1"], A0_Y), Lp(0.0, A0_Y)] + [P(*p) for p in ROUTES["A0"]], "t0", 1.3)
     tube(s, [P(*p) for p in ROUTES["T1"]], "t1", 1.3)
     tube(s, [P(*p) for p in ROUTES["T2"]], "t2", 1.3)
-    s.pl([P(*p) for p in ROUTES["DC"]] + [Lp(0.03, CABLE_Y)], "selv w3")
+    s.pl([P(*p) for p in ROUTES["PWR"]], "elec w3")
     s.pl([P(*p) for p in ROUTES["LIGHT"]], "selv w3")
     for (x, y) in FITTINGS["lights"]:
         s.line(P(U0 + x, V0 - 0.40), P(U0 + x, V0), "selv w3")
-    draw_rv_plan(s, P)
+    draw_rv_plan(s, P, pump=True)
+    tube(s, [P(RV["pu"], RV["pv_out"]), P(RV["tee_u"], RV["pv_out"])], "t0", 1.0)
+    tube(s, [P(RV["tee_u"], RV["pv_out"]), P(RV["tee_u"], RV["iv1"])], "t1", 1.0)
+    tube(s, [P(RV["tee_u"], RV["pv_out"]), P(RV["tee_u"], RV["iv0"] + 0.12)], "t2", 1.0)
+    tube(s, [P(RV["pu"], RV["pv_in"]), P(RV["pu"], RV["riser_v"])], "t0", 1.0)
     s.add("</g>")
     for (x, y) in FITTINGS["lights"]:
         a_, b_ = Lp(x - 0.12, 0), Lp(x + 0.12, 0)
@@ -980,10 +959,10 @@ def vc02():
     tag(x_, y_ - 1.6, "CT", "middle", "t lab b red-t")
     x_, y_ = P(CASC_BACK - 0.30, CASC_V[1] - 0.25)
     tag(x_, y_ + 1.0, "CAS", "start", "t lab b red-t")
-    x_, y_ = P(4.95, RV["v"])
-    s.t(x_, y_ - 1.4, "tube 2 → verger", "t tiny2 b", "start")
-    x_, y_ = P(4.95, RV["v"] + 0.22)
-    s.t(x_, y_ + 3.6, "câble 24 V → AL", "t tiny2", "start")
+    x_, y_ = P(4.95, RV["iv0"] + 0.12)
+    s.t(x_, y_ - 1.6, "tube 2 → verger", "t tiny2 b", "start")
+    x_, y_ = P(4.95, RV["v0"] + 0.18)
+    s.t(x_, y_ + 3.4, "230 V pompe ← AL", "t tiny2", "start")
     x_, y_ = P(9.0, V0 - 0.40)
     s.t(x_, y_ - 4.2, "câbles 12 V des projecteurs (depuis AL)", "t tiny2", "middle")
     # depth info
@@ -1018,17 +997,18 @@ def vc02():
     sec_mark(s, P(UMAX - 0.12, V0 + SEC_A_Y), P(UMIN + 0.20, V0 + SEC_A_Y), "A")
     sec_mark(s, P(U0 + SEC_B_X, VMIN + 0.60), P(U0 + SEC_B_X, VMAX - 0.35), "B")
     sec_mark(s, P(U0 + 0.95, CASC_MID), P(CASC_BACK - 0.30, CASC_MID), "C")
+    sec_mark(s, P(U0 + 0.95, SEC_D_V), P(RV["u0"] - 0.30, SEC_D_V), "D")
     x_, y_ = Lp(0.95, PIT["y1"] + 0.45)
     callout(s, x_, y_, "D1", "VC-04")
     x_, y_ = P(CASC_BACK - 0.10, CASC_V[1] + 0.45)
     callout(s, x_, y_, "D2", "VC-06")
     x_, y_ = P(RV["u"], RV["v0"] - 0.60)
-    callout(s, x_, y_, "D3", "VC-06")
+    callout(s, x_, y_, "D3", "VC-05")
     band_north(s, 180 - U_ANG)
     # legend, network legend, levels, notes
-    lg = [("PU", f"Puisard {CAGE['L']:.2f} × {CAGE['W']:.2f} × {PIT['depth']:.2f} (fond {PIT['floor']:+.2f}) sous cage inox perforée au ras du fond, pompe 24 V couchée (VC-04)"),
-          ("T0", "Sortie de la pompe Ø63 à travers le voile NO, jusqu'au compartiment CT"),
-          ("CT", f"Compartiment technique {RV['a'] + 2 * RV['wall']:.2f} × {RV['a'] + 2 * RV['wall']:.2f} dans le mur de cascade, porte à clé : té, V1 (tube 1, cascade), V2 (tube 2, jardin), commande 24 V"),
+    lg = [("PU", f"Puisard {CAGE['L']:.2f} × {CAGE['W']:.2f} × {PIT['depth']:.2f} (fond {PIT['floor']:+.2f}) sous cage inox perforée au ras du fond : prise d'eau, crépine (VC-04)"),
+          ("A0", "Aspiration Ø63 : de la crépine du puisard, à travers le voile NO, jusqu'à la pompe dans CT"),
+          ("CT", f"Compartiment {RV['u1'] - RV['u0']:.2f} × {RV['v1'] - RV['v0']:.2f} au bout de la cascade, porte à clé : pompe A 230 V, VA, té, V1 (tube 1), V2 (tube 2) - VC-05"),
           ("CAS", f"Mur de cascade {CASCADE['y1'] - CASCADE['y0']:.2f} × {CASCADE['thick']:.2f} sur le voile NO, au-dessus du puisard, arase {CASCADE['top']:+.2f}, lame 600 × 6 mm à {SLOT['level']:+.2f}"),
           ("AL", f"Boîtier électrique sur poteau, à {U0 - AL['u']:.2f} m du bassin, hors de ce plan (VC-07)"),
           ("P1-P3, ECH", "Projecteurs LED 12 V et échelle inox 316L (inchangés)")]
@@ -1036,13 +1016,14 @@ def vc02():
     table(s, 24, 198, ("Repère", "Désignation"), lg, (20, 136), rh=4.6, size=2.5)
     legend_c(s, 186, 195, w=76)
     lv = [("Margelle / plan d'eau", f"{LV['coping']:+.2f} / {LV['water']:+.2f}"), ("Arase cascade / lame d'eau", f"{CASCADE['top']:+.2f} / {SLOT['level']:+.2f}"),
-          ("Fond du compartiment CT", f"{RV['bottom']:+.2f}"), ("Té dans CT (T0, tubes 1 et 2)", f"{RV['z_pipe']:+.2f}"),
-          ("Fond du bassin (grand fond)", f"{FLOOR_DEEP:+.2f}"), ("Axe de la pompe", f"{PUMP_C['axis']:+.2f}"), ("Fond du puisard", f"{PIT['floor']:+.2f}")]
+          ("Té dans CT (tubes 1 et 2)", f"{RV['z_tee']:+.2f}"), ("Aspiration de la pompe, dans CT", f"{RV['z_in']:+.2f}"),
+          ("Fond du compartiment CT", f"{RV['floor']:+.2f}"), ("Fond du bassin (grand fond)", f"{FLOOR_DEEP:+.2f}"),
+          ("Crépine et A0, au puisard", f"{STUB_Z:+.2f}"), ("Fond du puisard", f"{PIT['floor']:+.2f}")]
     s.t(186, 236, "NIVEAUX (±0.00 = sol fini RDC)", "t cl", "start")
     table(s, 186, 238, ("Élément", "Niveau"), lv, (88, 34), rh=4.3, size=2.5, align="lr")
     notes = ["Même bassin que l'indice E : dimensions, implantation, niveaux, profil du fond, structure ; finition époxy + frise de zellige.",
              "Supprimés : local technique, filtre, bondes BF1-BF2, prise balai, skimmers SK1-SK2, buses R1-R4.",
-             "Ajoutés : puisard + cage + pompe 24 V, mur de cascade avec compartiment CT, boîtier AL.",
+             "Ajoutés : puisard + cage (prise d'eau), mur de cascade, compartiment CT avec la pompe A 230 V, boîtier AL.",
              "Pièces à sceller posées avant coulage ; tranchées remblayées après l'essai de pression 24 h."]
     s.t(24, 236, "NOTES", "t cl", "start")
     for i, n in enumerate(notes):
@@ -1058,12 +1039,12 @@ def vc03():
     s = S("c3")
     k = 20
     fin = FINISH
-    pc = PUMP_C
     zb_deep = FLOOR_DEEP - fin - SLAB - BLIND - HERISSON
     pit_floor = PIT["floor"]
     pit_struct = pit_floor - fin - 0.20
     zb_pit = pit_struct - BLIND - HERISSON
     sx0, sx1 = PIT["x0"], PIT["x1"]
+    ir = INTAKE["D"] / 2
     # ---------------- A-A : pool-local x, looking SW (towards the villa), NW on the right
     XMIN, XMAX = -2.20, 11.15
     XR = 292
@@ -1107,16 +1088,14 @@ def vc03():
     for (x, y) in FITTINGS["lights"]:
         s.circ(X(x), Z(LV["water"] - LIGHT_DEPTH), 1.4, "k w1 flt")
     s.rect(X(FITTINGS["ladder"][0][0] + 0.25), Z(LV["coping"]), 0.5 * k, 1.2 * k, "k w1 dash")
-    # pump cut through the motor, cradle
-    s.add(f'<circle cx="{X(pc["x"]):.2f}" cy="{Z(pc["axis"]):.2f}" r="{pc["sleeve_D"] / 2 * k:.2f}" style="fill:#7cc3dc;fill-opacity:.2;stroke:#1683a8;stroke-width:.3;stroke-dasharray:1 .6"/>')
-    s.add(f'<circle cx="{X(pc["x"]):.2f}" cy="{Z(pc["axis"]):.2f}" r="{pc["D"] / 2 * k:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.3"/>')
-    s.rect(X(pc["x"] + 0.09), Z(pit_floor + pc["cradle"]), 0.18 * k, pc["cradle"] * k, "k w1 fk")
-    # T0 and the compartment CT beyond (y = 1.05 to 1.75)
-    tube(s, [(X(0.02), Z(STUB_Z)), (X(wall_o - 0.12), Z(STUB_Z)), (X(wall_o - 0.12), Z(RV["z_pipe"])), (X(RV["u"] - U0), Z(RV["z_pipe"]))], "t0", 1.26, 0.55)
+    # intake strainer and suction A0 beyond (y = 1.62), up to the pump in the compartment CT beyond (y = 0.40 to 1.80)
+    s.rect(X(INTAKE["x1"]), Z(STUB_Z + ir), (INTAKE["x1"] - INTAKE["x0"]) * k, 2 * ir * k, "k w1 dash")
+    tube(s, [(X(INTAKE["x0"]), Z(STUB_Z)), (X(RISER_X), Z(STUB_Z)), (X(RISER_X), Z(RV["z_in"])), (X(RV["pu"] - U0 + PUMP["W"] / 2), Z(RV["z_in"]))], "t0", 1.26, 0.55)
     s.pl([(X(RV["u0"] - U0), Z(RV["top"])), (X(RV["u1"] - U0), Z(RV["top"])), (X(RV["u1"] - U0), Z(RV["bottom"])), (X(RV["u0"] - U0), Z(RV["bottom"]))], "k w1 dash", True)
-    # tube 1 from the compartment, rising in the cascade wall to the distribution chamber
-    tube(s, [(X(-0.30), Z(RV["z_pipe"])), (X(-0.30), Z(SLOT["level"] - 0.01)), (X(-0.06), Z(SLOT["level"] - 0.01))], "t1", 1.26, 0.8)
-    s.circ(X(-0.30), Z(RV["z_pipe"]), 0.8, "k w1 fs")
+    s.rect(X(RV["pu"] - U0 + PUMP["W"] / 2), Z(RV["base"] + PUMP["pot_top"] + PUMP["lid"]), PUMP["W"] * k, (PUMP["pot_top"] + PUMP["lid"]) * k, "k w1 dash")
+    # tube 1 from the compartment, along the cascade wall to the distribution chamber
+    tube(s, [(X(-0.30), Z(RV["z_tee"])), (X(-0.30), Z(SLOT["level"] - 0.01)), (X(-0.06), Z(SLOT["level"] - 0.01))], "t1", 1.26, 0.8)
+    s.circ(X(-0.30), Z(RV["z_tee"]), 0.8, "k w1 fs")
     s.line((X(XMIN), Z(LV["tn"])), (X(-WALK - 0.03), Z(LV["tn"])), "k w2")
     s.line((X(POOL_L + 0.5), Z(LV["tn"])), (X(XMAX), Z(LV["tn"])), "k w2")
     for z, txt, xx, sd in [(LV["water"], f"{LV['water']:+.2f} eau", 4.0, "r"), (LV["coping"], f"{LV['coping']:+.2f}", 9.0, "r"),
@@ -1130,9 +1109,9 @@ def vc03():
     zz = Z(zb_pit - 0.30) + 5
     for a_, b_ in zip(chain, chain[1:]):
         s.dim((X(a_), zz), (X(b_), zz), 0, f"{abs(b_ - a_):.2f}")
-    s.t(X(pc["x"]), Z(pit_floor - 0.62), "PU", "t tiny2 b")
-    s.t(X(RV["u0"] - U0) + 1.5, Z(-0.45), "CT (au-delà)", "t tiny2 b red-t", "start")
-    s.t(X(wall_o - 0.12) + 1.5, Z(-1.75), "T0 (au-delà)", "t tiny2", "start")
+    s.t(X(SEC_B_X), Z(pit_floor - 0.62), "PU", "t tiny2 b")
+    s.t(X(RV["u0"] - U0) + 1.5, Z(-0.45), "CT et pompe A (au-delà)", "t tiny2 b red-t", "start")
+    s.t(X(RISER_X) + 1.5, Z(-1.75), "A0 (au-delà)", "t tiny2", "start")
     s.t(X(-0.20), Z(CASCADE["top"] + 0.32), "CAS", "t tiny2 b red-t")
     s.t(X(-0.30) + 2.0, Z(-0.70), "tube 1", "t tiny2", "start")
     s.t(X(POOL_L / 2), 22, f"COUPE A-A  (longitudinale à {SEC_A_Y:.2f} du bord SO, vue vers la villa)  1/50", "t ct", "middle")
@@ -1159,15 +1138,10 @@ def vc03():
     for vv in (pv0 - WALK, pv1 - 0.03):
         s.rect(Xb(vv), Zb(LV["coping"]), 0.53 * k, 0.07 * k, "k w2 fs")
     s.pl([(Xb(VMIN), Zb(LV["deck_low"])), (Xb(pv0 - WALK), Zb(LV["deck_edge"])), (Xb(pv0 - WALK), Zb(LV["deck_edge"] - 0.12)), (Xb(VMIN), Zb(LV["deck_low"] - 0.12))], "k w1 fs", True)
-    # the pump lying in the pit (side view), its hose to T0 and its cable to the conduit (on the NW wall, behind)
+    # the intake strainer, cut by B-B, on the end of the suction A0 (towards the NW wall, behind)
     Yb = lambda y: Xb(pv0 + y)
-    for yy in (pc["y0"] + 0.25, (pc["y_inlet"] + pc["y1"]) / 2, pc["y1"] - 0.12):
-        s.rect(Yb(yy) - 0.4, Zb(pc["axis"] - pc["sleeve_D"] / 2), 0.8, (pc["axis"] - pc["sleeve_D"] / 2 - pit_floor) * k, "k w1 fk")
-    ex, ez = pump_side(s, Yb, Zb(pc["axis"]), k)
-    tube(s, [(Yb(pc["y0"] - 0.075), Zb(pc["axis"])), (Yb(OUT_STUB_Y), Zb(STUB_Z))], "t0", 0.8)
-    s.circ(Yb(OUT_STUB_Y), Zb(STUB_Z), 0.9, "k w2 fs")
-    blue_cable(s, [(ex, ez), (ex - 0.6, ez - 1.2), (Yb(CABLE_Y), Zb(STUB_Z))], 0.4)
-    s.circ(Yb(CABLE_Y), Zb(STUB_Z), 0.6, "k w1 fs")
+    s.add(f'<circle cx="{Yb(A0_Y):.2f}" cy="{Zb(STUB_Z):.2f}" r="{ir * k:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.3"/>')
+    s.circ(Yb(A0_Y), Zb(STUB_Z), 0.0315 * k, "k w1 fs")
     for vv in (pv0 - WALL - fin - 0.30, pv1 + WALL + fin + 0.30):
         s.circ(Xb(vv), Zb(FLOOR_DEEP - fin - SLAB + 0.05), 0.9, "pipe-d w2")
     s.rect(Xb(CASC_V[0]), Zb(CASCADE["top"]), (CASC_V[1] - CASC_V[0]) * k, (CASCADE["top"] - LV["coping"]) * k, "red w2 fs")
@@ -1185,9 +1159,8 @@ def vc03():
     ch = [pv0, sy0, sy1, pv1]
     for a_, b_ in zip(ch, ch[1:]):
         s.dim((Xb(a_), zz), (Xb(b_), zz), 0, f"{b_ - a_:.2f}")
-    s.dim((Yb(pc["y0"]), Zb(pc["axis"]) - 6), (Yb(pc["y1"]), Zb(pc["axis"]) - 6), 0, f"pompe {pc['L']:.2f}", size=2.4)
-    s.t(Xb(pv0 + 2.5), Zb(-1.55), "pompe 24 V couchée sous la cage", "t tiny2", "middle")
-    s.t(Xb((VMIN + vmax) / 2), 138, "COUPE B-B  (dans l'axe de la pompe, vue vers le voile NO)  1/50", "t ct", "middle")
+    s.t(Xb(pv0 + 2.5), Zb(-1.55), "prise d'eau : crépine A0 sous la cage ; la pompe est au sec dans CT", "t tiny2", "middle")
+    s.t(Xb((VMIN + vmax) / 2), 138, "COUPE B-B  (dans l'axe du puisard, vue vers le voile NO)  1/50", "t ct", "middle")
     # ---- hatch legend + key plan (right of B-B)
     lg = [("k w2 fcc", "Béton armé B25 + hydrofuge"), ("k w1 fst", "Hérisson 40/80"), ("k w1 fgr", "Gravier drainant 15/25"),
           ("k w1 fea", "Terrain en place"), ("k w1 fw", "Eau")]
@@ -1223,8 +1196,8 @@ def vc03():
     notes = ["Le bassin de l'indice E est conservé : radier, voiles, chaînage, profil du fond.",
              f"Seul ajout sous le radier : le caisson du puisard {pl_:.2f} × {pw_:.2f} × {pd_:.2f}, coulé avec le radier.",
              "Ouverture du radier bordée de chevêtres HA12 (repère 16) ; cage posée au ras du fond.",
-             "Membrane du bassin continue dans le puisard ; la sortie T0 et le fourreau du câble traversent",
-             "le voile NO sous la cascade, par fourreaux à collerette posés avant coulage.",
+             "Membrane du bassin continue dans le puisard ; l'aspiration A0 traverse le voile NO au droit",
+             "du puisard par un fourreau à collerette posé avant coulage. Aucun câble dans le bassin, hors projecteurs.",
              f"Béton du caisson : {RC['c_pit']:.2f} m³ ; surface étanchée du puisard : {RC['pit_surf']:.2f} m².",
              "Prédimensionnement BAEL 91 mod. 99 à faire vérifier et viser par un BET agréé (RPS 2000)."]
     s.t(24, 242, "NOTES", "t cl", "start")
@@ -1252,19 +1225,19 @@ def vc06():
     draw_cascade_plan(s, P)
     x_, y_ = P(SOAKAWAY["u"], SOAKAWAY["v"])
     s.circ(x_, y_, SOAKAWAY["r"] * k, "k w1 fst")
-    tube(s, [P(*p) for p in ROUTES["T0"]], "t0", 0.9)
+    tube(s, [P(*p) for p in ROUTES["A0"]], "t0", 0.9)
     tube(s, [P(*p) for p in ROUTES["T1"]], "t1", 0.9)
     tube(s, [P(*p) for p in ROUTES["T2"]], "t2", 0.9)
-    s.pl([P(*p) for p in ROUTES["DC"]], "selv w2")
+    s.pl([P(*p) for p in ROUTES["PWR"]], "elec w2")
     s.pl([P(*p) for p in ROUTES["LIGHT"]], "selv w1")
     s.pl([P(*p) for p in ROUTES["CABLE"]], "elec w2")
     draw_rv_plan(s, P, "red w2 fs")
     draw_al_plan(s, P)
     s.add("</g>")
-    for t_, (u, v), a in (("puisard", (POOL["u0"] + 0.60, POOL["v0"] + 3.9), "start"), ("CT", (RV["u0"] - 0.3, RV["v0"] - 0.4), "start"), ("AL", (AL["u"] - 0.5, AL["v"] + 0.4), "start"),
-                          ("cascade", (CASC_BACK - 0.3, CASC_MID + 0.3), "start"), ("TGBT villa", (COFFRET["u"], COFFRET["v"] - 0.5), "middle"),
+    for t_, (u, v), a in (("puisard", (POOL["u0"] + 0.75, POOL["v0"] + 3.9), "end"), ("CT", (RV["u0"] - 0.3, RV["v0"] - 0.4), "start"), ("AL", (AL["u"] - 0.5, AL["v"] + 0.4), "start"),
+                          ("cascade", (CASC_BACK - 0.3, CASC_MID + 0.3), "start"), ("TGBT villa", (COFFRET["u"], COFFRET["v"] + 1.3), "middle"),
                           ("tube 2", (ROUTES["T2"][2][0] + 0.4, 27.5), "end"),
-                          ("puits perdu", (SOAKAWAY["u"], SOAKAWAY["v"] - 1.3), "middle")):
+                          ("puits perdu", (SOAKAWAY["u"] + 1.6, SOAKAWAY["v"] + 0.3), "end")):
         x_, y_ = P(u, v)
         s.t(x_, y_, t_, "t tiny2 b", a)
     s.t(70, 20, "TRACÉS  1/200", "t cl", "middle")
@@ -1292,17 +1265,17 @@ def vc06():
     s.line((FX(U0 + PIT["x0"]), FZ(FLOOR_DEEP)), (FX(U0 + PIT["x1"] + 0.03), FZ(FLOOR_DEEP)), "k w4")
     for i in range(8):
         s.circ(FX(U0 + 0.03 + i * 0.06), FZ(FLOOR_DEEP) - 0.6, 0.35, "k w1 fs")
-    pc = PUMP_C
-    s.add(f'<circle cx="{FX(U0 + pc["x"]):.2f}" cy="{FZ(pc["axis"]):.2f}" r="{pc["sleeve_D"] / 2 * K:.2f}" style="fill:#7cc3dc;fill-opacity:.2;stroke:#1683a8;stroke-width:.3;stroke-dasharray:1 .6"/>')
-    s.add(f'<circle cx="{FX(U0 + pc["x"]):.2f}" cy="{FZ(pc["axis"]):.2f}" r="{pc["D"] / 2 * K:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.3"/>')
-    s.rect(FX(U0 + pc["x"] + 0.09), FZ(pf + pc["cradle"]), 0.18 * K, pc["cradle"] * K, "k w1 fk")
+    ir = INTAKE["D"] / 2
+    s.rect(FX(U0 + INTAKE["x1"]), FZ(STUB_Z + ir), (INTAKE["x1"] - INTAKE["x0"]) * K, 2 * ir * K, "k w1 dash")
+    s.add(f'<polyline points="{_pts([(FX(U0 + INTAKE["x0"]), FZ(STUB_Z)), (FX(RV["pu"]), FZ(STUB_Z)), (FX(RV["pu"]), FZ(ZB2 + 0.01))])}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:{0.063 * K:.2f};stroke-linejoin:round;opacity:.35"/>')
+    s.add(f'<polyline points="{_pts([(FX(RV["pu"]), FZ(ZB1 - 0.01)), (FX(RV["pu"]), FZ(RV["floor"]))])}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:{0.063 * K:.2f};opacity:.35"/>')
     bz0, bz1 = SLOT["level"] - 0.08, SLOT["level"] + 0.07
     s.pl([(FX(core0), FZ(bz1)), (FX(core0 - 0.11), FZ(bz1)), (FX(core0 - 0.11), FZ(bz0)), (FX(core0), FZ(bz0))], "k w3 fs", True)
     s.pl([(FX(core0), FZ(bz1)), (FX(U0 + 0.08), FZ(SLOT["level"] + 0.003)), (FX(U0 + 0.08), FZ(SLOT["level"] - 0.003)), (FX(core0), FZ(bz0))], "k w2 fs", True)
     s.add(f'<path d="M{FX(U0 + 0.08):.2f} {FZ(SLOT["level"]):.2f} q {0.10 * K:.2f} {0.03 * K:.2f} {0.13 * K:.2f} {(SLOT["level"] - LV["water"]) * K:.2f}" class="pipe-s w4"/>')
     ru = U0 - 0.30
-    tube(s, [(FX(ru), FZ(RV["z_pipe"])), (FX(ru), FZ(SLOT["level"] - 0.01)), (FX(core0 - 0.11), FZ(SLOT["level"] - 0.01))], "t1", 0.063 * K)
-    s.circ(FX(ru), FZ(RV["z_pipe"]), 0.063 * K / 2 + 0.4, "k w2 fs")
+    tube(s, [(FX(ru), FZ(RV["z_tee"])), (FX(ru), FZ(SLOT["level"] - 0.01)), (FX(core0 - 0.11), FZ(SLOT["level"] - 0.01))], "t1", 0.063 * K)
+    s.circ(FX(ru), FZ(RV["z_tee"]), 0.063 * K / 2 + 0.4, "k w2 fs")
     s.add("</g>")
     for yb in (FZ(ZB1 - 0.01) - 0.4, FZ(ZB2 + 0.01) + 0.4):
         s.add(f'<path d="M126 {yb:.2f} l 30 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l 52 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>')
@@ -1311,9 +1284,9 @@ def vc06():
                           (pf, f"{pf:+.2f} puisard", U0 - 0.30, "r")]:
         s.level(FX(u_), FZ(z), t_, side=sd, section=True)
     for i, (txt, (u, z), (dx, dy)) in enumerate([("chambre de répartition inox + lame 600 × 6 mm", (core0 - 0.05, bz1 - 0.02), (-5, -5)),
-                                                  ("tube 1 Ø63 : du compartiment CT, remonte dans le mur", (ru, -0.70), (6, 0)),
+                                                  ("tube 1 Ø63 : du compartiment CT, le long du mur", (ru, RV["z_tee"]), (7, 3)),
                                                   ("cage inox au ras du fond", (U0 + 0.40, FLOOR_DEEP), (0, -5)),
-                                                  ("pompe 24 V couchée sous la cage (coupe)", (U0 + pc["x"], pc["axis"]), (-7, 4))]):
+                                                  ("crépine et aspiration A0 vers la pompe (au-delà)", (U0 + INTAKE["x0"], STUB_Z), (-7, 4))]):
         xx, yy = FX(u) + dx, FZ(z) + dy
         s.line((FX(u), FZ(z)), (xx, yy), "k w1")
         s.circ(FX(u), FZ(z), 0.45, "k w1 fk")
@@ -1322,51 +1295,82 @@ def vc06():
         s.circ(136, 126.5 + i * 4.2, 1.6, "k w1 fw")
         s.t(136, 127.3 + i * 4.2, str(i + 1), "t tiny b", "middle", size=1.9)
         s.t(139, 127.4 + i * 4.2, txt, "t tiny2", "start", size=2.2)
-    s.t(170, 20, "COUPE C-C : CASCADE, PUISARD ET POMPE  1/25", "t cl", "middle")
-    # ---- technical compartment CT 1/20 : elevation with the door open (looking SE)
-    K2 = 50
-    RX = lambda d: 262 + d * K2                   # d: across the compartment (NE to the right)
-    RZ = lambda z: 34 + (-0.05 - z) * K2
-    a, w = RV["a"] / 2, RV["wall"]
-    s.rect(RX(-a - w - 0.25), RZ(LV["tn"]), (2 * (a + w) + 0.25) * K2, (LV["tn"] - RV["bottom"] + 0.15) * K2, "k w1 fea")
-    s.rect(RX(a + w), RZ(CASCADE["top"]), 0.22 * K2, (CASCADE["top"] - RV["bottom"] - 0.08) * K2, "red w2 fcc")
-    s.rect(RX(-a - w), RZ(RV["top"]), (2 * (a + w)) * K2, (RV["top"] - RV["bottom"] + 0.08) * K2, "k w3 fcc")
-    s.rect(RX(-a), RZ(RV["top"] - 0.08), 2 * a * K2, (RV["top"] - 0.08 - RV["bottom"]) * K2, "k w1 fs")
-    s.rect(RX(-a), RZ(RV["bottom"] + 0.06), 2 * a * K2, 0.06 * K2, "k w1 fgr")
-    s.rect(RX(-a - w - 0.02), RZ(RV["top"] + 0.05), (2 * (a + w) + 0.04) * K2, 0.05 * K2, "k w2 fs")
-    s.line((RX(-a - w - 0.25), RZ(LV["tn"])), (RX(-a - w), RZ(LV["tn"])), "k w2")
-    zz, z2 = RV["z_pipe"], RV["z_t2"]
-    tube(s, [(RX(-0.05), RZ(RV["bottom"])), (RX(-0.05), RZ(zz))], "t0", 3.15)
-    tube(s, [(RX(-0.05), RZ(zz)), (RX(a + w + 0.10), RZ(zz))], "t1", 3.15)
-    tube(s, [(RX(-0.05), RZ(zz)), (RX(-0.05), RZ(z2)), (RX(-a - w - 0.20), RZ(z2))], "t2", 2.5)
-    s.rect(RX(-0.05) - 2.0, RZ(zz) - 2.0, 4.0, 4.0, "k w2 fs")
-    valve(s, RX(0.12), RZ(zz), r=2.0)
-    s.line((RX(0.12), RZ(zz) - 2), (RX(0.12), RZ(zz) - 5), "k w2")
-    s.line((RX(0.12), RZ(zz) - 5), (RX(0.18), RZ(zz) - 5), "red w4")
-    valve(s, RX(-0.24), RZ(z2), r=1.8)
-    s.line((RX(-0.24), RZ(z2) - 1.8), (RX(-0.24), RZ(z2) - 4.5), "k w2")
-    s.line((RX(-0.24), RZ(z2) - 4.5), (RX(-0.18), RZ(z2) - 4.5), "red w4")
-    s.add(f'<rect x="{RX(-0.13):.2f}" y="{RZ(-0.30):.2f}" width="{0.26 * K2:.2f}" height="{0.20 * K2:.2f}" rx=".8" style="fill:#f4f6f7;stroke:var(--ink);stroke-width:.35"/>')
-    s.add(f'<circle cx="{RX(-0.06):.2f}" cy="{RZ(-0.40):.2f}" r="1.0" style="fill:#2ecc71;stroke:var(--ink);stroke-width:.2"/>')
-    s.add(f'<rect x="{RX(0.03):.2f}" y="{RZ(-0.36):.2f}" width="2.4" height="3.2" rx=".4" style="fill:#d63031;stroke:var(--ink);stroke-width:.2"/>')
-    s.pl([(RX(0.20), RZ(RV["bottom"])), (RX(0.20), RZ(-0.42)), (RX(0.13), RZ(-0.42))], "selv w3")
-    s.pl([(RX(-0.13), RZ(-0.42)), (RX(-a - w - 0.20), RZ(-0.42))], "selv w3")
-    for t_, (xx, yy), a_ in (("T0", (RX(-0.05) - 2.6, RZ(-1.22)), "end"), ("tube 1 → cascade", (RX(a + w + 0.10), RZ(zz) + 5.6), "end"),
-                             ("tube 2 → jardin", (RX(-a - w - 0.20), RZ(z2) + 5.0), "start"), ("V1", (RX(0.12) + 3.0, RZ(zz) - 4.0), "start"),
-                             ("V2", (RX(-0.24) - 2.6, RZ(z2) - 3.6), "end"), ("commande 24 V", (RX(0), RZ(-0.30) - 1.2), "middle"),
-                             ("câble → AL", (RX(-a - w - 0.20), RZ(-0.42) - 1.4), "start")):
-        s.t(xx, yy, t_, "t tiny2 b", a_)
-    s.t(RX(a + w + 0.11) + 0.9, RZ(-0.70), "mur de cascade", "t tiny2 b red-t", "middle", -90)
-    s.level(RX(a + w + 0.30), RZ(RV["top"] + 0.05), f"{RV['top'] + 0.05:+.2f}", side="r", section=True)
-    s.level(RX(-a - w - 0.22), RZ(LV["tn"]), f"{LV['tn']:+.2f} TN", side="l", section=True)
-    s.dim((RX(-a - w), RZ(RV["bottom"]) + 10), (RX(a + w), RZ(RV["bottom"]) + 10), 0, f"{2 * (a + w):.2f}", size=2.4)
-    s.t(262, 20, "COMPARTIMENT TECHNIQUE CT  1/20", "t cl", "middle")
-    s.t(262, RZ(RV["bottom"]) + 17, "porte pierre à clé sur la face NO - 24 V seulement", "t tiny2", "middle", size=2.3)
+    s.t(170, 20, "COUPE C-C : CASCADE ET PUISARD  1/25", "t cl", "middle")
+    # ---- technical compartment CT 1/20 : plan (same orientation as the site plans: villa at the top, NW on the right)
+    UMIN_C = RV["u0"] - 0.36
+    Pc, kc = rot_view(312, 30, UMIN_C, RV["v0"] - 0.22, 20)
+    s.k = kc
+    umax_c = UMIN_C + (312 - 216) / kc
+    vmax_c = RV["v0"] - 0.22 + 1.92
+    s.add(f'<defs><clipPath id="c6t"><rect x="216" y="30" width="96" height="{1.92 * kc:.2f}"/></clipPath></defs><g clip-path="url(#c6t)">')
+    s.pl([Pc(*p) for p in rect_uv(UMIN_C, RV["v0"] - 0.22, umax_c, vmax_c)], "k w1 fgz", True)
+    s.pl([Pc(*p) for p in rect_uv(WALL_OUT - 0.02, RV["v0"] - 0.22, U0 + 0.03, vmax_c)], "k w1 fs", True)
+    s.pl([Pc(*p) for p in rect_uv(U0, RV["v0"] - 0.22, umax_c, vmax_c)], "k w1 fw", True)
+    s.pl([Pc(*p) for p in rect_uv(WALL_OUT, RV["v0"] - 0.22, U0 - FINISH, vmax_c)], "k w3 fcc", True)
+    s.pl([Pc(*p) for p in rect_uv(CASC_BACK, CASC_V[0], U0, vmax_c)], "red w3 fcc", True)
+    draw_rv_plan(s, Pc, "k w3 fcc")
+    dw = RV["door"][2]
+    s.pl([Pc(*p) for p in rect_uv(RV["u0"] - 0.01, RV["v"] - dw / 2, RV["iu0"] + 0.01, RV["v"] + dw / 2)], "k w1 fs", True)
+    s.line(Pc(RV["u0"] - 0.03, RV["v"] - dw / 2), Pc(RV["u0"] - 0.03, RV["v"] + dw / 2), "k w4")
+    # pump seen from above: fan, motor, volute, pot with its lid, nozzle
+    pu, pv0 = RV["pu"], RV["pv0"]
+    for (a_, b_, hw_, cls) in ((0.0, 0.06, 0.085, "k w1 fk"), (0.06, 0.30, 0.095, "k w1 fs"), (0.30, 0.34, 0.10, "k w1 fk"), (0.34, 0.44, 0.12, "k w1 fs")):
+        s.pl([Pc(*p) for p in rect_uv(pu - hw_, pv0 + a_, pu + hw_, pv0 + b_)], cls, True)
+    for f in (-0.06, -0.03, 0.0, 0.03, 0.06):
+        s.line(Pc(pu + f, pv0 + 0.08), Pc(pu + f, pv0 + 0.28), "k w1")
+    xc, yc = Pc(pu, pv0 + 0.52)
+    s.add(f'<circle cx="{xc:.2f}" cy="{yc:.2f}" r="{0.088 * kc:.2f}" style="fill:#7cc3dc;fill-opacity:.4;stroke:{WATER_C};stroke-width:.35"/>')
+    s.circ(xc, yc, 0.06 * kc, "k w1")
+    tube(s, [Pc(pu, pv0 + 0.60), Pc(pu, RV["riser_v"])], "t0", 0.063 * kc)
+    valve(s, *Pc(pu, (RV["pv_in"] + RV["riser_v"]) / 2), horiz=False, r=1.9)
+    xr_, yr_ = Pc(pu, RV["riser_v"])
+    s.circ(xr_, yr_, 0.04 * kc, "k w2 fs")
+    s.circ(xr_, yr_, 0.6, "k w1 fk")
+    # discharge, tee, V1 (to the cascade), V2 (down to tube 2)
+    tube(s, [Pc(pu, RV["pv_out"]), Pc(RV["tee_u"], RV["pv_out"])], "t0", 0.063 * kc)
+    tube(s, [Pc(RV["tee_u"], RV["pv_out"]), Pc(RV["tee_u"], RV["v1"]), Pc(U0 - 0.30, RV["v1"]), Pc(U0 - 0.30, vmax_c)], "t1", 0.063 * kc)
+    tube(s, [Pc(RV["tee_u"], RV["pv_out"]), Pc(RV["tee_u"], RV["iv0"] + 0.12)], "t2", 0.05 * kc)
+    xt_, yt_ = Pc(RV["tee_u"], RV["iv0"] + 0.12)
+    s.circ(xt_, yt_, 0.035 * kc, "k w2 fs")
+    s.add(f'<polyline points="{_pts([(xt_, yt_), Pc(UMIN_C, RV["iv0"] + 0.12)])}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:{0.05 * kc:.2f};stroke-dasharray:2.4 .9;opacity:.6"/>')
+    xt, yt = Pc(RV["tee_u"], RV["pv_out"])
+    s.rect(xt - 2.0, yt - 2.0, 4.0, 4.0, "k w2 fs")
+    valve(s, *Pc(RV["tee_u"], RV["pv_out"] + 0.30), horiz=False, r=1.9)
+    valve(s, *Pc(RV["tee_u"], RV["pv_out"] - 0.20), horiz=False, r=1.7)
+    # floor drain, float switch, door contact, cable from AL
+    xd, yd_ = Pc(DRAIN["u"], DRAIN["v"])
+    s.circ(xd, yd_, 2.0, "k w2 fs")
+    for j in (-1, 0, 1):
+        s.line((xd - 1.6, yd_ + j * 0.8), (xd + 1.6, yd_ + j * 0.8), "k w1")
+    xf, yf = Pc(RV["iu0"] + 0.32, RV["riser_v"] - 0.20)
+    s.add(f'<rect x="{xf - 1.6:.2f}" y="{yf - 1.3:.2f}" width="3.2" height="2.6" rx="1" style="fill:#f2c230;stroke:var(--ink);stroke-width:.3"/>')
+    xc_, yc_ = Pc(RV["iu0"] + 0.02, RV["v"] + dw / 2 + 0.03)
+    s.add(f'<rect x="{xc_ - 1.2:.2f}" y="{yc_ - 1.6:.2f}" width="2.4" height="3.2" style="fill:#f2c230;stroke:var(--ink);stroke-width:.3"/>')
+    s.pl([Pc(UMIN_C, RV["v0"] + 0.18), Pc(pu, RV["v0"] + 0.18), Pc(pu, pv0 + 0.18)], "elec w3")
+    # A0 under the pool wall to the pit (dashed, buried)
+    s.add(f'<polyline points="{_pts([Pc(pu, RV["riser_v"]), Pc(umax_c, RV["riser_v"])])}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:{0.063 * kc:.2f};stroke-dasharray:2.4 .9;opacity:.45"/>')
+    s.add("</g>")
+    sec_mark(s, Pc(pu, RV["v0"] - 0.16), Pc(pu, RV["v1"] + 0.10), "E")
+    lab_ = [("pompe A", Pc(pu - 0.13, pv0 + 0.20), "start"), ("VA", Pc(pu - 0.06, (RV["pv_in"] + RV["riser_v"]) / 2), "start"),
+            ("A0 ↑ puisard", Pc(pu - 0.06, RV["riser_v"] + 0.05), "start"), ("té", Pc(RV["tee_u"] + 0.06, RV["pv_out"] - 0.03), "end"),
+            ("V1", Pc(RV["tee_u"] + 0.05, RV["pv_out"] + 0.32), "end"), ("V2", Pc(RV["tee_u"] + 0.05, RV["pv_out"] - 0.18), "end"),
+            ("tube 2 →", Pc(RV["u0"] - 0.04, RV["iv0"] + 0.24), "start"), ("siphon", Pc(DRAIN["u"], DRAIN["v"] + 0.10), "middle"),
+            ("flotteur", Pc(RV["iu0"] + 0.40, RV["riser_v"] - 0.10), "end"), ("← contact", Pc(RV["u0"] - 0.04, RV["v"] + dw / 2 + 0.05), "start"),
+            ("porte", Pc(RV["u0"] - 0.04, RV["v"] - 0.03), "start"), ("à clé", Pc(RV["u0"] - 0.04, RV["v"] + 0.06), "start"),
+            ("230 V ← AL", Pc(RV["u0"] - 0.04, RV["v0"] + 0.10), "start"),
+            ("tube 1 → cascade", Pc(U0 - 0.41, RV["v1"] + 0.20), "start"), ("cascade", Pc(U0 - 0.15, vmax_c - 0.05), "middle"),
+            ("bassin", Pc(U0 + 0.20, RV["v"]), "middle")]
+    for t_, (xx, yy), a_ in lab_:
+        s.t(xx, yy + 0.8, t_, "t tiny2 b", a_, size=2.1)
+    s.dim(Pc(RV["u0"], RV["v0"] - 0.06), Pc(RV["u1"], RV["v0"] - 0.06), 0, f"{RV['u1'] - RV['u0']:.2f}", size=2.3)
+    s.dim(Pc(RV["u0"] - 0.32, RV["v0"]), Pc(RV["u0"] - 0.32, RV["v1"]), 0, f"{RV['v1'] - RV['v0']:.2f}", size=2.3)
+    s.t(264, 20, "COMPARTIMENT TECHNIQUE CT  1/20", "t cl", "middle")
+    s.t(264, 30 + 1.92 * kc + 4.5, f"porte à clé côté verger ; pompe au-dessus de l'eau (VC-05)", "t tiny2", "middle", size=2.2)
     # ---- valve positions
     y0 = 150
     pos = [("Cascade (usage normal)", "ouverte", "fermée", "marche (horloge)", "tube 1 → cascade → bassin", f"{C.Q_C:.0f} m³/h", f"{RC['tdh_1'][1]:.2f} mCE"),
            ("Jardin / vidange", "fermée", "ouverte, réglée", "marche", "tube 2 → verger, puits perdu", f"{C.Q_GARDEN:.0f} m³/h", f"{RC['tdh_2'][1]:.2f} → {RC['tdh_2_end'][1]:.2f} mCE"),
-           ("Arrêt, entretien", "fermée", "fermée", "arrêt (AL coupé)", "-", "0", "-")]
+           ("Arrêt, entretien", "fermée", "fermée", "arrêt (porte ouverte)", "-", "0", "-")]
     s.t(24, y0 - 4, "POSITIONS DES VANNES V1 ET V2", "t cl", "start")
     table(s, 24, y0, ("Usage", "V1 (tube 1)", "V2 (tube 2)", "Pompe", "L'eau va vers", "Débit", "HMT"), pos, (40, 22, 26, 28, 54, 18, 34), rh=4.6, size=2.3, align="llllllr")
     rows = [(n, f"{v:.2f}") for n, v in RC["tdh_1"][0]] + [("HMT tube 1 (cascade)", f"{RC['tdh_1'][1]:.2f}")]
@@ -1383,7 +1387,7 @@ def vc06():
              "sans toucher au bassin : filtre à cartouche sur le tube 1 près du compartiment CT, ou robot sans fil à filtre intégré (VC-08).",
              f"V2 reste fermée hors vidange : la sortie du puits perdu ({OUTLET['z']:+.2f}) est plus basse que l'eau ({LV['water']:+.2f}), le tube 2 se viderait",
              "seul par gravité. Vidange au verger seulement si chlore libre < 0.1 mg/L et pH 6.5 à 8.5 ; pas d'électrolyseur au sel.",
-             f"Vidange complète par le tube 2 : {RC['drain_h']:.1f} h à {C.Q_GARDEN:.0f} m³/h, la pompe étant au point le plus bas ; de mai à octobre seulement (PL-05).",
+             f"Vidange complète par le tube 2 : {RC['drain_h']:.1f} h à {C.Q_GARDEN:.0f} m³/h, la crépine étant au point le plus bas ; de mai à octobre seulement (PL-05).",
              "La cascade aère l'eau : le pH monte et l'évaporation augmente. Lame inox reliée à la liaison équipotentielle (VC-07)."]
     s.t(24, 228, "NOTES", "t cl", "start")
     for i, n in enumerate(notes):
@@ -1410,9 +1414,9 @@ def vc07():
     s.pl([P(*p) for p in rect_uv(POOL["u0"], POOL["v0"], POOL["u1"], POOL["v1"])], "red w3 fw", True)
     s.pl([P(*p) for p in rect_uv(U0 + PIT["x0"], V0 + PIT["y0"], U0 + PIT["x1"], V0 + PIT["y1"])], "k w2 fs", True)
     draw_cascade_plan(s, P)
-    draw_rv_plan(s, P, "k w1 fs")
+    draw_rv_plan(s, P, "red w2 fs", pump=True)
     s.pl([P(*p) for p in ROUTES["CABLE"]], "elec w4")
-    s.pl([P(*p) for p in ROUTES["DC"]] + [P(U0 + 0.05, V0 + CABLE_Y)], "selv w4")
+    s.pl([P(*p) for p in ROUTES["PWR"]] + [P(RV["pu"], RV["v0"] + 0.18)], "elec w4")
     s.pl([P(*p) for p in ROUTES["LIGHT"]], "selv w3")
     for (x, y) in FITTINGS["lights"]:
         s.line(P(U0 + x, V0 - 0.40), P(U0 + x, POOL["v0"]), "selv w3")
@@ -1435,14 +1439,18 @@ def vc07():
     def lab(u, v, t_, c="t tiny2", a="middle"):
         x_, y_ = P(u, v)
         s.t(x_, y_, t_, c, a)
-    lab(11.55, 20.75, f"VOLUME 0 - bassin : pompe {C.U_DC:.0f} V CC et projecteurs 12 V (TBTS)", "t tiny2 b red-t")
+    lab(11.55, 20.75, "VOLUME 0 - bassin : projecteurs 12 V (TBTS) seulement, aucune pompe dans l'eau", "t tiny2 b red-t")
     lab(11.55, POOL["v1"] + 1.15, "VOLUME 1 (2.00 m)", "t tiny2 b")
     lab(11.55, POOL["v1"] + 2.85, "VOLUME 2 (de 2.00 à 3.50 m)", "t tiny2 b")
-    lab(AL["u"] + 0.30, AL["v"] + 0.55, "boîtier AL - hors volumes", "t tiny2 b red-t", "end")
-    lab(AL["u"] + 0.30, AL["v"] + 0.95, f"poteau à {U0 - AL['u']:.2f} m du bassin", "t tiny2 red-t", "end")
+    lab(AL["u"] - 0.40, AL["v"] - 0.25, "boîtier AL - hors volumes", "t tiny2 b red-t", "start")
+    lab(AL["u"] - 0.40, AL["v"] + 0.15, f"poteau à {U0 - AL['u']:.2f} m du bassin", "t tiny2 red-t", "start")
     lab(COFFRET["u"] + 0.15, COFFRET["v"] + 1.2, "TGBT villa : départ 16 A", "t tiny2 b", "start")
     lab(3.45, 16.0, "3G2.5 230 V", "t tiny2", "start")
-    lab(4.4, RV["v"] + 0.60, f"24 V CC - 2 × {PUMP_C['cable_s']:g} mm²", "t tiny2", "middle")
+    lab(4.15, RV["v0"] - 0.30, "230 V pompe 3G2.5 + commande 12 V", "t tiny2", "middle")
+    for i, (t_, c_, sz) in enumerate((("CT : pompe A 230 V", "t tiny2 b red-t", 2.0), ("volume 1, porte à clé", "t tiny2 red-t", 1.85),
+                                      ("ouverte = pompe coupée", "t tiny2 red-t", 1.85))):
+        xx, yy = P(RV["u0"] - 0.08, RV["v1"] + 0.26 + i * 0.32)
+        s.t(xx, yy, t_, c_, "start", size=sz)
     lab(9.6, V0 - 0.70, "12 V projecteurs", "t tiny2", "middle")
     lab(lel[0] - 0.25, lel[1] + 0.45, "LEL + piquet", "t tiny2 b", "start")
     lab(U0 + 0.25, V0 + 3.9, "puisard", "t tiny2 b", "start")
@@ -1452,7 +1460,7 @@ def vc07():
     s.t(127, 18.5, "VOLUMES DE SÉCURITÉ ET CHEMINEMENTS  1/100", "t ct")
     band_north(s, 180 - U_ANG)
     items = [("box:z1", "Volume 1 : 2.00 m autour du bassin"), ("box:z2", "Volume 2 : de 2.00 à 3.50 m"), ("elec", "230 V : TGBT → boîtier AL"),
-             ("selv", f"TBTS : pompe {C.U_DC:.0f} V CC, projecteurs 12 V"), ("pe", "Liaison équipotentielle (LEL)"), ("box:red w3 fs", "Boîtier AL sur poteau")]
+             ("selv", "TBTS 12 V : projecteurs"), ("pe", "Liaison équipotentielle (LEL)"), ("box:red w3 fs", "Boîtier AL ; compartiment CT")]
     legend_c(s, 238, 26, items, w=74, title="LÉGENDE")
     # ---- single-line diagram of the AL box
     y0 = 188
@@ -1475,7 +1483,7 @@ def vc07():
     s.line((89, y0), (89, y0 + 6), "k w2")
     s.rect(86.5, y0 + 6, 5, 4, "k w2 fs")
     s.t(93, y0 + 9.5, "parafoudre", "t tiny", "start")
-    feeders = [(106, "Q1 2P 6 A", "T1", "M", f"Pompe {C.U_DC:.0f} V CC", "alim. sécurité + contrôleur"),
+    feeders = [(106, "Q1 2P 10 A", "KM1", "M", f"Pompe A {C.U_PUMP:.0f} V", f"{PUMP['cv']:g} CV, classe I, dans CT"),
                (136, "Q2 2P 2 A", "T2", "L", "P1-P3 12 V 30 W", "transfo 300 VA"),
                (162, "Q3 2P 10 A", "T3", "L", "Éclairage jardin", "TBTS si < 3.50 m"),
                (186, "Q4 2P 16 A", None, "PC", "Prise 16 A IP55", "poteau AL")]
@@ -1483,7 +1491,15 @@ def vc07():
         s.line((x, y0), (x, y0 + 8), "k w2")
         _brk(s, x, y0 + 12, q)
         yy = y0 + 16
-        if dev:
+        if dev == "KM1":
+            s.line((x, yy), (x, yy + 2), "k w2")
+            s.line((x, yy + 2), (x + 1.8, yy + 5.6), "k w2")
+            s.line((x, yy + 6), (x, yy + 8), "k w2")
+            s.rect(x - 2.2, yy + 8, 4.4, 3.0, "k w2 fs")
+            s.t(x + 3, yy + 4.6, "KM1", "t tiny2 b", "start")
+            s.t(x + 3, yy + 10.6, "F1", "t tiny2 b", "start")
+            s.line((x, yy + 11), (x, yy + 14), "k w2")
+        elif dev:
             s.line((x, yy), (x, yy + 3), "k w2")
             s.circ(x, yy + 5, 2.0, "k w2")
             s.circ(x, yy + 8, 2.0, "k w2")
@@ -1499,19 +1515,20 @@ def vc07():
     s.t(98.5, y0 + 21.6, "H", "t tiny2 b")
     s.line((102, y0 + 20.5), (106, y0 + 20.5), "k w1")
     s.t(98.5, y0 + 26, "horloge", "t tiny", "middle")
+    s.t(60, y0 + 47, f"Bobine de KM1 en TBTS {C.U_CMD:.0f} V : horloge H, marche / arrêt, contact de porte CP et flotteur FL de CT en série", "t tiny", "start", size=2.1)
     s.rect(22, y0 + 58, 30, 9, "k w2 fs")
     s.t(37, y0 + 63.5, "LEL + piquet", "t tiny2 b")
     s.line((52, y0 + 62.5), (204, y0 + 62.5), "pe")
-    s.t(128, y0 + 66.5, "ferraillages du bassin et du puisard - cadre et cage inox - lame de la cascade - échelle - PE du boîtier AL", "t tiny", "middle")
+    s.t(128, y0 + 66.5, "ferraillages du bassin et du puisard - cadre et cage inox - lame de la cascade - échelle - PE de la pompe et du boîtier AL", "t tiny", "middle")
     mz = [("Alimentation", "départ dédié 16 A au TGBT de la villa, câble 3G2,5 sous TPC jusqu'au boîtier AL."),
           ("Boîtier AL", f"IP65, fermé à clé, sur poteau à {U0 - AL['u']:.2f} m du bassin : hors des volumes 0, 1 et 2."),
           ("Protection", "DDR 30 mA type A en tête, un disjoncteur par départ, parafoudre."),
-          ("Pompe", f"{C.U_DC:.0f} V CC par une alimentation de sécurité (NF EN 61558-2-6) : TBTS, seule tension admise dans l'eau."),
-          ("Câble pompe", f"câble plat 2 × {PUMP_C['cable_s']:g} mm² d'un seul tenant jusqu'à AL, sans boîte de jonction, sous fourreau."),
+          ("Pompe A", f"{C.U_PUMP:.0f} V classe I, au sec dans CT (volume 1), jamais dans l'eau ; PE relié, câble 3G2,5 depuis AL."),
+          ("Compartiment CT", "ouvrable seulement avec une clé ; la porte ouverte coupe tous les conducteurs actifs (contact CP → KM1)."),
+          ("Inondation", "flotteur FL au sol de CT : de l'eau au sol coupe la pompe ; siphon de sol avec clapet vers le tube 2."),
           ("Projecteurs", "12 V par transformateur de sécurité dans AL ; bornes de jardin à < 3.50 m en 12 V."),
-          ("Compartiment CT", "volume 1 : 24 V seulement (commande, voyant), porte à clé ; I0 cadenassé dans AL avant d'intervenir."),
-          ("Liaisons", "LEL : ferraillages, cadre et cage inox, lame de la cascade, échelle, piquet de terre."),
-          ("Pompe 220 V", "votre pompe 1 HP 220 V ne va jamais dans le bassin : elle reste au puits du terrain.")]
+          ("Liaisons", "LEL : ferraillages, cadre et cage inox, lame de la cascade, échelle, PE de la pompe, piquet de terre."),
+          ("Pompe 220 V", "votre pompe de forage 1 HP 220 V ne va jamais dans le bassin : elle reste au puits du terrain.")]
     s.t(214, 177, "MESURES RETENUES", "t cl", "start")
     for i, (a_, b_) in enumerate(mz):
         yy = 183 + i * 8.6
@@ -1545,23 +1562,23 @@ def vc08():
     it = {i[0]: i for _, _, _, items in lots for i in items}
     amt = lambda *codes: sum(it[c][4] * it[c][5] for c in codes)
     p = RC["pipes"]
-    pc = PUMP_C
     rows = [
-        ("P", "Pompe de forage 24 V CC", "1", f"4\" Ø100 × {pc['L']:.2f} m, {C.Q_C:.0f} m³/h à {pc['head']} mCE et {C.Q_GARDEN:.0f} m³/h à {pc['head_2']} mCE, inox", "Puisard, sous la cage", "Cascade, vidange", amt("4.02"), "Contrôle annuel, crépine rincée"),
+        ("P", "Pompe A : pompe de piscine 230 V", "1", f"auto-amorçante {PUMP['cv']:g} CV, préfiltre, ≥ {C.Q_C:.0f} m³/h à {PUMP['head']} mCE, ≥ {C.Q_GARDEN:.0f} m³/h à {PUMP['head_2']} mCE", "Compartiment CT", "Cascade, vidange", amt("4.02"), "Vider le panier chaque semaine"),
+        ("AC", "Accessoires de la pompe", "1", "crépine d'aspiration, vanne VA à unions, manchons souples, plots, socle", "Puisard et CT", "Aspiration, anti-vibration", amt("4.03"), "Rincer la crépine 1 fois par an"),
         ("CG", "Cage inox 316L", "1", f"{CAGE['L'] * 1000:.0f} × {CAGE['W'] * 1000:.0f}, trous Ø8 au pas de 12, 2 panneaux, vis inviolables", "Grand fond, au ras du fond", "Protection, passage de l'eau", amt("4.01"), "Brosser la cage chaque semaine"),
-        ("KP", "Kit de pose de la pompe", "1", "chemise Ø150, berceau, flexible 1-1/4\", raccord rapide, perche", "Puisard", "Refroidissement, dépose", amt("4.03"), "-"),
-        ("CT", "Compartiment technique", "1", f"{RV['a'] + 2 * RV['wall']:.2f} × {RV['a'] + 2 * RV['wall']:.2f}, porte à clé, té Ø63, V1, V2, raccords union", "Mur de cascade, côté villa", "Choix tube 1 / tube 2", amt("4.07"), "Manœuvrer V1 et V2 chaque mois"),
-        ("CAS", "Mur de cascade + lame", "1", "1.80 × 0.40, lame 600 × 6 mm, chambre inox 316L", "Petit bain, côté allée", "Retour par le tube 1", amt("4.08"), "Détartrer la fente 2 fois par an"),
-        ("T0, T1", "Canalisations PVC PN16 Ø63", f"{p['d63']:.0f} ml", "collées, essai 24 h", "Tranchée NE", "Refoulement", amt("4.05"), "-"),
+        ("CT", "Compartiment technique", "1", f"{RV['u1'] - RV['u0']:.2f} × {RV['v1'] - RV['v0']:.2f}, porte basse à clé ventilée, socle, té Ø63, V1, V2", "Bout du mur de cascade, côté villa", "Abri de la pompe, tube 1 / 2", amt("4.07"), "Manœuvrer V1 et V2 chaque mois"),
+        ("SI", "Siphon de sol + clapet", "1", "raccordé au tube 2 sous le fond de CT", "Fond de CT", "Évacuer une fuite", amt("4.12"), "-"),
+        ("CAS", "Mur de cascade + lame", "1", "1.80 × 0.40, lame 600 × 6 mm, chambre inox 316L", "Grand fond, voile NO", "Retour par le tube 1", amt("4.08"), "Détartrer la fente 2 fois par an"),
+        ("A0, T1", "Canalisations PVC PN16 Ø63", f"{p['d63']:.0f} ml", "collées, essai 24 h", "Puisard → CT → cascade", "Aspiration, refoulement", amt("4.05"), "-"),
         ("T2", "Tube 2 PEHD Ø50", f"{p['pehd']:.0f} ml", "PN10, sortie à grille dans le puits perdu", "Jardin NO", "Vidange vers le verger", amt("4.06"), "-"),
-        ("FC", "Fourreaux à collerette", "3", "bague hydrogonflante", "Voile NO, cascade", "Étanchéité", amt("4.04"), "-"),
+        ("FC", "Fourreaux à collerette", "3", "bague hydrogonflante", "Voile NO, cascade, fond de CT", "Étanchéité", amt("4.04"), "-"),
         ("AL", "Boîtier AL sur poteau", "1", "IP65 à clé : I0, DDR 30 mA A, disjoncteurs, horloge, parafoudre", f"Jardin NO, à {U0 - AL['u']:.2f} m", "Protection, commande", amt("5.02"), "Test du DDR chaque mois"),
-        ("T1 24 V", "Alimentation de sécurité 24 V CC", "1", "NF EN 61558-2-6, avec le contrôleur de la pompe", "Boîtier AL", "TBTS de la pompe", amt("5.03"), "-"),
+        ("KM1", "Commande de la pompe", "1", f"contacteur + relais thermique, transfo {C.U_CMD:.0f} V, contact de porte, flotteur", "AL et CT", "Coupure porte ouverte", amt("5.03"), "Essayer la porte chaque mois"),
         ("T2 12 V", "Transformateur de sécurité 12 V", "1", "230 / 12 V, 300 VA", "Boîtier AL", "Projecteurs", amt("5.05"), "-"),
         ("P1-P3", "Projecteurs LED", "3", "12 V 30 W + niche + presse-étoupe", "Voile SO", "Éclairage du bassin", amt("5.04"), "Joint neuf à chaque ouverture"),
         ("C1", "Câble 230 V", f"{C.L['cable']:.0f} ml", "U1000 R2V 3G2.5 sous TPC Ø63", "Tranchée", "Alimentation de AL", amt("5.01"), "-"),
-        ("FO", "Fourreaux et câbles 12 V", f"{C.L['conduit'] + C.L['light']:.0f} ml", "TPC Ø40 : câble de la pompe, câbles 12 V", "Tranchées", "Cheminements TBTS", amt("5.06"), "-"),
-        ("LEL", "Liaison équipotentielle", "1", "ferraillages, cadre et cage, lame, échelle, piquet", "Bassin et puisard", "Sécurité électrique", amt("5.07"), "Contrôle de continuité 1 fois par an"),
+        ("FO", "Fourreaux et câbles", f"{C.L['pwr'] + C.L['light']:.0f} ml", "TPC Ø40 : pompe 3G2.5 et commande 12 V (AL → CT), câbles 12 V", "Tranchées", "Pompe, projecteurs", amt("5.06"), "-"),
+        ("LEL", "Liaison équipotentielle", "1", "ferraillages, cadre et cage, lame, échelle, PE de la pompe, piquet", "Bassin et puisard", "Sécurité électrique", amt("5.07"), "Contrôle de continuité 1 fois par an"),
         ("ECH", "Échelle inox 316L", "1", "4 marches", "Grand fond", "Sortie du bassin", amt("4.10"), "Serrage des fixations"),
         ("KIT", "Kit d'entretien", "1", "épuisette, brosse, trousse d'analyse, diffuseur flottant", "Remise", "Entretien", amt("4.11"), "-"),
     ]
@@ -1594,11 +1611,11 @@ def vc08():
     table(s, 18, y3, ("Art.", "Option", "MAD HT"), orow, (16, 232, 22), rh=4.6, size=2.3, align="llr")
     y4 = y3 + 4.6 * (len(orow) + 1) + 10
     care = [("Chaque jour", "épuisette sur la surface (pas de skimmer) ; cascade en marche à l'horloge, quelques heures par jour."),
-            ("Chaque semaine", "brosser la cage du puisard et les parois ; mesurer le chlore libre (1 à 3 mg/L) et le pH (7.2 à 7.6)."),
-            ("Chaque mois", "manœuvrer V1 et V2 ; tester le DDR du boîtier AL ; détartrer la lame de la cascade si besoin."),
+            ("Chaque semaine", "vider le panier du préfiltre (porte ouverte = pompe coupée) ; brosser la cage et les parois ; chlore libre 1 à 3 mg/L, pH 7.2 à 7.6."),
+            ("Chaque mois", "manœuvrer V1 et V2 ; tester le DDR du boîtier AL et le contact de porte ; détartrer la lame de la cascade si besoin."),
             ("Eau trouble", "chlore choc, puis vidange par le tube 2 et remplissage si l'eau ne s'éclaircit pas (sans filtre, pas de floculant)."),
             ("Avant une vidange", "arrêter le chlore 5 à 7 jours : chlore libre < 0.1 mg/L et pH 6.5 à 8.5 avant d'ouvrir V2 vers le verger."),
-            ("Chaque année", "couper AL (I0 cadenassé), déposer la cage, sortir la pompe par ses anneaux, rincer sa crépine.")]
+            ("Chaque année", "fermer VA, déposer la cage, rincer la crépine d'aspiration ; graisser le joint du couvercle du préfiltre.")]
     s.t(18, y4 - 2, "SANS FILTRE : L'ENTRETIEN À PRÉVOIR", "t cl", "start")
     table(s, 18, y4, ("Quand", "Quoi"), care, (30, 240), rh=4.6, size=2.3, align="ll")
     return _frame(s, "VC-08", "VC-08 Nomenclature et coûts")
@@ -1636,7 +1653,7 @@ def pit_figure():
     s = S("pitfig")
     I = draw_pit_iso(s, 50, VC01_BOX)
     place_callouts(s, I, pit_items(), bounds=(22, 20, 208, 172), dist=17, r=2.6)
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 16 194 160" class="sheet iso" role="img" aria-label="Puisard et pompe immergée, vue rapprochée">'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 16 194 160" class="sheet iso" role="img" aria-label="Puisard, cage et crépine d’aspiration, vue rapprochée">'
             + "\n".join(s.o) + "</svg>")
 
 

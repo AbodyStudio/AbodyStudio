@@ -1,15 +1,16 @@
-"""Variante C - pompe au puisard du grand fond, deux tubes (schéma du propriétaire).
+"""Variante C - prise d'eau au puisard du grand fond, pompe de piscine au compartiment CT, deux tubes.
 
 Owner's brief: no technical room, no filter, no water treatment plant - one pump and two lines
 chosen by the owner: line (tube) 1 sends the water to the cascade, from where it falls back into
-the pool; line (tube) 2 takes it out to water the garden (drainage). The pump lies horizontally in a pit at the deepest point of the pool, under a
-breathable stainless cage flush with the floor.
+the pool; line (tube) 2 takes it out to water the garden (drainage). The water is taken at the
+deepest point of the pool, in a pit under a breathable stainless cage flush with the floor.
 
-Safety change kept from v2.1.0: the owner's 1 HP 220 V borehole pump cannot be placed in the pool
-water (volume 0 allows only SELV, <= 12 V AC or 30 V DC). The pump in the pit has the same shape
-and length (4", 1.50 m) with a 24 V DC motor, fed by the AL box on a post outside the zones.
-What remains besides the pump and the two tubes: the cage, a 0.40 x 0.40 valve box (tee + V1 + V2)
-and the AL box (protection, 24 V safety supply, 12 V for the lights).
+v2.5.0 (pump A, owner's choice of 11/12/2026): no electrical device in the water any more. The pump is
+a 230 V self-priming pool pump with strainer basket, standing dry in the key-locked compartment CT at
+the villa end of the cascade wall, just above the water line. The pit and its cage stay as the water
+intake (suction A0). The door of CT cuts the pump (IEC 60364-7-702 / NF C 15-100 702.55.4 principle).
+What remains besides the pump and the two tubes: the cage, the compartment CT (pump, VA, tee, V1, V2)
+and the AL box on a post (protection, contactor, 12 V for the lights and the control circuit).
 
 Author: AbodyStudio Limited - https://abodystudio.com/
 """
@@ -20,75 +21,81 @@ from model import LV, POOL, FINISH, WALL, SLAB, Q, FLOOR_DEEP, HA
 import variant_b as B
 from variant_b import hw, kloss, vel, area, PIPE, G, RHO, SLOT, CASCADE, NE_A2, SE_A2, CASC_BACK, COFFRET, plen, OPS
 
-VERSION = "2.4.1"
-INDICE = "K"
-SUBTITLE = "Variante C : pompe au puisard, deux tubes"
-Q_C = 9.0                # flow to the cascade (m3/h)
+VERSION = "2.5.0"
+INDICE = "L"
+SUBTITLE = "Variante C : pompe au compartiment CT, deux tubes"
+Q_C = 9.0                # flow to the cascade (m3/h), set with V1
 Q_GARDEN = 6.0           # flow to the garden, V2 partly closed (m3/h)
-U_DC = 24.0              # SELV, ripple-free DC (<= 30 V allowed in volume 0)
-ETA = 0.40               # wire-to-water efficiency of a small DC pump (hypothesis)
-RHO_CU = 0.0225          # ohm.mm2/m, copper at service temperature
-DROP_MAX = 0.05          # voltage drop limit at the rated point
+U_CMD = 12.0             # SELV control circuit (door contact, float switch), volume 1
+U_PUMP = 230.0           # pump supply, single phase
 
-# pit at the deepest point, pool-local x from the NW wall, y from the SW wall
+# pit at the deepest point, pool-local x from the NW wall, y from the SW wall: the water intake
 PIT = dict(x0=0.0, x1=0.50, y0=1.55, y1=3.45, depth=0.35)
 PIT["floor"] = FLOOR_DEEP - PIT["depth"]
 CAGE = dict(L=PIT["y1"] - PIT["y0"], W=PIT["x1"] - PIT["x0"], hole=0.008, pitch=0.012, plate=0.003)
 CAGE["open_ratio"] = 0.9069 * (CAGE["hole"] / CAGE["pitch"]) ** 2          # 60 deg staggered holes
-# 4" borehole-type pump (the owner's pump shape) at 24 V DC, lying horizontally along y:
-# brass discharge head + 1-1/4" outlet at the SW end, stainless multi-stage pump end, perforated inlet between two
-# brass rings, motor; proportions taken from the owner's photo; cooling sleeve over inlet + motor
-PUMP_C = dict(D=0.10, head_L=0.06, stages_L=0.63, inlet_L=0.12, motor_L=0.69, outlet="1-1/4\"", outlet_id=0.0352,
-              sleeve_D=0.15, cradle=0.05, y0=1.70, x=0.25, head=3.0, flow=Q_C, cable_s=4.0)
-PUMP_C["L"] = PUMP_C["head_L"] + PUMP_C["stages_L"] + PUMP_C["inlet_L"] + PUMP_C["motor_L"]
-PUMP_C["y_inlet"] = PUMP_C["y0"] + PUMP_C["head_L"] + PUMP_C["stages_L"]
-PUMP_C["y_motor"] = PUMP_C["y_inlet"] + PUMP_C["inlet_L"]
-PUMP_C["y1"] = PUMP_C["y0"] + PUMP_C["L"]
-PUMP_C["sleeve"] = (PUMP_C["y_inlet"] - 0.02, PUMP_C["y1"] + 0.10)
-PUMP_C["axis"] = PIT["floor"] + PUMP_C["cradle"] + PUMP_C["sleeve_D"] / 2
-PUMP_C["top"] = PUMP_C["axis"] + PUMP_C["sleeve_D"] / 2
-STUB_Z = PIT["floor"] + 0.12            # fixed stubs through the pit / NW wall
-OUT_STUB_Y, CABLE_Y = 1.62, 1.85        # T0 outlet; the flat cable leaves the body near the head
-B.PIPE[40] = PUMP_C["outlet_id"]
+STUB_Z = PIT["floor"] + 0.12            # suction A0 through the NW wall, near the pit floor
+A0_Y = 1.62                             # pool-local y of the suction stub (SW end of the pit)
+INTAKE = dict(x0=0.14, x1=0.28, D=0.11)   # suction strainer (bell + grid) on the end of A0, inside the pit
+
+# pump A: self-priming pool pump with strainer basket, 230 V single phase, standing on a plinth in CT.
+# Pump-local p = 0 at the motor fan end, p = L at the end of the inlet nozzle; heights from the base.
+PUMP = dict(cv=0.5, p2=0.37, p1_max=550.0, eta=0.38, h_at_qc=7.0, L=0.66, W=0.25, H=0.33,
+            fan=(0.0, 0.06), motor=(0.06, 0.30), flange=(0.30, 0.34), volute=(0.34, 0.44), pot=(0.44, 0.60), nozzle=(0.60, 0.66),
+            z_axis=0.15, r_motor=0.095, r_volute=0.12, z_in=0.17, p_out=0.39, z_out=0.33, pot_top=0.26, lid=0.05,
+            self_prime=3.0, head=4, head_2=5, cost=3200)
+B.PIPE[40] = 0.0352
 
 U0, V0 = POOL["u0"], POOL["v0"]
 WALL_OUT = U0 - FINISH - WALL
 # cascade on the NW wall (deep end, orchard side), right above the pump pit; owner's sketch of 11/12/2026
-CASC = dict(y0=1.75, y1=3.55, top=B.CASCADE["top"], thick=0.40)
+CASC = dict(y0=1.80, y1=3.60, top=B.CASCADE["top"], thick=0.40)
 CASC_BACK_C = U0 - CASC["thick"]          # back face of the cascade wall (u)
 CASC_MID_V = V0 + (CASC["y0"] + CASC["y1"]) / 2
-# technical compartment CT at the SW end of the cascade wall: tee, V1, V2 and the 24 V control box (key-locked door)
-# (kept under the name RV in the code: u, v = centre, a = inner size, wall = thickness)
-RV = dict(u=WALL_OUT - 0.35, v=V0 + 1.40, a=0.50, wall=0.10, top=CASC["top"], bottom=-1.35)
-RV["depth"] = RV["top"] - RV["bottom"]
-RV["z_pipe"] = -0.95                     # T0, tee and tube 1 ; tube 2 leaves 0.15 lower
-RV["z_t2"] = RV["z_pipe"] - 0.15
-RV["u0"], RV["u1"] = RV["u"] - RV["a"] / 2 - RV["wall"], RV["u"] + RV["a"] / 2 + RV["wall"]
-RV["v0"], RV["v1"] = RV["v"] - RV["a"] / 2 - RV["wall"], RV["v"] + RV["a"] / 2 + RV["wall"]
+# technical compartment CT at the SW end of the cascade wall: suction valve VA, pump A, tee, V1, V2 (key-locked door
+# on the NW face). Kept under the name RV in the code: u, v = centre; au, av = inner sizes; wall = thickness.
+RV = dict(au=0.80, av=1.20, wall=0.10, top=CASC["top"], floor=-0.95, plinth=0.10, z_tee=-0.40, z_t2=-1.10)
+RV["u1"] = WALL_OUT                                   # its own SE wall against the pool wall
+RV["u0"] = RV["u1"] - RV["au"] - 2 * RV["wall"]
+RV["v1"] = V0 + 1.80                                  # NE wall shared with the SW end of the cascade
+RV["v0"] = RV["v1"] - RV["av"] - 2 * RV["wall"]
+RV["u"], RV["v"] = (RV["u0"] + RV["u1"]) / 2, (RV["v0"] + RV["v1"]) / 2
+RV["iu0"], RV["iu1"] = RV["u0"] + RV["wall"], RV["u1"] - RV["wall"]
+RV["iv0"], RV["iv1"] = RV["v0"] + RV["wall"], RV["v1"] - RV["wall"]
+RV["bottom"] = RV["floor"] - 0.15                     # underside of the floor slab
+RV["depth"] = RV["top"] - RV["floor"]
+RV["base"] = RV["floor"] + RV["plinth"]               # pump base, on the water line
+RV["z_in"] = RV["base"] + PUMP["z_in"]                # pump inlet axis, above the water line
+RV["z_out"] = RV["base"] + PUMP["z_out"]
+RV["pu"] = RV["iu1"] - 0.22                           # pump axis (u), along v
+RV["pv0"] = RV["iv0"] + 0.10                          # motor fan end (v); 10 cm left free for the fan
+RV["pv_out"] = RV["pv0"] + PUMP["p_out"]
+RV["pv_in"] = RV["pv0"] + PUMP["L"]                   # end of the inlet nozzle
+RV["riser_v"] = V0 + A0_Y                             # suction riser A0, from the pit stub up through the floor
+RV["tee_u"] = RV["iu0"] + 0.14                        # tee and valves near the door
+RV["door"] = (-0.75, -0.15, 0.80)                     # sill, head, width
+DRAIN = dict(u=RV["iu0"] + 0.30, v=RV["iv0"] + 0.15)  # floor drain + check valve, into tube 2 under the floor
 AL = dict(u=U0 - 3.60, v=V0 + 2.75, top=0.40, w=0.30, h=0.40)    # the only electrical box, on a post outside volume 2
 OUTLET = dict(u=M.SOAKAWAY["u"] + M.SOAKAWAY["r"], v=M.SOAKAWAY["v"], z=-1.20)   # tube 2 ends in the soakaway (orchard)
 T2_U = 3.40                             # tube 2 runs along the orchard edge
 
 ROUTES = dict(
-    T0=[(WALL_OUT - 0.10, V0 + OUT_STUB_Y), (RV["u"], V0 + OUT_STUB_Y), (RV["u"], RV["v"])],
-    T1=[(RV["u"], RV["v"]), (RV["u"], RV["v1"]), (U0 - 0.30, RV["v1"]), (U0 - 0.30, CASC_MID_V)],
-    T2=[(RV["u"], RV["v"]), (RV["u0"], RV["v"]), (T2_U, RV["v"]), (T2_U, OUTLET["v"]), (OUTLET["u"], OUTLET["v"])],
+    A0=[(WALL_OUT - 0.02, V0 + A0_Y), (RV["pu"], V0 + A0_Y)],
+    T1=[(RV["tee_u"], RV["pv_out"]), (RV["tee_u"], RV["v1"]), (U0 - 0.30, RV["v1"]), (U0 - 0.30, CASC_MID_V)],
+    T2=[(RV["tee_u"], RV["iv0"] + 0.12), (RV["u0"], RV["iv0"] + 0.12), (T2_U, RV["iv0"] + 0.12), (T2_U, OUTLET["v"]), (OUTLET["u"], OUTLET["v"])],
     CABLE=[(COFFRET["u"], COFFRET["v"]), (COFFRET["u"], COFFRET["v"] + 0.50), (AL["u"], COFFRET["v"] + 0.50), (AL["u"], AL["v"])],
-    DC=[(AL["u"], AL["v"]), (AL["u"], RV["v"] + 0.22), (RV["u0"], RV["v"] + 0.22), (WALL_OUT - 0.10, RV["v"] + 0.22), (WALL_OUT - 0.10, V0 + CABLE_Y)],
+    PWR=[(AL["u"], AL["v"]), (AL["u"], RV["v0"] + 0.18), (RV["u0"], RV["v0"] + 0.18)],
     LIGHT=[(AL["u"], AL["v"]), (AL["u"], V0 - 0.40), (U0 + M.FITTINGS["lights"][-1][0], V0 - 0.40)],
 )
 
 
 def lengths():
-    rise_rv = RV["z_pipe"] - STUB_Z
     return dict(
-        hose=0.80,
-        t0=plen(ROUTES["T0"]) + rise_rv + 0.30,
-        t1=plen(ROUTES["T1"]) + 0.30 + (SLOT["level"] - RV["z_pipe"]),
-        t2=plen(ROUTES["T2"]) + abs(OUTLET["z"] - RV["z_t2"]) + 0.30,
+        a0=(INTAKE["x0"] + FINISH + WALL) + plen(ROUTES["A0"]) + (RV["z_in"] - STUB_Z) + (RV["riser_v"] - RV["pv_in"]),
+        t1=abs(RV["z_tee"] - RV["z_out"]) + (RV["pu"] - RV["tee_u"]) + plen(ROUTES["T1"]) + 0.30 + abs(SLOT["level"] - RV["z_tee"]),
+        t2=plen(ROUTES["T2"]) + abs(RV["z_t2"] - RV["z_tee"]) + abs(OUTLET["z"] - RV["z_t2"]) + 0.30,
         cable=plen(ROUTES["CABLE"]) + 2 * 0.60,
-        conduit=plen(ROUTES["DC"]) + (-1.00 - STUB_Z) + 0.60,
-        pump_cable=plen(ROUTES["DC"]) + (-1.00 - STUB_Z) + 0.60 + (AL["top"] + 1.00) + 1.00,
+        pwr=plen(ROUTES["PWR"]) + (AL["top"] + 1.00) + 0.60 + 1.00,
         light=plen(ROUTES["LIGHT"]) + 3 * 0.60 + 2.0,
     )
 
@@ -96,30 +103,30 @@ def lengths():
 L = lengths()
 
 
-def entry_loss(q):
-    """Cage (negligible) + cooling sleeve + inlet screen of the pump."""
-    v_s = q / 3600 / (math.pi / 4 * (PUMP_C["sleeve_D"] ** 2 - PUMP_C["D"] ** 2))
-    return 0.10 * (q / Q_C) ** 2 + 1.5 * v_s ** 2 / (2 * G)
+def suction(q):
+    """Pit -> pump inlet: cage (negligible), intake strainer, A0 pipe, VA, clean strainer basket."""
+    return [("Aspiration : cage, crépine d'aspiration au puisard", 0.10 * (q / Q_C) ** 2 + kloss(1.0, q, 63)),
+            (f"Tube A0 Ø63 ({L['a0']:.2f} m) + 4 coudes, puisard → pompe", hw(q, 63, L["a0"]) + kloss(3.6, q, 63)),
+            ("Vanne VA ouverte + panier du préfiltre propre", kloss(0.2, q, 63) + 0.20 * (q / Q_C) ** 2)]
 
 
 def tdh(mode="1", q=None, level=None):
     """Total head (mCE). mode 1: line 1, cascade at Q_C; mode 2: line 2, garden at Q_GARDEN.
     level: pool water level for mode 2 (None = full pool; 'end' = pool almost empty, water at the pit floor)."""
     q = q or (Q_C if mode == "1" else Q_GARDEN)
-    rows = [("Entrée : cage, chemise et crépine de la pompe", entry_loss(q)),
-            (f"Sortie {PUMP_C['outlet']} + flexible ({L['hose']:.2f} m) + raccord rapide + coude", hw(q, 40, L["hose"]) + kloss(0.5 + 0.9, q, 40)),
-            (f"Tube T0 Ø63 ({L['t0']:.2f} m) + 3 coudes, puisard → compartiment CT", hw(q, 63, L["t0"]) + kloss(2.7, q, 63))]
+    rows = suction(q)
+    rows.append(("Refoulement de la pompe : raccord union, coudes, té", kloss(0.5 + 0.9 + 0.9, q, 63)))
     if mode == "1":
-        rows.append(("Té + vanne V1 du compartiment CT", kloss(1.5, q, 63)))
+        rows.append(("Vanne V1 ouverte", kloss(0.2, q, 63)))
         rows.append((f"Tube 1 Ø63 ({L['t1']:.2f} m) + 3 coudes, CT → chambre de la cascade", hw(q, 63, L["t1"]) + kloss(2.7, q, 63)))
         v_slot = q / 3600 / (SLOT["width"] * SLOT["gap"])
         rows.append(("Chambre de répartition + lame 600 × 6 mm", kloss(1.5, q, 63) + v_slot ** 2 / (2 * G)))
         rows.append((f"Hauteur statique : lame à {SLOT['level'] - LV['water']:.2f} m au-dessus de l'eau", SLOT["level"] - LV["water"]))
     else:
-        rows.append(("Té + vanne V2 du compartiment CT (V2 ouverte)", kloss(1.5, q, 50)))
+        rows.append(("Vanne V2 ouverte", kloss(0.2, q, 50)))
         rows.append((f"Tube 2 PEHD Ø50 ({L['t2']:.2f} m) + 4 coudes, CT → puits perdu", hw(q, 50, L["t2"]) + kloss(3.6, q, 50)))
         if level == "end":
-            rows.append((f"Hauteur statique en fin de vidange : eau au fond du puisard ({PIT['floor']:+.2f}) → té du compartiment CT ({RV['z_pipe']:+.2f})", RV["z_pipe"] - PIT["floor"]))
+            rows.append((f"Hauteur statique en fin de vidange : eau au fond du puisard ({PIT['floor']:+.2f}) → té du compartiment CT ({RV['z_tee']:+.2f})", RV["z_tee"] - PIT["floor"]))
         else:
             rows.append((f"Niveau : sortie au puits perdu ({OUTLET['z']:+.2f}) sous le plan d'eau ({LV['water']:+.2f})", OUTLET["z"] - LV["water"]))
     return rows, sum(v for _, v in rows)
@@ -136,37 +143,36 @@ def calc():
     r["cage_open"] = ga * CAGE["open_ratio"]
     r["v_cage"] = Q_C / 3600 / r["cage_open"]
     r["unblockable"] = max(CAGE["L"], CAGE["W"]) >= B.UNBLOCKABLE[1] and min(CAGE["L"], CAGE["W"]) >= B.UNBLOCKABLE[0]
-    r["v_t0"] = vel(Q_C, 63)
-    r["v_hose"] = vel(Q_C, 40)
-    r["v_sleeve"] = Q_C / 3600 / (math.pi / 4 * (PUMP_C["sleeve_D"] ** 2 - PUMP_C["D"] ** 2))
+    r["v_a0"] = vel(Q_C, 63)
+    r["v_t0"] = r["v_a0"]
     r["v_t2"] = vel(Q_GARDEN, 50)
     r["slot_q_per_m"] = Q_C / 3.6 / SLOT["width"]
     r["sheet_ok"] = Q_C >= B.Q_SHEET_MIN
-    # pump: two duty points, rounded up with 0.3 m margin
-    PUMP_C["head"] = math.ceil(r["tdh_1"][1] + 0.3)
-    PUMP_C["head_2"] = math.ceil(r["tdh_2_end"][1] + 0.3)
-    h = r["tdh_1"][1]
-    r["p_hyd"] = RHO * G * Q_C / 3600 * h
-    r["p1"] = r["p_hyd"] / ETA                                   # cascade, average running power
-    r["p1_max"] = RHO * G * Q_C / 3600 * PUMP_C["head"] / ETA    # at the rated point
-    r["i_dc"] = r["p1_max"] / U_DC
-    # the pump's own flat cable runs in the conduit from the pit to the AL box, in one piece
-    s_min = 2 * L["pump_cable"] * r["i_dc"] * RHO_CU / (DROP_MAX * U_DC)
-    s = next(x for x in (2.5, 4, 6, 10, 16) if x >= s_min)
-    i_avg = r["p1"] / U_DC
-    drop = 2 * L["pump_cable"] * r["i_dc"] * RHO_CU / s
-    r["cable"] = dict(s_min=s_min, s=s, drop=drop, drop_pct=drop / U_DC * 100,
-                      drop_avg_pct=2 * L["pump_cable"] * i_avg * RHO_CU / s / U_DC * 100, i_avg=i_avg)
-    PUMP_C["cable_s"] = s
+    # duty points asked of the pump, rounded up with 0.3 m margin (a 0.5 CV pool pump is well above both: V1 / V2 throttle)
+    PUMP["head"] = math.ceil(r["tdh_1"][1] + 0.3)
+    PUMP["head_2"] = math.ceil(r["tdh_2_end"][1] + 0.3)
+    # suction side: static lift from the water to the pump inlet, plus suction losses
+    s_full = sum(v for _, v in suction(Q_C))
+    s_end = sum(v for _, v in suction(Q_GARDEN))
+    r["lift_full"] = RV["z_in"] - LV["water"] + s_full
+    r["lift_end"] = RV["z_in"] - PIT["floor"] + s_end
+    r["npsh_a"] = 10.33 - 0.32 - r["lift_end"]            # atmospheric - vapour pressure at 25 C - lift and losses
+    r["p_hyd"] = RHO * G * Q_C / 3600 * r["tdh_1"][1]
+    # running power at the cascade point: the pump runs at about h_at_qc on its curve, V1 absorbs the surplus
+    r["p1"] = RHO * G * Q_C / 3600 * PUMP["h_at_qc"] / PUMP["eta"]
+    r["p1_max"] = PUMP["p1_max"]
+    r["i_pump"] = r["p1_max"] / (U_PUMP * 0.85)
     r["drain_h"] = Q["water_vol"] / Q_GARDEN
     # quantities
     pl, pw, pd = CAGE["L"] + 0.40, CAGE["W"] + 0.40, PIT["depth"] + 0.20
     r["caisson"] = (pl, pw, pd)
     r["c_pit"] = pl * pw * pd - CAGE["L"] * CAGE["W"] * PIT["depth"]
     r["pit_surf"] = CAGE["L"] * CAGE["W"] + 2 * (CAGE["L"] + CAGE["W"]) * PIT["depth"]
-    trench_len = plen(ROUTES["T2"]) + plen(ROUTES["CABLE"]) + plen(ROUTES["DC"]) + plen(ROUTES["LIGHT"]) - 3.0
-    r["trench"] = 0.4 * 0.6 * trench_len + 1.0                   # T0/DC share the trench near the wall; + over-dig of the pit
-    r["pipes"] = dict(d63=L["t0"] + L["t1"], pehd=L["t2"])
+    trench_len = plen(ROUTES["T2"]) + plen(ROUTES["CABLE"]) + plen(ROUTES["PWR"]) + plen(ROUTES["LIGHT"]) - 3.0
+    ct_dig = (RV["u1"] - RV["u0"] + 0.40) * (RV["v1"] - RV["v0"] + 0.40) * (LV["tn"] - RV["bottom"] + 0.10)
+    riser_dig = 0.6 * 0.6 * (RV["bottom"] - (STUB_Z - 0.10))
+    r["trench"] = 0.4 * 0.6 * trench_len + ct_dig + riser_dig + 1.0
+    r["pipes"] = dict(d63=L["a0"] + L["t1"], pehd=L["t2"])
     r["rebar"] = [
         dict(pos=14, desc="Puisard - radier du caisson HA10 e=15, 2 nappes", d=10, n=2 * (int(pw / 0.15) + 1 + int(pl / 0.15) + 1), L=(pl + pw) / 2 + 0.30),
         dict(pos=15, desc="Puisard - voiles du caisson, U HA10 e=15", d=10, n=int(2 * (pl + pw) / 0.15), L=2 * pd + 0.40),
@@ -223,27 +229,27 @@ def dqe_c():
         if code == "4":
             items = [
                 ("4.01", f"Cage inox 316L perforée {CAGE['L'] * 1000:.0f} × {CAGE['W'] * 1000:.0f} en 2 panneaux (tôle 3 mm, trous Ø8 au pas de 12), cadre scellé au ras du fond, vis inviolables", "Stainless pit cage", "U", 1, 4000),
-                ("4.02", f"Pompe de forage 4\" immergée TBTS {U_DC:.0f} V CC, Ø{PUMP_C['D'] * 1000:.0f} × {PUMP_C['L']:.2f} m, {Q_C:.0f} m³/h à {PUMP_C['head']} mCE et {Q_GARDEN:.0f} m³/h à {PUMP_C['head_2']} mCE, pose horizontale admise, inox, contrôleur, câble plat 2 × {PUMP_C['cable_s']:g} mm² de {math.ceil(L['pump_cable'])} m", "24 V DC borehole pump", "U", 1, 6000),
-                ("4.03", "Kit de pose : chemise de refroidissement Ø150, berceau inox, flexible 1-1/4\", raccord rapide inox, anneaux et perche de levage", "Pump installation kit", "Ft", 1, 1500),
-                ("4.04", "Fourreaux à collerette + bagues hydrogonflantes (sortie T0, fourreau du câble, tube 1 dans le mur de cascade)", "Puddle-flange sleeves", "U", 3, 150),
-                ("4.05", "Canalisations PVC pression PN16 Ø63 collées (T0 et tube 1)", "PVC Ø63 pipework", "ml", round(p["d63"]), 50),
+                ("4.02", f"Pompe de piscine auto-amorçante {PUMP['cv']:g} CV, 230 V mono, avec préfiltre (panier, couvercle transparent), classe I, IPX5 : {Q_C:.0f} m³/h à {PUMP['head']} mCE et {Q_GARDEN:.0f} m³/h à {PUMP['head_2']} mCE au moins, auto-amorçage ≥ {PUMP['self_prime']:.0f} m", "Self-priming pool pump with strainer", "U", 1, PUMP["cost"]),
+                ("4.03", "Accessoires de la pompe : crépine d'aspiration au puisard, vanne d'isolement VA Ø63 à raccords union, 2 manchons souples, plots antivibratiles, socle BA", "Pump fittings", "Ft", 1, 900),
+                ("4.04", "Fourreaux à collerette + bagues hydrogonflantes (aspiration A0 dans le voile NO, tube 1 dans le mur de cascade, traversée du fond de CT)", "Puddle-flange sleeves", "U", 3, 150),
+                ("4.05", "Canalisations PVC pression PN16 Ø63 collées (aspiration A0 et tube 1)", "PVC Ø63 pipework", "ml", round(p["d63"]), 50),
                 ("4.06", "Tube 2 : PEHD Ø50 PN10 du compartiment CT au puits perdu (verger), sortie à grille", "PE tube 2", "ml", round(p["pehd"]), 35),
-                ("4.07", f"Compartiment technique CT dans le mur de cascade, {RV['a'] + 2 * RV['wall']:.2f} × {RV['a'] + 2 * RV['wall']:.2f} hors tout, fond {RV['bottom']:+.2f} drainant : porte pierre fermée à clé, té Ø63, vannes 1/4 de tour V1 (tube 1) et V2 (tube 2), raccords union, purge", "Technical compartment", "Ft", 1, 2200),
+                ("4.07", f"Compartiment technique CT au bout du mur de cascade, {RV['u1'] - RV['u0']:.2f} × {RV['v1'] - RV['v0']:.2f} hors tout, fond {RV['floor']:+.2f}, socle de la pompe, porte basse à clé avec grilles d'aération haute et basse, té Ø63, vannes 1/4 de tour V1 (tube 1) et V2 (tube 2), raccords union", "Technical compartment with pump", "Ft", 1, 3000),
                 ("4.08", "Mur de cascade sur le voile NO (grand fond, au-dessus du puisard) : noyau BA, enduit et chapeau pierre, lame inox 600 mm avec chambre de répartition (tube 1)", "Cascade wall with slot outlet", "Ft", 1, 4500),
                 ("4.09", "Essai de mise en pression des canalisations 24 h", "24 h pressure test", "Ft", 1, 300),
                 ("4.10", "Échelle inox 316L 4 marches (grand fond 1.80 m)", "Ladder", "U", 1, 2500),
                 ("4.11", "Kit d'entretien (épuisette de surface, brosse, manche, trousse d'analyse, diffuseur de chlore flottant)", "Maintenance kit", "Ft", 1, 600),
+                ("4.12", "Siphon de sol du compartiment CT + clapet anti-retour, raccordé au tube 2 sous le fond", "CT floor drain", "Ft", 1, 700),
             ]
         if code == "5":
             items = [
                 ("5.01", "Alimentation 230 V depuis un départ dédié du TGBT : câble U1000 R2V 3G2,5 mm² sous TPC Ø63 + grillage avertisseur", "230 V supply cable", "ml", round(L["cable"]), 50),
                 ("5.02", f"Boîtier AL IP65 fermé à clé sur poteau, à {U0 - AL['u']:.2f} m du bassin (hors volumes) : interrupteur, DDR 30 mA type A, disjoncteurs, horloge, parafoudre", "AL box on a post", "Ft", 1, 3200),
-                ("5.03", f"Alimentation de sécurité 230 V / {U_DC:.0f} V CC (transformateur de sécurité NF EN 61558-2-6) dans le boîtier AL", "24 V DC safety supply", "U", 1, 1300),
+                ("5.03", f"Commande de la pompe dans AL : contacteur KM1 + relais thermique, transformateur de commande 230 / {U_CMD:.0f} V ; dans CT : contact de porte et flotteur de sol en TBTS {U_CMD:.0f} V", "Pump contactor, door switch, float", "Ft", 1, 1000),
                 ("5.04", "Projecteur LED 12 V 30 W + niche + presse-étoupe", "12 V LED pool light", "U", 3, 950),
                 ("5.05", "Transformateur de sécurité 12 V 300 VA (dans le boîtier AL)", "12 V safety transformer", "U", 1, 800),
-                ("5.06", "Fourreaux TPC Ø40 (câble de la pompe, câbles 12 V des projecteurs) et câbles 12 V", "Conduits and 12 V cables", "ml", round(L["conduit"] + L["light"]), 35),
-                ("5.07", "Liaison équipotentielle : ferraillages, cadre et cage inox, lame de la cascade, échelle + piquet de terre", "Equipotential bonding", "Ft", 1, 900),
-                ("5.08", f"Boîtier de commande TBTS {U_DC:.0f} V dans le compartiment CT (marche / arrêt de la pompe, voyant), IP65, câble de commande vers AL", "24 V control box in CT", "U", 1, 600),
+                ("5.06", f"Fourreaux TPC Ø40 et câbles : pompe 3G2,5 (AL → CT, {L['pwr']:.0f} m), commande 4 × 1,5 TBTS, câbles 12 V des projecteurs", "Conduits and cables", "ml", round(L["pwr"] + L["light"]), 35),
+                ("5.07", "Liaison équipotentielle : ferraillages, cadre et cage inox, lame de la cascade, échelle, canalisations métalliques de CT + piquet de terre", "Equipotential bonding", "Ft", 1, 900),
             ]
         if code == "6":
             items = [("6.10", "Puits perdu Ø1.20 m prof. 2.50 m rempli de pierres + regard : exutoire du tube 2 et du drain périphérique", "Soakaway", "Ft", 1, 2500)]
@@ -269,7 +275,7 @@ def totals(lots):
 
 
 def ops_costs():
-    """Running cost: pump electricity only (no filter, no wash water)."""
+    """Running cost: pump electricity only (no filter, no wash water), at the cascade point."""
     o = OPS
     hours = o["days_summer"] * o["h_summer"] + o["days_winter"] * o["h_winter"]
     e = R["p1"] * hours / 1000
@@ -291,9 +297,10 @@ if __name__ == "__main__":
     for k in ("tdh_1", "tdh_2", "tdh_2_end"):
         rows, t = R[k]
         print(k, round(t, 2), [(n[:30], round(v, 3)) for n, v in rows])
-    print("pump", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in PUMP_C.items()})
-    print("p1", round(R["p1"]), "p1 max", round(R["p1_max"]), "I", round(R["i_dc"], 1), "cable", {k: round(v, 2) for k, v in R["cable"].items()}, "L", round(L["pump_cable"], 2))
-    print("cage", round(R["cage_open"], 3), round(R["v_cage"], 4), "sleeve", round(R["v_sleeve"], 3), "drain h", round(R["drain_h"], 1))
+    print("pump", PUMP["head"], PUMP["head_2"], "lift", round(R["lift_full"], 2), round(R["lift_end"], 2), "npsh_a", round(R["npsh_a"], 2))
+    print("p1", round(R["p1"]), "p1 max", round(R["p1_max"]), "I", round(R["i_pump"], 1), "v_a0", round(R["v_a0"], 2))
+    print("RV", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in RV.items()})
+    print("cage", round(R["cage_open"], 3), round(R["v_cage"], 4), "drain h", round(R["drain_h"], 1))
     print("pit", round(R["c_pit"], 3), "surf", round(R["pit_surf"], 2), "steel", round(R["steel"], 1), "trench", round(R["trench"], 1), "pipes", {k: round(v, 1) for k, v in R["pipes"].items()})
     bd = budget()
     print([(c, f, round(v)) for c, f, v in bd["rows"]], "TOTAL", round(bd["total"]), "TTC", round(bd["ttc"]), "gap", round(bd["gap"]), "ops", round(bd["ops"]))
