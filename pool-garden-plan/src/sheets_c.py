@@ -25,11 +25,11 @@ TUBE = SB.TUBE
 
 VC_SHEETS = [
     ("VC-01", "Pompe immergée dans le puisard", "Vue rapprochée : pompe, cage, tubes 1 et 2", "s.é."),
-    ("VC-02", "Plan général du bassin", "Puisard et cage, regard de vannes, cascade, réseaux", "1/50"),
+    ("VC-02", "Plan général du bassin", "Puisard et cage, cascade et compartiment CT, réseaux", "1/50"),
     ("VC-03", "Coupes A-A et B-B", "Coupe longitudinale, coupe dans l'axe de la pompe, aciers", "1/50"),
     ("VC-04", "Puisard et cage de la pompe", "Plan, coupes et détail de la cage", "1/20 - 1/10 - 1/5"),
     ("VC-05", "Pompe de forage 24 V", "Élévation, détail, boîtier AL, coupe et exigences", "1/10 - 1/5 - 1/2"),
-    ("VC-06", "Tubes 1 et 2, regard de vannes, cascade", "Tracés, coupe de la cascade, regard RV, pertes de charge", "1/200 - 1/20 - 1/10"),
+    ("VC-06", "Tubes 1 et 2, cascade, compartiment CT", "Tracés, coupe cascade - puisard, compartiment, pertes de charge", "1/200 - 1/25 - 1/20"),
     ("VC-07", "Sécurité électrique", "Volumes, boîtier AL, unifilaire, liaisons", "1/100 - s.é."),
     ("VC-08", "Nomenclature et coûts", "Composants, coûts, exploitation, options", "-"),
     ("PL-01", "Plan de masse", "Implantation sur le plan topographique", "1/250"),
@@ -294,7 +294,7 @@ def pit_items():
         ("CH", (px + pc["sleeve_D"] / 2, pc["sleeve"][1] - 0.15, pa), f"Chemise de refroidissement Ø{pc['sleeve_D'] * 1000:.0f} (eau le long du moteur)"),
         ("EM", (px, pc["sleeve"][1], pa - 0.03), "Embout à grille : l'eau du puisard entre dans la chemise"),
         ("FR", (px - 0.06, pc["y0"] - 0.10, pa - 0.02), f"Flexible de refoulement {pc['outlet']} et raccord rapide"),
-        ("T0", (wall0 - 0.12, OUT_STUB_Y, -2.40), "Tube T0 Ø63 vers le regard RV (té, V2, V1)"),
+        ("T0", (wall0 - 0.12, OUT_STUB_Y, -2.40), "Tube T0 Ø63 vers le compartiment CT (té, V1, V2), sous la cascade"),
         ("BE", (px + 0.06, pc["y0"] + 0.25, PIT["floor"] + 0.02), "Berceau inox, selles sur plots caoutchouc"),
         ("BC", (0.10, CABLE_Y + 0.08, STUB_Z + 0.12), "Boucle de câble (1 m de mou pour sortir la pompe)"),
         ("FO", (wall0 / 2, CABLE_Y, -2.45), "Fourreau Ø40 noyé dans le voile → boîtier AL"),
@@ -305,12 +305,13 @@ def pit_items():
 
 
 def draw_principle(s, x0, y0, w, h):
-    """Whole path, not to scale: pit -> T0 -> RV (tee, V2, V1) -> tube 1 -> cascade -> pool ; tube 2 -> soakaway / orchard."""
-    wl = y0 + 18
-    xl, xr = x0 + 44, x0 + w - 70      # pool: shallow (SE, cascade) on the left, deep (NW, pit) on the right
-    yd, ys = y0 + h - 8, y0 + 34
+    """Whole path, not to scale: pit -> T0 -> compartment CT (tee, V1, V2) -> tube 1 -> cascade above the pit -> pool ;
+    tube 2 -> soakaway / orchard. The cascade and the CT are at the deep end, on the right."""
+    wl = y0 + 22
+    xl, xr = x0 + 30, x0 + w - 86      # pool: shallow (SE, steps) on the left, deep (NW, pit + cascade) on the right
+    yd, ys = y0 + h - 8, y0 + 38
     s.pl([(xl, wl), (xl, ys), (xl + (xr - xl) * 0.25, ys), (xr - (xr - xl) * 0.25, yd), (xr - 12, yd), (xr - 12, yd + 6), (xr - 2, yd + 6), (xr - 2, yd), (xr, yd), (xr, wl)], "k w1 fw", True)
-    s.pl([(xl, wl - 4), (xl, ys), (xl + (xr - xl) * 0.25, ys), (xr - (xr - xl) * 0.25, yd), (xr - 12, yd), (xr - 12, yd + 6), (xr - 2, yd + 6), (xr - 2, yd), (xr, yd), (xr, wl - 4)], "k w4")
+    s.pl([(xl, wl - 4), (xl, ys), (xl + (xr - xl) * 0.25, ys), (xr - (xr - xl) * 0.25, yd), (xr - 12, yd), (xr - 12, yd + 6), (xr - 2, yd + 6), (xr - 2, yd), (xr, yd), (xr, wl - 17)], "k w4")
     s.line((xl, wl), (xr, wl), "k w2")
     for i in range(10):
         s.add(f'<ellipse cx="{xr - 11 + i:.2f}" cy="{yd + 0.3:.2f}" rx="0.3" ry="0.2" style="fill:var(--ink)"/>')
@@ -318,43 +319,47 @@ def draw_principle(s, x0, y0, w, h):
     s.add(f'<rect x="{xr - 11.5:.2f}" y="{yd + 2.4:.2f}" width="9" height="1.8" rx=".9" style="fill:#c3cdd4;stroke:var(--ink);stroke-width:.3"/>')
     s.t(xr - 7, yd + 10, "PUISARD + POMPE 24 V", "t tiny2 b")
     s.t((xl + xr) / 2, wl + 9, "BASSIN", "t lab b red-t")
-    # T0 up the NW wall to the valve box RV
-    rvx, rvy = xr + 12, wl - 10
-    s.add(f'<polyline points="{xr - 2:.2f},{yd + 3.2:.2f} {xr + 4:.2f},{yd + 3.2:.2f} {xr + 4:.2f},{rvy + 6:.2f} {rvx:.2f},{rvy + 6:.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:1.6;stroke-linejoin:round"/>')
-    s.rect(rvx - 1, rvy - 1, 14, 11, "k w2 fs")
-    s.add(f'<polyline points="{rvx:.2f},{rvy + 6:.2f} {rvx + 3:.2f},{rvy + 6:.2f} {rvx + 3:.2f},{rvy - 1:.2f}" style="fill:none;stroke:{TUBE["t1"][0]};stroke-width:1.4"/>')
-    s.add(f'<polyline points="{rvx + 3:.2f},{rvy + 6:.2f} {rvx + 13:.2f},{rvy + 6:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.4"/>')
-    valve(s, rvx + 3, rvy + 2, horiz=False, r=1.3)
-    valve(s, rvx + 8.5, rvy + 6, r=1.3)
-    s.t(rvx + 5, rvy + 3, "V1", "t tiny2 b", "start")
-    s.t(rvx + 8.5, rvy + 9.6, "V2", "t tiny2 b")
-    s.t(rvx - 2.5, rvy + 3.5, "RV", "t tiny2 b", "end")
-    s.t(rvx + 6, rvy + 14, "té + 2 vannes", "t tiny")
-    # tube 1 : RV -> along the pool (under the deck) -> cascade wall -> lip -> pool
-    s.add(f'<polyline points="{rvx + 3:.2f},{rvy - 1:.2f} {rvx + 3:.2f},{y0 + 4:.2f} {xl - 4:.2f},{y0 + 4:.2f} {xl - 4:.2f},{wl - 13:.2f}" style="fill:none;stroke:{TUBE["t1"][0]};stroke-width:1.6;stroke-linejoin:round"/>')
-    s.rect(xl - 8, wl - 16, 8, 20, "red w3 fcc")
-    s.line((xl - 4, wl - 13), (xl + 1.5, wl - 13), "red w4")
-    s.add(f'<path d="M{xl + 1.5:.2f} {wl - 13:.2f} q 2.4 0.6 2.8 13" style="fill:none;stroke:#1683a8;stroke-width:.8"/>')
-    s.t(xl - 10, wl - 4, "CASCADE", "t tiny2 b red-t", "end")
-    s.t(xl - 10, wl, "lame 600 × 6 mm", "t tiny", "end")
-    s.t((rvx + xl) / 2, y0 + 2.2, "TUBE 1 : vers la cascade, l'eau retombe dans le bassin", "t tiny2 b", "middle")
-    # tube 2 : RV -> garden (orchard, soakaway)
-    bx = x0 + w - 18
-    s.add(f'<polyline points="{rvx + 13:.2f},{rvy + 6:.2f} {bx:.2f},{rvy + 6:.2f} {bx:.2f},{yd + 2:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3 1"/>')
+    s.t(xl + 10, wl - 6, "petit bain, escalier", "t tiny", "start")
+    # cascade wall on the deep end, lip over the water, sheet falling back above the pit
+    s.rect(xr, wl - 17, 8, 21, "red w3 fcc")
+    s.line((xr + 3, wl - 13), (xr - 3, wl - 13), "red w4")
+    s.add(f'<path d="M{xr - 3:.2f} {wl - 13:.2f} q -2.4 0.6 -2.8 13" style="fill:none;stroke:#1683a8;stroke-width:.8"/>')
+    s.t(xr + 4, wl - 20, "CASCADE", "t tiny2 b red-t")
+    # compartment CT beside the cascade: tee, V1 (tube 1 to the cascade), V2 (tube 2 to the garden), 24 V control
+    cx0, cx1 = xr + 8, xr + 26
+    s.rect(cx0, wl - 17, cx1 - cx0, 27, "k w2 fs")
+    s.t((cx0 + cx1) / 2, wl - 20, "CT", "t tiny2 b")
+    tx = cx0 + 7
+    s.add(f'<polyline points="{xr - 2:.2f},{yd + 3.2:.2f} {tx:.2f},{yd + 3.2:.2f} {tx:.2f},{wl + 4:.2f}" style="fill:none;stroke:{TUBE["t0"][0]};stroke-width:1.6;stroke-linejoin:round"/>')
+    s.add(f'<polyline points="{tx:.2f},{wl + 4:.2f} {tx:.2f},{wl - 9:.2f} {xr + 3:.2f},{wl - 9:.2f} {xr + 3:.2f},{wl - 13:.2f}" style="fill:none;stroke:{TUBE["t1"][0]};stroke-width:1.4;stroke-linejoin:round"/>')
+    s.add(f'<polyline points="{tx:.2f},{wl + 4:.2f} {cx1 + 30:.2f},{wl + 4:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.4;stroke-dasharray:3 1"/>')
+    valve(s, tx, wl - 3, horiz=False, r=1.3)
+    valve(s, tx + 6, wl + 4, r=1.3)
+    s.t(tx - 2.2, wl - 2, "V1", "t tiny2 b", "end")
+    s.t(tx + 6, wl + 8, "V2", "t tiny2 b")
+    s.rect(cx1 - 7, wl - 15, 5.5, 4, "k w1 fs")
+    s.t(cx1 - 4.25, wl - 12.2, "24 V", "t tiny", "middle", size=1.6)
+    s.t(tx + 1.5, yd - 6, "T0", "t tiny2 b", "start")
+    s.t(xr - 30, wl - 26, "TUBE 1 : vers la cascade, l'eau retombe dans le bassin", "t tiny2 b", "middle")
+    # tube 2 : CT -> garden (orchard, soakaway)
+    bx = x0 + w - 12
+    s.add(f'<polyline points="{cx1 + 30:.2f},{wl + 4:.2f} {bx:.2f},{wl + 4:.2f} {bx:.2f},{yd + 2:.2f}" style="fill:none;stroke:{TUBE["t2"][0]};stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:3 1"/>')
     s.circ(bx, yd + 5, 3.2, "k w2 fst")
-    s.t(bx, yd + 11.5, "puits perdu / verger", "t tiny2", "middle")
-    s.t(bx + 3.5, (wl + yd) / 2, "TUBE 2 : vers le jardin", "t tiny2 b", "middle", -90)
+    s.t(bx - 1, yd + 11.5, "puits perdu / verger", "t tiny2", "end")
+    s.t(bx + 3.5, (wl + yd) / 2 + 4, "TUBE 2 : vers le jardin", "t tiny2 b", "middle", -90)
     # electrical: one box AL (24 V DC for the pump, 12 V for the lights), fed in 230 V from the villa
-    s.rect(xr + 22, ys + 8, 12, 7, "k w2 fs")
-    s.t(xr + 28, ys + 12.8, "AL", "t tiny2 b")
-    s.t(xr + 36, ys + 10.6, "24 V CC", "t tiny", "start")
-    s.t(xr + 36, ys + 13.4, "12 V", "t tiny", "start")
-    s.line((xr + 28, ys + 15), (xr + 28, ys + 26), "elec w2")
-    s.t(xr + 29.5, ys + 25, "230 V villa", "t tiny", "start")
-    _dc_line(s, [(xr + 22, ys + 12), (xr + 1, ys + 12), (xr + 1, yd + 1.5), (xr - 4, yd + 1.5)], 0.7)
-    s.t(xr - 1, ys + 22, "câble 24 V", "t tiny", "end")
-    s.line((x0, wl - 4), (xl - 8, wl - 4), "k w1")
-    s.line((xr, wl - 4), (x0 + w, wl - 4), "k w1")
+    ax = cx1 + 10
+    s.rect(ax, ys + 10, 12, 7, "k w2 fs")
+    s.t(ax + 6, ys + 14.8, "AL", "t tiny2 b")
+    s.t(ax + 14, ys + 12.6, "24 V CC", "t tiny", "start")
+    s.t(ax + 14, ys + 15.4, "12 V", "t tiny", "start")
+    s.line((ax + 6, ys + 17), (ax + 6, ys + 28), "elec w2")
+    s.t(ax + 7.5, ys + 27, "230 V villa", "t tiny", "start")
+    _dc_line(s, [(ax, ys + 14), (cx1 - 3, ys + 14), (cx1 - 3, wl - 11)], 0.7)
+    _dc_line(s, [(cx0 + 3, wl + 10), (cx0 + 3, yd + 1.5), (xr - 4, yd + 1.5)], 0.7)
+    s.t(cx0 + 4.5, ys + 22, "câble 24 V", "t tiny", "start")
+    s.line((x0, wl - 4), (xl, wl - 4), "k w1")
+    s.line((cx1, wl - 4), (x0 + w, wl - 4), "k w1")
 
 
 VC01_BOX = (24, 24, 206, 168)
@@ -536,7 +541,7 @@ def vc04():
     s.add(f'<line x1="{PX(CABLE_Y):.2f}" y1="{PY(wall0 - 0.25):.2f}" x2="{PX(CABLE_Y):.2f}" y2="{PY(0.0):.2f}" style="stroke:#c9d1d6;stroke-width:{0.04 * K:.2f}"/>')
     blue_cable(s, [(PX(CABLE_Y), PY(wall0 - 0.25)), (PX(CABLE_Y), PY(0.03)), (PX(CABLE_Y) + 3, PY(0.10)), (ex, ez)], 0.7)
     s.add("</g>")
-    for t_, (xx, yy), a in (("T0 → RV", (PX(OUT_STUB_Y) + 1.5, PY(wall0 - 0.28)), "end"), 
+    for t_, (xx, yy), a in (("T0 → CT", (PX(OUT_STUB_Y) + 1.5, PY(wall0 - 0.28)), "end"), 
                             ("câble → AL", (PX(CABLE_Y) - 1.0, PY(wall0 - 0.28)), "start"), ("BASSIN", (PX(2.50), PY(0.80)), "middle")):
         s.t(xx, yy, t_, "t tiny2 b", a)
     s.dim((PX(y0), PY(x1 + 0.03)), (PX(y1), PY(x1 + 0.03)), -4, f"{y1 - y0:.2f}", size=2.4)
@@ -596,7 +601,7 @@ def vc04():
     s.rect(BX(wall0) - 0.6, BZ(STUB_Z) - 4.4, WALL * K2 + 1.2, 8.8, "k w1 dash")
     blue_cable(s, [(BX(wall0 / 2), BZ(-2.48)), (BX(wall0 / 2), BZ(STUB_Z - 0.08)), (BX(0.02), BZ(STUB_Z - 0.08))], 0.8)
     s.add("</g>")
-    for t_, (xx, yy), a in (("T0 Ø63 (vers RV)", (BX(wall0 - 0.12) - 4.5, BZ(-2.62)), "end"), ("fourreau Ø40 + câble plat", (BX(wall0 / 2) + 1, BZ(-2.62)), "start"),
+    for t_, (xx, yy), a in (("T0 Ø63 (vers CT)", (BX(wall0 - 0.12) - 4.5, BZ(-2.62)), "end"), ("fourreau Ø40 + câble plat", (BX(wall0 / 2) + 1, BZ(-2.62)), "start"),
                             ("cage au ras du fond", (BX(0.55), BZ(ZF) - 1.5), "start"), ("pompe Ø100 dans sa", (BX(px + 0.03), BZ(pa) - 14), "middle"),
                             ("chemise Ø150", (BX(px + 0.03), BZ(pa) - 10), "middle")):
         s.t(xx, yy, t_, "t tiny2 b", a)
@@ -833,7 +838,7 @@ def pump_figure():
 U0, V0 = POOL["u0"], POOL["v0"]
 SEC_A_Y = 2.70                 # A-A cut, pool-local y (through the pit and the cascade)
 SEC_B_X = PUMP_C["x"]          # B-B cut, pool-local x (pump axis)
-NET_C = [("t0", "T0 Ø63 : pompe → regard RV"), ("t1", "Tube 1 Ø63 : RV → cascade"), ("t2", "Tube 2 PEHD Ø50 : RV → jardin"),
+NET_C = [("t0", "T0 Ø63 : pompe → compartiment CT"), ("t1", "Tube 1 Ø63 : CT → cascade"), ("t2", "Tube 2 PEHD Ø50 : CT → jardin"),
          ("elec", "230 V : villa → boîtier AL"), ("selv", "TBTS : 24 V pompe, 12 V projecteurs"), ("drain", "Drain périphérique")]
 
 
@@ -883,9 +888,23 @@ def draw_pit_plan(s, P, holes=True, pump=True):
         s.pl([P(*p) for p in rect_uv(U0 + pc["x"] - pc["D"] / 2, V0 + pc["y0"], U0 + pc["x"] + pc["D"] / 2, V0 + pc["y1"])], "k w1 dash", True)
 
 
-def draw_rv_plan(s, P, c="red w3 fs"):
-    a = RV["a"] / 2
-    s.pl([P(*p) for p in rect_uv(RV["u"] - a, RV["v"] - a, RV["u"] + a, RV["v"] + a)], c, True)
+CASCADE = C.CASC                                  # the cascade is now on the NW wall (deep end), above the pit
+CASC_BACK = C.CASC_BACK_C
+CASC_V = (V0 + CASCADE["y0"], V0 + CASCADE["y1"])
+CASC_MID = C.CASC_MID_V
+
+
+def draw_cascade_plan(s, P):
+    s.pl([P(*p) for p in rect_uv(CASC_BACK, CASC_V[0], U0, CASC_V[1])], "red w3 fcc", True)
+    s.line(P(U0 + 0.06, CASC_MID - SLOT["width"] / 2), P(U0 + 0.06, CASC_MID + SLOT["width"] / 2), "red w4")
+
+
+def draw_rv_plan(s, P, c="red w3 fcc"):
+    """Technical compartment CT at the SW end of the cascade wall (outer walls, inner space, door on the NW face)."""
+    s.pl([P(*p) for p in rect_uv(RV["u0"], RV["v0"], RV["u1"], RV["v1"])], c, True)
+    w = RV["wall"]
+    s.pl([P(*p) for p in rect_uv(RV["u0"] + w, RV["v0"] + w, RV["u1"] - w, RV["v1"] - w)], "k w1 fs", True)
+    s.line(P(RV["u0"] - 0.02, RV["v0"] + 0.10), P(RV["u0"] - 0.02, RV["v1"] - 0.10), "k w4")
 
 
 def draw_al_plan(s, P):
@@ -914,10 +933,10 @@ def vc02():
         s.line(Lp(i * 0.5, -WALK), Lp(i * 0.5, 0), "k w1")
         s.line(Lp(i * 0.5, POOL_W), Lp(i * 0.5, POOL_W + WALK), "k w1")
     for i in range(int(POOL_W / 0.5) + 1):
-        s.line(Lp(-WALK, i * 0.5), Lp(0, i * 0.5), "k w1")
-        if not (CASCADE["y0"] - 1e-6 < i * 0.5 < CASCADE["y1"] + 1e-6):
-            s.line(Lp(POOL_L, i * 0.5), Lp(POOL_L + WALK, i * 0.5), "k w1")
-    s.pl([Lp(POOL_L, CASCADE["y0"]), Lp(POOL_L + WALK + 0.30, CASCADE["y0"]), Lp(POOL_L + WALK + 0.30, CASCADE["y1"]), Lp(POOL_L, CASCADE["y1"])], "k w1 fgz", True)
+        s.line(Lp(POOL_L, i * 0.5), Lp(POOL_L + WALK, i * 0.5), "k w1")
+        if not (RV["v0"] - V0 - 1e-6 < i * 0.5 < CASCADE["y1"] + 1e-6):
+            s.line(Lp(-WALK, i * 0.5), Lp(0, i * 0.5), "k w1")
+    s.pl([Lp(-WALK - 0.30, CASCADE["y0"]), Lp(0, CASCADE["y0"]), Lp(0, CASCADE["y1"]), Lp(-WALK - 0.30, CASCADE["y1"])], "k w1 fgz", True)
     s.pl([Lp(-0.23, -0.23), Lp(POOL_L + 0.23, -0.23), Lp(POOL_L + 0.23, POOL_W + 0.23), Lp(-0.23, POOL_W + 0.23)], "k w1 dash", True)
     draw_cascade_plan(s, P)
     s.pl([Lp(0, 0), Lp(POOL_L, 0), Lp(POOL_L, POOL_W), Lp(0, POOL_W)], "red w4 fw", True)
@@ -957,18 +976,14 @@ def vc02():
     tag(x_, y_ + 1.0, "ECH")
     x_, y_ = Lp(PIT["x1"] + 0.08, (PIT["y0"] + PIT["y1"]) / 2)
     tag(x_ - 0.6, y_ + 1.0, "PU", "end")
-    x_, y_ = P(RV["u"], RV["v"] - RV["a"] / 2)
-    tag(x_, y_ - 1.6, "RV", "middle", "t lab b red-t")
-    x_, y_ = P((POOL["u1"] + CASC_BACK) / 2, CASC_V[0])
-    tag(x_, y_ - 1.6, "CAS", "middle", "t lab b red-t")
-    x_, y_ = P((WALL_OUT + RV["u"]) / 2 + 0.05, V0 + OUT_STUB_Y)
-    tag(x_, y_ + 4.0, "T0", "middle", "t lab b")
-    x_, y_ = P(10.5, NE_A2)
-    s.t(x_, y_ + 4.6, "tube 1 Ø63 → cascade", "t tiny2 b", "middle")
-    x_, y_ = P(4.60, RV["v"])
-    s.t(x_, y_ - 1.4, "tube 2 → verger", "t tiny2 b", "middle")
-    x_, y_ = P(5.05, AL["v"])
-    s.t(x_, y_ - 1.4, "câble 24 V → AL", "t tiny2", "middle")
+    x_, y_ = P(RV["u"], RV["v0"])
+    tag(x_, y_ - 1.6, "CT", "middle", "t lab b red-t")
+    x_, y_ = P(CASC_BACK - 0.30, CASC_V[1] - 0.25)
+    tag(x_, y_ + 1.0, "CAS", "start", "t lab b red-t")
+    x_, y_ = P(4.95, RV["v"])
+    s.t(x_, y_ - 1.4, "tube 2 → verger", "t tiny2 b", "start")
+    x_, y_ = P(4.95, RV["v"] + 0.22)
+    s.t(x_, y_ + 3.6, "câble 24 V → AL", "t tiny2", "start")
     x_, y_ = P(9.0, V0 - 0.40)
     s.t(x_, y_ - 4.2, "câbles 12 V des projecteurs (depuis AL)", "t tiny2", "middle")
     # depth info
@@ -983,52 +998,51 @@ def vc02():
     s.t(x_, y_, "BASSIN 10.00 × 5.00 - plan d'eau 50 m² (inchangé)", "t lab b red-t")
     s.t(x_, y_ + 6.0, f"Volume {hu(Q['water_vol'])} m³ - profil et structure de l'indice E", "t lab red-t")
     x_, y_ = P(11.5, 17.35)
-    s.t(x_, y_, "Plage solarium (inchangée)", "t lab mute")
+    s.t(x_, y_, "Plage solarium (phase 2)", "t lab mute")
     # dimensions
     vb = POOL["v1"] + WALK
-    chain = [CASC_BACK, POOL["u1"], U0, U0 - WALK, RV["u"]]
+    chain = [POOL["u1"] + WALK, POOL["u1"], U0, CASC_BACK, RV["u0"]]
     for a_, b_ in zip(chain, chain[1:]):
         s.dim(P(a_, vb), P(b_, vb), -7, f"{a_ - b_:.2f}")
     x_, y_ = P((POOL["u0"] + POOL["u1"]) / 2, vb)
-    s.t(x_, y_ + 15.5, f"Tube 1 Ø63 en tranchée le long du côté NE, axe {RV['z_pipe']:+.2f} - essai de pression 24 h avant remblai", "t lab")
-    ys = [0, CASCADE["y0"], CASCADE["y1"], POOL_W]
+    s.t(x_, y_ + 15.5, "Tube 1 dans le mur de cascade ; tube 2 PEHD Ø50 en tranchée vers le verger - essai de pression 24 h avant remblai", "t lab")
+    ys = [0, RV["v0"] - V0, CASCADE["y0"], CASCADE["y1"], POOL_W]
     for a_, b_ in zip(ys, ys[1:]):
-        s.dim(P(POOL["u1"] + WALK, V0 + a_), P(POOL["u1"] + WALK, V0 + b_), -10, f"{b_ - a_:.2f}", size=2.6)
+        s.dim(P(RV["u0"] - 0.22, V0 + a_), P(RV["u0"] - 0.22, V0 + b_), 0, f"{b_ - a_:.2f}", size=2.6)
     xn = 2.25
     yn = [0, PIT["y0"], PIT["y1"], POOL_W]
     for a_, b_ in zip(yn, yn[1:]):
         s.dim(Lp(xn, a_), Lp(xn, b_), 0, f"{b_ - a_:.2f}", size=2.6)
     s.dim(Lp(PIT["x0"], PIT["y0"]), Lp(PIT["x1"], PIT["y0"]), -3, f"{PIT['x1'] - PIT['x0']:.2f}", size=2.6)
-    s.dim(P(RV["u"] - 0.40, V0), P(RV["u"] - 0.40, RV["v"]), 0, f"{RV['v'] - V0:.2f}", size=2.6)
     # section marks + callouts
     sec_mark(s, P(UMAX - 0.12, V0 + SEC_A_Y), P(UMIN + 0.20, V0 + SEC_A_Y), "A")
     sec_mark(s, P(U0 + SEC_B_X, VMIN + 0.60), P(U0 + SEC_B_X, VMAX - 0.35), "B")
-    sec_mark(s, P(POOL["u1"] - 0.70, CASC_MID), P(CASC_BACK + 0.22, CASC_MID), "C")
+    sec_mark(s, P(U0 + 0.95, CASC_MID), P(CASC_BACK - 0.30, CASC_MID), "C")
     x_, y_ = Lp(0.95, PIT["y1"] + 0.45)
     callout(s, x_, y_, "D1", "VC-04")
-    x_, y_ = Lp(POOL_L - 0.60, POOL_W - 0.35)
+    x_, y_ = P(CASC_BACK - 0.10, CASC_V[1] + 0.45)
     callout(s, x_, y_, "D2", "VC-06")
-    x_, y_ = P(RV["u"] - 0.80, RV["v"] + 0.60)
+    x_, y_ = P(RV["u"], RV["v0"] - 0.60)
     callout(s, x_, y_, "D3", "VC-06")
     band_north(s, 180 - U_ANG)
     # legend, network legend, levels, notes
     lg = [("PU", f"Puisard {CAGE['L']:.2f} × {CAGE['W']:.2f} × {PIT['depth']:.2f} (fond {PIT['floor']:+.2f}) sous cage inox perforée au ras du fond, pompe 24 V couchée (VC-04)"),
-          ("T0", "Sortie de la pompe Ø63 à travers le voile NO, jusqu'au regard RV"),
-          ("RV", f"Regard {RV['a']:.2f} × {RV['a']:.2f}, couvercle au ras du sol : té, vanne V1 (tube 1, cascade) et vanne V2 (tube 2, jardin)"),
-          ("CAS", f"Mur de cascade {CASCADE['y1'] - CASCADE['y0']:.2f} × {CASCADE['thick']:.2f}, arase {CASCADE['top']:+.2f}, lame 600 × 6 mm à {SLOT['level']:+.2f} (tube 1)"),
+          ("T0", "Sortie de la pompe Ø63 à travers le voile NO, jusqu'au compartiment CT"),
+          ("CT", f"Compartiment technique {RV['a'] + 2 * RV['wall']:.2f} × {RV['a'] + 2 * RV['wall']:.2f} dans le mur de cascade, porte à clé : té, V1 (tube 1, cascade), V2 (tube 2, jardin), commande 24 V"),
+          ("CAS", f"Mur de cascade {CASCADE['y1'] - CASCADE['y0']:.2f} × {CASCADE['thick']:.2f} sur le voile NO, au-dessus du puisard, arase {CASCADE['top']:+.2f}, lame 600 × 6 mm à {SLOT['level']:+.2f}"),
           ("AL", f"Boîtier électrique sur poteau, à {U0 - AL['u']:.2f} m du bassin, hors de ce plan (VC-07)"),
           ("P1-P3, ECH", "Projecteurs LED 12 V et échelle inox 316L (inchangés)")]
     s.t(24, 196, "REPÈRES", "t cl", "start")
     table(s, 24, 198, ("Repère", "Désignation"), lg, (20, 136), rh=4.6, size=2.5)
     legend_c(s, 186, 195, w=76)
     lv = [("Margelle / plan d'eau", f"{LV['coping']:+.2f} / {LV['water']:+.2f}"), ("Arase cascade / lame d'eau", f"{CASCADE['top']:+.2f} / {SLOT['level']:+.2f}"),
-          ("Couvercle du regard RV", f"{RV['top']:+.2f}"), ("Tubes dans RV (T0, tube 1)", f"{RV['z_pipe']:+.2f}"),
+          ("Fond du compartiment CT", f"{RV['bottom']:+.2f}"), ("Té dans CT (T0, tubes 1 et 2)", f"{RV['z_pipe']:+.2f}"),
           ("Fond du bassin (grand fond)", f"{FLOOR_DEEP:+.2f}"), ("Axe de la pompe", f"{PUMP_C['axis']:+.2f}"), ("Fond du puisard", f"{PIT['floor']:+.2f}")]
     s.t(186, 236, "NIVEAUX (±0.00 = sol fini RDC)", "t cl", "start")
     table(s, 186, 238, ("Élément", "Niveau"), lv, (88, 34), rh=4.3, size=2.5, align="lr")
     notes = ["Même bassin que l'indice E : dimensions, implantation, niveaux, profil du fond, structure ; finition époxy + frise de zellige.",
              "Supprimés : local technique, filtre, bondes BF1-BF2, prise balai, skimmers SK1-SK2, buses R1-R4.",
-             "Ajoutés : puisard + cage + pompe 24 V, regard RV, mur de cascade, boîtier AL.",
+             "Ajoutés : puisard + cage + pompe 24 V, mur de cascade avec compartiment CT, boîtier AL.",
              "Pièces à sceller posées avant coulage ; tranchées remblayées après l'essai de pression 24 h."]
     s.t(24, 236, "NOTES", "t cl", "start")
     for i, n in enumerate(notes):
@@ -1074,12 +1088,11 @@ def vc03():
     for xa in (wall_o, POOL_L + fin):
         zbot = (prof[0][1] if xa < 0 else prof[-1][1]) - fin
         s.rect(min(X(xa), X(xa + WALL)), Z(LV["beam_top"]), WALL * k, (LV["beam_top"] - zbot) * k, "k w3 fcc")
-    for xa in (-WALK - 0.03, POOL_L - 0.03):
-        s.rect(min(X(xa), X(xa + 0.53)), Z(LV["coping"]), 0.53 * k, 0.07 * k, "k w2 fs")
-    # cascade (cut at y = 2.70)
-    s.pl([(X(POOL_L), Z(CASCADE["top"])), (X(POOL_L + CASCADE["thick"]), Z(CASCADE["top"])), (X(POOL_L + CASCADE["thick"]), Z(LV["beam_top"])), (X(POOL_L), Z(LV["beam_top"]))], "red w3 fcc", True)
-    s.pl([(X(POOL_L - 0.08), Z(SLOT["level"])), (X(POOL_L + 0.05), Z(SLOT["level"]))], "red w4")
-    s.add(f'<path d="M{X(POOL_L - 0.08):.2f} {Z(SLOT["level"]):.2f} q {0.10 * k:.2f} {0.05 * k:.2f} {0.13 * k:.2f} {(SLOT["level"] - LV["water"]) * k:.2f}" class="red w2"/>')
+    s.rect(min(X(POOL_L - 0.03), X(POOL_L + 0.50)), Z(LV["coping"]), 0.53 * k, 0.07 * k, "k w2 fs")
+    # cascade on the NW wall (cut at y = 2.70), right above the pit
+    s.pl([(X(-CASCADE["thick"]), Z(CASCADE["top"])), (X(0), Z(CASCADE["top"])), (X(0), Z(LV["beam_top"])), (X(-CASCADE["thick"]), Z(LV["beam_top"]))], "red w3 fcc", True)
+    s.pl([(X(0.08), Z(SLOT["level"])), (X(-0.05), Z(SLOT["level"]))], "red w4")
+    s.add(f'<path d="M{X(0.08):.2f} {Z(SLOT["level"]):.2f} q {-0.10 * k:.2f} {0.05 * k:.2f} {-0.13 * k:.2f} {(SLOT["level"] - LV["water"]) * k:.2f}" class="red w2"/>')
     # water, pit, steps, lights, ladder
     wpts = [(0, LV["water"])] + [(x, z) for x, z in prof] + [(POOL_L, LV["water"])]
     s.pl([(X(a), Z(b)) for a, b in wpts], "k w1 fw", True)
@@ -1098,34 +1111,33 @@ def vc03():
     s.add(f'<circle cx="{X(pc["x"]):.2f}" cy="{Z(pc["axis"]):.2f}" r="{pc["sleeve_D"] / 2 * k:.2f}" style="fill:#7cc3dc;fill-opacity:.2;stroke:#1683a8;stroke-width:.3;stroke-dasharray:1 .6"/>')
     s.add(f'<circle cx="{X(pc["x"]):.2f}" cy="{Z(pc["axis"]):.2f}" r="{pc["D"] / 2 * k:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.3"/>')
     s.rect(X(pc["x"] + 0.09), Z(pit_floor + pc["cradle"]), 0.18 * k, pc["cradle"] * k, "k w1 fk")
-    # T0 and the valve box beyond (y = 1.62)
+    # T0 and the compartment CT beyond (y = 1.05 to 1.75)
     tube(s, [(X(0.02), Z(STUB_Z)), (X(wall_o - 0.12), Z(STUB_Z)), (X(wall_o - 0.12), Z(RV["z_pipe"])), (X(RV["u"] - U0), Z(RV["z_pipe"]))], "t0", 1.26, 0.55)
-    a = RV["a"] / 2
-    s.pl([(X(RV["u"] - U0 - a - 0.06), Z(RV["top"])), (X(RV["u"] - U0 + a + 0.06), Z(RV["top"])), (X(RV["u"] - U0 + a + 0.06), Z(RV["bottom"] - 0.06)), (X(RV["u"] - U0 - a - 0.06), Z(RV["bottom"] - 0.06))], "k w1 dash", True)
-    s.line((X(RV["u"] - U0 - a - 0.06), Z(RV["top"])), (X(RV["u"] - U0 + a + 0.06), Z(RV["top"])), "red w3")
-    # tube 1 rising in the cascade (beyond, at y = 3.50)
-    tube(s, [(X(CASC_BACK - 0.08 - U0), Z(RV["z_pipe"])), (X(CASC_BACK - 0.08 - U0), Z(SLOT["level"] - 0.01)), (X(POOL_L + fin + 0.11), Z(SLOT["level"] - 0.01))], "t1", 1.26, 0.55)
+    s.pl([(X(RV["u0"] - U0), Z(RV["top"])), (X(RV["u1"] - U0), Z(RV["top"])), (X(RV["u1"] - U0), Z(RV["bottom"])), (X(RV["u0"] - U0), Z(RV["bottom"]))], "k w1 dash", True)
+    # tube 1 from the compartment, rising in the cascade wall to the distribution chamber
+    tube(s, [(X(-0.30), Z(RV["z_pipe"])), (X(-0.30), Z(SLOT["level"] - 0.01)), (X(-0.06), Z(SLOT["level"] - 0.01))], "t1", 1.26, 0.8)
+    s.circ(X(-0.30), Z(RV["z_pipe"]), 0.8, "k w1 fs")
     s.line((X(XMIN), Z(LV["tn"])), (X(-WALK - 0.03), Z(LV["tn"])), "k w2")
     s.line((X(POOL_L + 0.5), Z(LV["tn"])), (X(XMAX), Z(LV["tn"])), "k w2")
     for z, txt, xx, sd in [(LV["water"], f"{LV['water']:+.2f} eau", 4.0, "r"), (LV["coping"], f"{LV['coping']:+.2f}", 9.0, "r"),
                            (FLOOR_DEEP, f"{FLOOR_DEEP:+.2f}", 1.45, "r"), (pit_floor, f"{pit_floor:+.2f} puisard", -0.80, "r"),
-                           (FLOOR_SHALLOW, f"{FLOOR_SHALLOW:+.2f}", 8.2, "r"), (CASCADE["top"], f"{CASCADE['top']:+.2f} arase", POOL_L + 0.20, "l"),
-                           (SLOT["level"], f"{SLOT['level']:+.2f} lame", POOL_L - 0.35, "l"), (RV["top"], f"{RV['top']:+.2f} RV", -1.75, "r")]:
+                           (FLOOR_SHALLOW, f"{FLOOR_SHALLOW:+.2f}", 8.2, "r"), (CASCADE["top"], f"{CASCADE['top']:+.2f} arase", 0.30, "l"),
+                           (SLOT["level"], f"{SLOT['level']:+.2f} lame", 0.45, "l")]:
         s.level(X(xx), Z(z), txt, side=sd, section=True)
     s.dim((X(1.35), Z(LV["water"])), (X(1.35), Z(FLOOR_DEEP)), 0, f"{WATER_DEEP:.2f}")
     s.dim((X(sx1 + 0.08), Z(FLOOR_DEEP)), (X(sx1 + 0.08), Z(pit_floor)), 0, f"{PIT['depth']:.2f}", size=2.4)
-    chain = [RV["u"] - U0, wall_o, 0, sx1, POOL_L, POOL_L + CASCADE["thick"]]
+    chain = [-CASCADE["thick"], 0, sx1, POOL_L]
     zz = Z(zb_pit - 0.30) + 5
     for a_, b_ in zip(chain, chain[1:]):
         s.dim((X(a_), zz), (X(b_), zz), 0, f"{abs(b_ - a_):.2f}")
     s.t(X(pc["x"]), Z(pit_floor - 0.62), "PU", "t tiny2 b")
-    s.t(X(RV["u"] - U0), Z(RV["top"] + 0.22), "RV (au-delà)", "t tiny2 b red-t")
+    s.t(X(RV["u0"] - U0) + 1.5, Z(-0.45), "CT (au-delà)", "t tiny2 b red-t", "start")
     s.t(X(wall_o - 0.12) + 1.5, Z(-1.75), "T0 (au-delà)", "t tiny2", "start")
-    s.t(X(POOL_L + 0.20), Z(CASCADE["top"] + 0.32), "CAS", "t tiny2 b red-t")
-    s.t(X(POOL_L + 0.20) - 2.5, Z(-0.95) + 1, "tube 1 (au-delà)", "t tiny2", "end")
+    s.t(X(-0.20), Z(CASCADE["top"] + 0.32), "CAS", "t tiny2 b red-t")
+    s.t(X(-0.30) + 2.0, Z(-0.70), "tube 1", "t tiny2", "start")
     s.t(X(POOL_L / 2), 22, f"COUPE A-A  (longitudinale à {SEC_A_Y:.2f} du bord SO, vue vers la villa)  1/50", "t ct", "middle")
-    s.t(X(0.25), zz + 7, "GRAND FOND - PUISARD (côté NO)", "t tiny2 b", "middle")
-    s.t(X(POOL_L - 1.25), zz + 7, "PETIT BAIN - CASCADE (côté allée)", "t tiny2 b", "middle")
+    s.t(X(0.25), zz + 7, "GRAND FOND - PUISARD ET CASCADE (côté NO)", "t tiny2 b", "middle")
+    s.t(X(POOL_L - 1.25), zz + 7, "PETIT BAIN - ESCALIER (côté allée)", "t tiny2 b", "middle")
     # ---------------- B-B : across the pool at the pump axis, looking NW, v to the right
     VMIN = POOL["v0"] - 2.40
     Xb = lambda v: 24 + (v - VMIN) * k
@@ -1158,7 +1170,12 @@ def vc03():
     s.circ(Yb(CABLE_Y), Zb(STUB_Z), 0.6, "k w1 fs")
     for vv in (pv0 - WALL - fin - 0.30, pv1 + WALL + fin + 0.30):
         s.circ(Xb(vv), Zb(FLOOR_DEEP - fin - SLAB + 0.05), 0.9, "pipe-d w2")
-    s.add(f'<circle cx="{Xb(NE_A2):.2f}" cy="{Zb(RV["z_pipe"]):.2f}" r="1.26" style="fill:#ffffff;stroke:{TUBE["t1"][0]};stroke-width:.6"/>')
+    s.rect(Xb(CASC_V[0]), Zb(CASCADE["top"]), (CASC_V[1] - CASC_V[0]) * k, (CASCADE["top"] - LV["coping"]) * k, "red w2 fs")
+    s.rect(Xb(CASC_MID - SLOT["width"] / 2), Zb(SLOT["level"]), SLOT["width"] * k, (SLOT["level"] - LV["water"]) * k, "pipe-s w1 fw")
+    s.line((Xb(CASC_MID - SLOT["width"] / 2), Zb(SLOT["level"])), (Xb(CASC_MID + SLOT["width"] / 2), Zb(SLOT["level"])), "k w4")
+    s.rect(Xb(RV["v0"]), Zb(RV["top"]), (RV["v1"] - RV["v0"]) * k, (RV["top"] - RV["bottom"]) * k, "k w1 dash")
+    s.t(Xb(CASC_MID), Zb(CASCADE["top"] + 0.12), "cascade (au-delà)", "t tiny2 b red-t", "middle")
+    s.t(Xb(RV["v"]), Zb(CASCADE["top"] + 0.12), "CT", "t tiny2 b red-t", "middle")
     s.line((Xb(pv1 + 0.5), Zb(LV["tn"])), (Xb(vmax), Zb(LV["tn"])), "k w2")
     for z, txt, vv, sd in [(LV["water"], f"{LV['water']:+.2f}", pv0 + 0.6, "r"), (FLOOR_DEEP, f"{FLOOR_DEEP:+.2f}", pv0 + 0.55, "r"),
                            (pit_floor, f"{pit_floor:+.2f}", sy1 + 0.1, "r"), (LV["deck_low"], f"{LV['deck_low']:+.2f} plage", VMIN + 0.4, "r"),
@@ -1170,7 +1187,6 @@ def vc03():
         s.dim((Xb(a_), zz), (Xb(b_), zz), 0, f"{b_ - a_:.2f}")
     s.dim((Yb(pc["y0"]), Zb(pc["axis"]) - 6), (Yb(pc["y1"]), Zb(pc["axis"]) - 6), 0, f"pompe {pc['L']:.2f}", size=2.4)
     s.t(Xb(pv0 + 2.5), Zb(-1.55), "pompe 24 V couchée sous la cage", "t tiny2", "middle")
-    s.t(Xb(pv1 + 0.95), Zb(-1.62), "tube 1", "t tiny2", "middle")
     s.t(Xb((VMIN + vmax) / 2), 138, "COUPE B-B  (dans l'axe de la pompe, vue vers le voile NO)  1/50", "t ct", "middle")
     # ---- hatch legend + key plan (right of B-B)
     lg = [("k w2 fcc", "Béton armé B25 + hydrofuge"), ("k w1 fst", "Hérisson 40/80"), ("k w1 fgr", "Gravier drainant 15/25"),
@@ -1184,13 +1200,13 @@ def vc03():
     s.t(222, 186, "PLAN DE REPÉRAGE  1/250", "t cl", "start")
     s.pl([KP(*p) for p in rect_uv(POOL["u0"], POOL["v0"], POOL["u1"], POOL["v1"])], "red w2 fw", True)
     s.pl([KP(*p) for p in rect_uv(U0 + PIT["x0"], V0 + PIT["y0"], U0 + PIT["x1"], V0 + PIT["y1"])], "k w2 fs", True)
-    s.pl([KP(*p) for p in rect_uv(POOL["u1"], CASC_V[0], CASC_BACK, CASC_V[1])], "red w2 fcc", True)
+    s.pl([KP(*p) for p in rect_uv(CASC_BACK, CASC_V[0], U0, CASC_V[1])], "red w2 fcc", True)
     x_, y_ = KP(RV["u"], RV["v"])
     s.rect(x_ - 0.8, y_ - 0.8, 1.6, 1.6, "red w1 fs")
     x_, y_ = KP(AL["u"], AL["v"])
     s.rect(x_ - 0.8, y_ - 0.8, 1.6, 1.6, "k w1 fk")
     s.t(x_, y_ + 4.2, "AL", "t tiny")
-    for (a_, b_, nm) in (((RV["u"] - 0.6, V0 + SEC_A_Y), (CASC_BACK + 0.6, V0 + SEC_A_Y), "A"), ((U0 + SEC_B_X, V0 - 0.6), (U0 + SEC_B_X, POOL["v1"] + 0.6), "B")):
+    for (a_, b_, nm) in (((RV["u0"] - 0.6, V0 + SEC_A_Y), (POOL["u1"] + 0.6, V0 + SEC_A_Y), "A"), ((U0 + SEC_B_X, V0 - 0.6), (U0 + SEC_B_X, POOL["v1"] + 0.6), "B")):
         pa, pb = KP(*a_), KP(*b_)
         s.line(pa, pb, "k w1 axis")
         for pp in (pa, pb):
@@ -1207,8 +1223,8 @@ def vc03():
     notes = ["Le bassin de l'indice E est conservé : radier, voiles, chaînage, profil du fond.",
              f"Seul ajout sous le radier : le caisson du puisard {pl_:.2f} × {pw_:.2f} × {pd_:.2f}, coulé avec le radier.",
              "Ouverture du radier bordée de chevêtres HA12 (repère 16) ; cage posée au ras du fond.",
-             "Membrane du bassin continue dans le puisard ; une seule sortie (T0) et un fourreau",
-             "de câble traversent le voile NO, par fourreaux à collerette posés avant coulage.",
+             "Membrane du bassin continue dans le puisard ; la sortie T0 et le fourreau du câble traversent",
+             "le voile NO sous la cascade, par fourreaux à collerette posés avant coulage.",
              f"Béton du caisson : {RC['c_pit']:.2f} m³ ; surface étanchée du puisard : {RC['pit_surf']:.2f} m².",
              "Prédimensionnement BAEL 91 mod. 99 à faire vérifier et viser par un BET agréé (RPS 2000)."]
     s.t(24, 242, "NOTES", "t cl", "start")
@@ -1218,7 +1234,7 @@ def vc03():
 
 
 # ==========================================================================
-# VC-06  Tracés 1/200, coupe de la cascade 1/20, regard RV 1/10, positions des vannes, pertes de charge
+# VC-06  Tracés 1/200, coupe cascade - puisard 1/25, compartiment CT 1/20, positions des vannes, pertes de charge
 # ==========================================================================
 
 def vc06():
@@ -1245,111 +1261,134 @@ def vc06():
     draw_rv_plan(s, P, "red w2 fs")
     draw_al_plan(s, P)
     s.add("</g>")
-    for t_, (u, v), a in (("puisard", (POOL["u0"] + 0.30, POOL["v0"] + 3.4), "start"), ("RV", (RV["u"] - 0.4, RV["v"] - 0.5), "start"), ("AL", (AL["u"] - 0.5, AL["v"] + 0.4), "start"),
-                          ("cascade", (CASC_BACK + 0.3, CASC_V[1] + 0.9), "end"), ("TGBT villa", (COFFRET["u"], COFFRET["v"] - 0.5), "middle"),
-                          ("tube 1", ((POOL["u0"] + POOL["u1"]) / 2, POOL["v1"] + 1.5), "middle"), ("tube 2", (ROUTES["T2"][1][0] + 0.4, 27.5), "end"),
+    for t_, (u, v), a in (("puisard", (POOL["u0"] + 0.60, POOL["v0"] + 3.9), "start"), ("CT", (RV["u0"] - 0.3, RV["v0"] - 0.4), "start"), ("AL", (AL["u"] - 0.5, AL["v"] + 0.4), "start"),
+                          ("cascade", (CASC_BACK - 0.3, CASC_MID + 0.3), "start"), ("TGBT villa", (COFFRET["u"], COFFRET["v"] - 0.5), "middle"),
+                          ("tube 2", (ROUTES["T2"][2][0] + 0.4, 27.5), "end"),
                           ("puits perdu", (SOAKAWAY["u"], SOAKAWAY["v"] - 1.3), "middle")):
         x_, y_ = P(u, v)
         s.t(x_, y_, t_, "t tiny2 b", a)
     s.t(70, 20, "TRACÉS  1/200", "t cl", "middle")
-    # ---- cascade C-C 1/20 : tube 1 rises in the wall to the distribution chamber
-    K = 50
-    FX = lambda u: 132 + (u - (POOL["u1"] - 0.30)) * K
-    FZ = lambda z: 30 + (0.02 - z) * K
-    core0, core1 = POOL["u1"] + FINISH, POOL["u1"] + FINISH + WALL
-    zb_slab = FLOOR_SHALLOW - FINISH - SLAB
-    s.add('<defs><clipPath id="c6c"><rect x="126" y="26" width="86" height="94"/></clipPath></defs><g clip-path="url(#c6c)">')
-    s.rect(FX(core1), FZ(LV["tn"]), 0.80 * K, (LV["tn"] + 1.95) * K, "k w1 fea")
-    s.rect(FX(core1), FZ(LV["beam_top"]), 0.45 * K, (LV["beam_top"] - zb_slab) * K, "k w1 fgr")
-    s.rect(FX(POOL["u1"] - 0.30), FZ(FLOOR_SHALLOW - FINISH), (core1 - POOL["u1"] + 0.30) * K, SLAB * K, "k w3 fcc")
-    s.rect(FX(POOL["u1"] - 0.30), FZ(zb_slab), (core1 + 0.45 - POOL["u1"] + 0.30) * K, BLIND * K, "k w1 fs")
-    s.rect(FX(core0), FZ(CASCADE["top"] - 0.05), WALL * K, (CASCADE["top"] - 0.05 - (FLOOR_SHALLOW - FINISH)) * K, "k w3 fcc")
-    s.rect(FX(core1), FZ(CASCADE["top"] - 0.05), (CASC_BACK - core1) * K, (CASCADE["top"] - 0.05 - LV["beam_top"]) * K, "k w2 fea2")
-    s.rect(FX(POOL["u1"] - 0.03), FZ(CASCADE["top"]), (CASCADE["thick"] + 0.06) * K, 0.05 * K, "k w2 fs")
-    s.rect(FX(POOL["u1"]), FZ(LV["coping"] + 0.05), FINISH * K, (LV["coping"] + 0.05 - FLOOR_SHALLOW) * K, "k w1 fs")
-    s.line((FX(POOL["u1"]), FZ(CASCADE["top"] - 0.05)), (FX(POOL["u1"]), FZ(FLOOR_SHALLOW)), "memb")
-    s.line((FX(POOL["u1"] - 0.30), FZ(FLOOR_SHALLOW)), (FX(POOL["u1"]), FZ(FLOOR_SHALLOW)), "memb")
-    s.pl([(FX(POOL["u1"] - 0.30), FZ(LV["water"])), (FX(POOL["u1"]), FZ(LV["water"])), (FX(POOL["u1"]), FZ(FLOOR_SHALLOW)), (FX(POOL["u1"] - 0.30), FZ(FLOOR_SHALLOW))], "k w1 fw", True)
+    # ---- section C-C 1/25 through the cascade, the pit and the pump (broken between the cascade and the pit)
+    K = 40
+    ZB1, ZB2 = -1.12, -2.42                       # the water depth between these two levels is not drawn
+    zmap = lambda z: z if z >= ZB1 else (z + (ZB1 - ZB2) - 0.05 if z <= ZB2 else ZB1 - 0.025)
+    FX = lambda u: 134 + (U0 + 0.85 - u) * K      # pool on the left, the cascade wall and the garden on the right
+    FZ = lambda z: 30 + (0.04 - zmap(z)) * K
+    core0, core1 = U0 - FINISH, WALL_OUT          # pool wall raised as the core of the cascade
+    pf, ps = PIT["floor"], PIT["floor"] - FINISH - 0.20
+    zb_deep = FLOOR_DEEP - FINISH - SLAB
+    s.add('<defs><clipPath id="c6c"><rect x="126" y="26" width="88" height="96"/></clipPath></defs><g clip-path="url(#c6c)">')
+    s.pl([(FX(U0 + 0.85), FZ(LV["tn"])), (FX(U0 - 1.30), FZ(LV["tn"])), (FX(U0 - 1.30), FZ(-3.80)), (FX(U0 + 0.85), FZ(-3.80))], "k w1 fea", True)
+    s.pl([(FX(core1), FZ(LV["tn"])), (FX(core1 - 0.45), FZ(LV["tn"])), (FX(core1 - 0.45), FZ(-3.80)), (FX(core1), FZ(-3.80))], "k w1 fgr", True)
+    s.pl([(FX(U0 + 0.85), FZ(zb_deep)), (FX(U0 - 0.23), FZ(zb_deep)), (FX(U0 - 0.23), FZ(ps - 0.28)), (FX(U0 + 0.85), FZ(ps - 0.28))], "k w1 fst", True)
+    s.pl([(FX(U0 + 0.85), FZ(FLOOR_DEEP - FINISH)), (FX(U0 + PIT["x1"] + 0.23), FZ(FLOOR_DEEP - FINISH)), (FX(U0 + PIT["x1"] + 0.23), FZ(ps)), (FX(U0 - 0.23), FZ(ps)),
+          (FX(U0 - 0.23), FZ(zb_deep)), (FX(U0 + 0.85), FZ(zb_deep))], "k w3 fcc", True)
+    s.pl([(FX(core0), FZ(CASCADE["top"] - 0.05)), (FX(core1), FZ(CASCADE["top"] - 0.05)), (FX(core1), FZ(zb_deep)), (FX(core0), FZ(zb_deep))], "k w3 fcc", True)
+    s.pl([(FX(core1), FZ(CASCADE["top"] - 0.05)), (FX(CASC_BACK), FZ(CASCADE["top"] - 0.05)), (FX(CASC_BACK), FZ(LV["beam_top"])), (FX(core1), FZ(LV["beam_top"]))], "k w2 fea2", True)
+    s.pl([(FX(U0 + 0.03), FZ(CASCADE["top"])), (FX(CASC_BACK - 0.03), FZ(CASCADE["top"])), (FX(CASC_BACK - 0.03), FZ(CASCADE["top"] - 0.05)), (FX(U0 + 0.03), FZ(CASCADE["top"] - 0.05))], "k w2 fs", True)
+    s.pl([(FX(U0 + 0.85), FZ(LV["water"])), (FX(U0), FZ(LV["water"])), (FX(U0), FZ(FLOOR_DEEP)), (FX(U0 + 0.85), FZ(FLOOR_DEEP))], "k w1 fw", True)
+    s.pl([(FX(U0 + PIT["x0"]), FZ(FLOOR_DEEP)), (FX(U0 + PIT["x1"]), FZ(FLOOR_DEEP)), (FX(U0 + PIT["x1"]), FZ(pf)), (FX(U0 + PIT["x0"]), FZ(pf))], "k w1 fw", True)
+    s.pl([(FX(U0), FZ(CASCADE["top"] - 0.05)), (FX(U0), FZ(pf)), (FX(U0 + PIT["x1"]), FZ(pf)), (FX(U0 + PIT["x1"]), FZ(FLOOR_DEEP)), (FX(U0 + 0.85), FZ(FLOOR_DEEP))], "memb")
+    s.line((FX(U0 + PIT["x0"]), FZ(FLOOR_DEEP)), (FX(U0 + PIT["x1"] + 0.03), FZ(FLOOR_DEEP)), "k w4")
+    for i in range(8):
+        s.circ(FX(U0 + 0.03 + i * 0.06), FZ(FLOOR_DEEP) - 0.6, 0.35, "k w1 fs")
+    pc = PUMP_C
+    s.add(f'<circle cx="{FX(U0 + pc["x"]):.2f}" cy="{FZ(pc["axis"]):.2f}" r="{pc["sleeve_D"] / 2 * K:.2f}" style="fill:#7cc3dc;fill-opacity:.2;stroke:#1683a8;stroke-width:.3;stroke-dasharray:1 .6"/>')
+    s.add(f'<circle cx="{FX(U0 + pc["x"]):.2f}" cy="{FZ(pc["axis"]):.2f}" r="{pc["D"] / 2 * K:.2f}" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.3"/>')
+    s.rect(FX(U0 + pc["x"] + 0.09), FZ(pf + pc["cradle"]), 0.18 * K, pc["cradle"] * K, "k w1 fk")
     bz0, bz1 = SLOT["level"] - 0.08, SLOT["level"] + 0.07
-    s.pl([(FX(core0), FZ(bz1)), (FX(core0 + 0.11), FZ(bz1)), (FX(core0 + 0.11), FZ(bz0)), (FX(core0), FZ(bz0))], "k w3 fs", True)
-    s.pl([(FX(core0 + 0.11), FZ(bz1 + 0.01)), (FX(core0 + 0.11), FZ(bz1)), (FX(POOL["u1"] - 0.08), FZ(SLOT["level"] + 0.003)), (FX(POOL["u1"] - 0.08), FZ(SLOT["level"] - 0.003))], "k w2 fs")
-    s.pl([(FX(core0 + 0.11), FZ(bz0)), (FX(POOL["u1"] - 0.08), FZ(SLOT["level"] - 0.010))], "k w2")
-    s.add(f'<path d="M{FX(POOL["u1"] - 0.08):.2f} {FZ(SLOT["level"]):.2f} q {-0.10 * K:.2f} {0.03 * K:.2f} {-0.13 * K:.2f} {(SLOT["level"] - LV["water"]) * K:.2f}" class="pipe-s w4"/>')
-    ru = CASC_BACK - 0.08
-    tube(s, [(FX(ru), FZ(RV["z_pipe"])), (FX(ru), FZ(SLOT["level"] - 0.01)), (FX(core0 + 0.11), FZ(SLOT["level"] - 0.01))], "t1", 0.063 * K)
+    s.pl([(FX(core0), FZ(bz1)), (FX(core0 - 0.11), FZ(bz1)), (FX(core0 - 0.11), FZ(bz0)), (FX(core0), FZ(bz0))], "k w3 fs", True)
+    s.pl([(FX(core0), FZ(bz1)), (FX(U0 + 0.08), FZ(SLOT["level"] + 0.003)), (FX(U0 + 0.08), FZ(SLOT["level"] - 0.003)), (FX(core0), FZ(bz0))], "k w2 fs", True)
+    s.add(f'<path d="M{FX(U0 + 0.08):.2f} {FZ(SLOT["level"]):.2f} q {0.10 * K:.2f} {0.03 * K:.2f} {0.13 * K:.2f} {(SLOT["level"] - LV["water"]) * K:.2f}" class="pipe-s w4"/>')
+    ru = U0 - 0.30
+    tube(s, [(FX(ru), FZ(RV["z_pipe"])), (FX(ru), FZ(SLOT["level"] - 0.01)), (FX(core0 - 0.11), FZ(SLOT["level"] - 0.01))], "t1", 0.063 * K)
     s.circ(FX(ru), FZ(RV["z_pipe"]), 0.063 * K / 2 + 0.4, "k w2 fs")
-    s.rect(FX(core1 - 0.01), FZ(SLOT["level"] + 0.04), 0.02 * K, 0.10 * K, "k w2 fk")
-    s.rect(FX(core1 + 0.45), FZ(LV["tn"] + 0.05), 0.40 * K, 0.05 * K, "k w1 fgz")
     s.add("</g>")
-    for z, t_, x_, sd in [(CASCADE["top"], f"{CASCADE['top']:+.2f} arase", CASC_BACK + 0.04, "r"), (SLOT["level"], f"{SLOT['level']:+.2f} lame", POOL["u1"] - 0.27, "r"),
-                          (LV["water"], f"{LV['water']:+.2f} eau", POOL["u1"] - 0.27, "r"), (FLOOR_SHALLOW, f"{FLOOR_SHALLOW:+.2f} fond", POOL["u1"] - 0.27, "r"),
-                          (RV["z_pipe"], f"{RV['z_pipe']:+.2f} tube 1", CASC_BACK + 0.15, "r")]:
-        s.level(FX(x_), FZ(z), t_, side=sd, section=True)
-    for txt, (u, z), (qx, qy) in [("chambre de répartition inox + lame 600 × 6 mm", (core0 + 0.05, bz1 - 0.02), (128, 125)),
-                                  ("tube 1 Ø63 arrive de la tranchée et remonte dans le mur", (ru, -0.75), (128, 130.5))]:
-        s.line((FX(u), FZ(z)), (qx + 52, qy - 1.6), "k w1")
+    for yb in (FZ(ZB1 - 0.01) - 0.4, FZ(ZB2 + 0.01) + 0.4):
+        s.add(f'<path d="M126 {yb:.2f} l 30 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l 52 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>')
+    for z, t_, u_, sd in [(CASCADE["top"], f"{CASCADE['top']:+.2f} arase", CASC_BACK - 0.05, "r"), (SLOT["level"], f"{SLOT['level']:+.2f} lame", U0 + 0.55, "l"),
+                          (LV["water"], f"{LV['water']:+.2f} eau", U0 + 0.55, "l"), (FLOOR_DEEP, f"{FLOOR_DEEP:+.2f} fond", U0 + 0.80, "l"),
+                          (pf, f"{pf:+.2f} puisard", U0 - 0.30, "r")]:
+        s.level(FX(u_), FZ(z), t_, side=sd, section=True)
+    for i, (txt, (u, z), (dx, dy)) in enumerate([("chambre de répartition inox + lame 600 × 6 mm", (core0 - 0.05, bz1 - 0.02), (-5, -5)),
+                                                  ("tube 1 Ø63 : du compartiment CT, remonte dans le mur", (ru, -0.70), (6, 0)),
+                                                  ("cage inox au ras du fond", (U0 + 0.40, FLOOR_DEEP), (0, -5)),
+                                                  ("pompe 24 V couchée sous la cage (coupe)", (U0 + pc["x"], pc["axis"]), (-7, 4))]):
+        xx, yy = FX(u) + dx, FZ(z) + dy
+        s.line((FX(u), FZ(z)), (xx, yy), "k w1")
         s.circ(FX(u), FZ(z), 0.45, "k w1 fk")
-        s.t(qx, qy, txt, "t tiny2", "start", size=2.2)
-    s.t(169, 20, "COUPE C-C : CASCADE (sans filtre)  1/20", "t cl", "middle")
-    # ---- valve box RV 1/10 : tee, V1 on tube 1, V2 on tube 2
-    K2 = 100
-    RX = lambda d: 262 + d * K2
-    RZ = lambda z: 30 + (-0.66 - z) * K2
-    a = RV["a"] / 2
-    s.rect(RX(-0.44), RZ(LV["deck_edge"]), 0.88 * K2, (RV["depth"] + 0.12) * K2, "k w1 fea")
-    s.rect(RX(-a), RZ(RV["top"]), 2 * a * K2, RV["depth"] * K2, "k w1 fs")
-    s.rect(RX(-a - 0.06), RZ(RV["top"]), 0.06 * K2, (RV["depth"] + 0.06) * K2, "k w2 fcc")
-    s.rect(RX(a), RZ(RV["top"]), 0.06 * K2, (RV["depth"] + 0.06) * K2, "k w2 fcc")
-    s.rect(RX(-a), RZ(RV["bottom"]), 2 * a * K2, 0.06 * K2, "k w1 fgr")
-    s.rect(RX(-a - 0.06), RZ(RV["top"]) - 0.6, (2 * a + 0.12) * K2, 2.2, "red w2 fs")
-    zz, z1 = RV["z_pipe"], RV["z_t2"]
-    tube(s, [(RX(-0.44), RZ(zz)), (RX(-0.03), RZ(zz))], "t0", 6.3)
-    tube(s, [(RX(0.03), RZ(zz)), (RX(0.44), RZ(zz))], "t1", 6.3)
-    tube(s, [(RX(0.0), RZ(zz) + 3.2), (RX(0.0), RZ(z1)), (RX(0.44), RZ(z1))], "t2", 5.0)
-    s.rect(RX(-0.035), RZ(zz) - 3.6, 0.07 * K2, 7.2, "k w2 fs")
-    s.t(RX(0), RZ(zz) + 0.9, "té", "t tiny", "middle")
-    valve(s, RX(0.16), RZ(zz), r=3.0)
-    s.line((RX(0.16), RZ(zz)), (RX(0.16), RZ(zz) - 7), "k w3")
-    s.line((RX(0.16), RZ(zz) - 7), (RX(0.26), RZ(zz) - 7), "red w4")
-    valve(s, RX(0.20), RZ(z1), r=2.4)
-    s.line((RX(0.20), RZ(z1)), (RX(0.20), RZ(z1) - 5), "k w3")
-    s.line((RX(0.20), RZ(z1) - 5), (RX(0.29), RZ(z1) - 5), "red w4")
-    for t_, (xx, yy), a_ in (("T0 (pompe)", (RX(-0.42), RZ(zz) + 6.8), "start"), ("tube 1", (RX(0.43), RZ(zz) - 4.5), "end"),
-                             ("tube 2", (RX(0.43), RZ(z1) + 6.2), "end"), ("V1", (RX(0.145), RZ(zz) - 6.4), "end"), ("V2", (RX(0.30), RZ(z1) - 4.2), "start"),
-                             ("couvercle au ras du sol", (RX(0), RZ(RV["top"]) - 2.6), "middle")):
+        s.circ(xx, yy, 1.9, "k w2 fw")
+        s.t(xx, yy + 0.8, str(i + 1), "t tiny2 b", "middle", size=2.2)
+        s.circ(136, 126.5 + i * 4.2, 1.6, "k w1 fw")
+        s.t(136, 127.3 + i * 4.2, str(i + 1), "t tiny b", "middle", size=1.9)
+        s.t(139, 127.4 + i * 4.2, txt, "t tiny2", "start", size=2.2)
+    s.t(170, 20, "COUPE C-C : CASCADE, PUISARD ET POMPE  1/25", "t cl", "middle")
+    # ---- technical compartment CT 1/20 : elevation with the door open (looking SE)
+    K2 = 50
+    RX = lambda d: 262 + d * K2                   # d: across the compartment (NE to the right)
+    RZ = lambda z: 34 + (-0.05 - z) * K2
+    a, w = RV["a"] / 2, RV["wall"]
+    s.rect(RX(-a - w - 0.25), RZ(LV["tn"]), (2 * (a + w) + 0.25) * K2, (LV["tn"] - RV["bottom"] + 0.15) * K2, "k w1 fea")
+    s.rect(RX(a + w), RZ(CASCADE["top"]), 0.22 * K2, (CASCADE["top"] - RV["bottom"] - 0.08) * K2, "red w2 fcc")
+    s.rect(RX(-a - w), RZ(RV["top"]), (2 * (a + w)) * K2, (RV["top"] - RV["bottom"] + 0.08) * K2, "k w3 fcc")
+    s.rect(RX(-a), RZ(RV["top"] - 0.08), 2 * a * K2, (RV["top"] - 0.08 - RV["bottom"]) * K2, "k w1 fs")
+    s.rect(RX(-a), RZ(RV["bottom"] + 0.06), 2 * a * K2, 0.06 * K2, "k w1 fgr")
+    s.rect(RX(-a - w - 0.02), RZ(RV["top"] + 0.05), (2 * (a + w) + 0.04) * K2, 0.05 * K2, "k w2 fs")
+    s.line((RX(-a - w - 0.25), RZ(LV["tn"])), (RX(-a - w), RZ(LV["tn"])), "k w2")
+    zz, z2 = RV["z_pipe"], RV["z_t2"]
+    tube(s, [(RX(-0.05), RZ(RV["bottom"])), (RX(-0.05), RZ(zz))], "t0", 3.15)
+    tube(s, [(RX(-0.05), RZ(zz)), (RX(a + w + 0.10), RZ(zz))], "t1", 3.15)
+    tube(s, [(RX(-0.05), RZ(zz)), (RX(-0.05), RZ(z2)), (RX(-a - w - 0.20), RZ(z2))], "t2", 2.5)
+    s.rect(RX(-0.05) - 2.0, RZ(zz) - 2.0, 4.0, 4.0, "k w2 fs")
+    valve(s, RX(0.12), RZ(zz), r=2.0)
+    s.line((RX(0.12), RZ(zz) - 2), (RX(0.12), RZ(zz) - 5), "k w2")
+    s.line((RX(0.12), RZ(zz) - 5), (RX(0.18), RZ(zz) - 5), "red w4")
+    valve(s, RX(-0.24), RZ(z2), r=1.8)
+    s.line((RX(-0.24), RZ(z2) - 1.8), (RX(-0.24), RZ(z2) - 4.5), "k w2")
+    s.line((RX(-0.24), RZ(z2) - 4.5), (RX(-0.18), RZ(z2) - 4.5), "red w4")
+    s.add(f'<rect x="{RX(-0.13):.2f}" y="{RZ(-0.30):.2f}" width="{0.26 * K2:.2f}" height="{0.20 * K2:.2f}" rx=".8" style="fill:#f4f6f7;stroke:var(--ink);stroke-width:.35"/>')
+    s.add(f'<circle cx="{RX(-0.06):.2f}" cy="{RZ(-0.40):.2f}" r="1.0" style="fill:#2ecc71;stroke:var(--ink);stroke-width:.2"/>')
+    s.add(f'<rect x="{RX(0.03):.2f}" y="{RZ(-0.36):.2f}" width="2.4" height="3.2" rx=".4" style="fill:#d63031;stroke:var(--ink);stroke-width:.2"/>')
+    s.pl([(RX(0.20), RZ(RV["bottom"])), (RX(0.20), RZ(-0.42)), (RX(0.13), RZ(-0.42))], "selv w3")
+    s.pl([(RX(-0.13), RZ(-0.42)), (RX(-a - w - 0.20), RZ(-0.42))], "selv w3")
+    for t_, (xx, yy), a_ in (("T0", (RX(-0.05) - 2.6, RZ(-1.22)), "end"), ("tube 1 → cascade", (RX(a + w + 0.10), RZ(zz) + 5.6), "end"),
+                             ("tube 2 → jardin", (RX(-a - w - 0.20), RZ(z2) + 5.0), "start"), ("V1", (RX(0.12) + 3.0, RZ(zz) - 4.0), "start"),
+                             ("V2", (RX(-0.24) - 2.6, RZ(z2) - 3.6), "end"), ("commande 24 V", (RX(0), RZ(-0.30) - 1.2), "middle"),
+                             ("câble → AL", (RX(-a - w - 0.20), RZ(-0.42) - 1.4), "start")):
         s.t(xx, yy, t_, "t tiny2 b", a_)
-    s.level(RX(-0.40), RZ(RV["top"]), f"{RV['top']:+.2f}", side="l", section=True)
-    s.dim((RX(-a), RZ(RV["bottom"]) + 9), (RX(a), RZ(RV["bottom"]) + 9), 0, f"{RV['a']:.2f}", size=2.4)
-    s.dim((RX(-a - 0.10), RZ(RV["top"])), (RX(-a - 0.10), RZ(RV["bottom"])), 0, f"{RV['depth']:.2f}", size=2.4)
-    s.t(262, 20, "REGARD DE VANNES RV  1/10", "t cl", "middle")
-    s.t(262, RZ(RV["bottom"]) + 15, "V1 → tube 1 → cascade  -  V2 → tube 2 → jardin", "t tiny2", "middle", size=2.3)
+    s.t(RX(a + w + 0.11) + 0.9, RZ(-0.70), "mur de cascade", "t tiny2 b red-t", "middle", -90)
+    s.level(RX(a + w + 0.30), RZ(RV["top"] + 0.05), f"{RV['top'] + 0.05:+.2f}", side="r", section=True)
+    s.level(RX(-a - w - 0.22), RZ(LV["tn"]), f"{LV['tn']:+.2f} TN", side="l", section=True)
+    s.dim((RX(-a - w), RZ(RV["bottom"]) + 10), (RX(a + w), RZ(RV["bottom"]) + 10), 0, f"{2 * (a + w):.2f}", size=2.4)
+    s.t(262, 20, "COMPARTIMENT TECHNIQUE CT  1/20", "t cl", "middle")
+    s.t(262, RZ(RV["bottom"]) + 17, "porte pierre à clé sur la face NO - 24 V seulement", "t tiny2", "middle", size=2.3)
     # ---- valve positions
-    y0 = 134
+    y0 = 150
     pos = [("Cascade (usage normal)", "ouverte", "fermée", "marche (horloge)", "tube 1 → cascade → bassin", f"{C.Q_C:.0f} m³/h", f"{RC['tdh_1'][1]:.2f} mCE"),
            ("Jardin / vidange", "fermée", "ouverte, réglée", "marche", "tube 2 → verger, puits perdu", f"{C.Q_GARDEN:.0f} m³/h", f"{RC['tdh_2'][1]:.2f} → {RC['tdh_2_end'][1]:.2f} mCE"),
            ("Arrêt, entretien", "fermée", "fermée", "arrêt (AL coupé)", "-", "0", "-")]
     s.t(24, y0 - 4, "POSITIONS DES VANNES V1 ET V2", "t cl", "start")
     table(s, 24, y0, ("Usage", "V1 (tube 1)", "V2 (tube 2)", "Pompe", "L'eau va vers", "Débit", "HMT"), pos, (40, 22, 26, 28, 54, 18, 34), rh=4.6, size=2.3, align="llllllr")
     rows = [(n, f"{v:.2f}") for n, v in RC["tdh_1"][0]] + [("HMT tube 1 (cascade)", f"{RC['tdh_1'][1]:.2f}")]
-    s.t(24, 160, f"PERTES DE CHARGE - TUBE 1 À {C.Q_C:.0f} m³/h (mCE)", "t cl", "start")
-    table(s, 24, 162, ("Poste", "mCE"), rows, (118, 16), rh=4.2, size=2.2, align="lr")
+    s.t(24, 172, f"PERTES DE CHARGE - TUBE 1 À {C.Q_C:.0f} m³/h (mCE)", "t cl", "start")
+    table(s, 24, 174, ("Poste", "mCE"), rows, (118, 16), rh=4.2, size=2.2, align="lr")
     r1 = RC["tdh_2"][0][:-1]
     rows1 = [(n, f"{v:.2f}") for n, v in r1] + [(RC["tdh_2"][0][-1][0], f"{RC['tdh_2'][0][-1][1]:+.2f}"), ("HMT tube 2, bassin plein", f"{RC['tdh_2'][1]:.2f}"),
                                                 (RC["tdh_2_end"][0][-1][0].replace("Hauteur statique en fin de vidange : ", "Fin de vidange : "), f"{RC['tdh_2_end'][0][-1][1]:+.2f}"),
                                                 ("HMT tube 2, fin de vidange", f"{RC['tdh_2_end'][1]:.2f}")]
-    s.t(170, 160, f"PERTES DE CHARGE - TUBE 2 À {C.Q_GARDEN:.0f} m³/h (mCE)", "t cl", "start")
-    table(s, 170, 162, ("Poste", "mCE"), rows1, (126, 16), rh=4.2, size=2.2, align="lr")
+    s.t(170, 172, f"PERTES DE CHARGE - TUBE 2 À {C.Q_GARDEN:.0f} m³/h (mCE)", "t cl", "start")
+    table(s, 170, 174, ("Poste", "mCE"), rows1, (126, 16), rh=4.2, size=2.2, align="lr")
     notes = ["Sans filtre : la pompe brasse l'eau et la renvoie par la cascade, elle ne la nettoie pas. Les débris restent dans le bassin",
              "et l'eau se trouble plus vite : chlore et pH à surveiller, épuisette chaque jour, brosse sur la cage. Options possibles plus tard",
-             "sans toucher au bassin : filtre à cartouche sur le tube 1 dans le mur de cascade, ou robot sans fil à filtre intégré (VC-08).",
+             "sans toucher au bassin : filtre à cartouche sur le tube 1 près du compartiment CT, ou robot sans fil à filtre intégré (VC-08).",
              f"V2 reste fermée hors vidange : la sortie du puits perdu ({OUTLET['z']:+.2f}) est plus basse que l'eau ({LV['water']:+.2f}), le tube 2 se viderait",
              "seul par gravité. Vidange au verger seulement si chlore libre < 0.1 mg/L et pH 6.5 à 8.5 ; pas d'électrolyseur au sel.",
              f"Vidange complète par le tube 2 : {RC['drain_h']:.1f} h à {C.Q_GARDEN:.0f} m³/h, la pompe étant au point le plus bas ; de mai à octobre seulement (PL-05).",
              "La cascade aère l'eau : le pH monte et l'évaporation augmente. Lame inox reliée à la liaison équipotentielle (VC-07)."]
-    s.t(24, 218, "NOTES", "t cl", "start")
+    s.t(24, 228, "NOTES", "t cl", "start")
     for i, n in enumerate(notes):
-        s.t(24, 224 + i * 4.5, n, "t tiny2", "start", size=2.35)
-    return _frame(s, "VC-06", "VC-06 Tubes, regard, cascade")
+        s.t(24, 234 + i * 4.5, n, "t tiny2", "start", size=2.35)
+    return _frame(s, "VC-06", "VC-06 Tubes, cascade, compartiment")
 
 
 # ==========================================================================
@@ -1382,7 +1421,7 @@ def vc07():
     lel = (AL["u"] - 0.70, AL["v"] + 0.70)
     sw_, ne_ = POOL["v0"] - 0.25, POOL["v1"] + 0.25
     s.pl([P(*lel), P(WALL_OUT - 0.30, lel[1]), P(WALL_OUT - 0.30, sw_), P(U0 + FITTINGS["ladder"][0][0], sw_), P(U0 + FITTINGS["ladder"][0][0], POOL["v0"])], "pe")
-    s.pl([P(WALL_OUT - 0.30, lel[1]), P(WALL_OUT - 0.30, ne_), P(POOL["u1"] + 0.25, ne_), P(POOL["u1"] + 0.25, CASC_MID)], "pe")
+    s.pl([P(WALL_OUT - 0.30, CASC_MID + 0.30), P(U0 - 0.05, CASC_MID + 0.30)], "pe")
     s.pl([P(WALL_OUT - 0.30, V0 + 2.5), P(U0 + PIT["x1"], V0 + 2.5)], "pe")
     x_, y_ = P(*lel)
     s.circ(x_, y_, 1.4, "k w2 fs")
@@ -1399,11 +1438,11 @@ def vc07():
     lab(11.55, 20.75, f"VOLUME 0 - bassin : pompe {C.U_DC:.0f} V CC et projecteurs 12 V (TBTS)", "t tiny2 b red-t")
     lab(11.55, POOL["v1"] + 1.15, "VOLUME 1 (2.00 m)", "t tiny2 b")
     lab(11.55, POOL["v1"] + 2.85, "VOLUME 2 (de 2.00 à 3.50 m)", "t tiny2 b")
-    lab(AL["u"], AL["v"] - 0.55, "boîtier AL - hors volumes", "t tiny2 b red-t")
-    lab(AL["u"], AL["v"] - 0.95, f"poteau à {U0 - AL['u']:.2f} m du bassin", "t tiny2 red-t")
+    lab(AL["u"] + 0.30, AL["v"] + 0.55, "boîtier AL - hors volumes", "t tiny2 b red-t", "end")
+    lab(AL["u"] + 0.30, AL["v"] + 0.95, f"poteau à {U0 - AL['u']:.2f} m du bassin", "t tiny2 red-t", "end")
     lab(COFFRET["u"] + 0.15, COFFRET["v"] + 1.2, "TGBT villa : départ 16 A", "t tiny2 b", "start")
     lab(3.45, 16.0, "3G2.5 230 V", "t tiny2", "start")
-    lab(4.6, AL["v"] + 0.40, f"24 V CC - 2 × {PUMP_C['cable_s']:g} mm²", "t tiny2", "middle")
+    lab(4.4, RV["v"] + 0.60, f"24 V CC - 2 × {PUMP_C['cable_s']:g} mm²", "t tiny2", "middle")
     lab(9.6, V0 - 0.70, "12 V projecteurs", "t tiny2", "middle")
     lab(lel[0] - 0.25, lel[1] + 0.45, "LEL + piquet", "t tiny2 b", "start")
     lab(U0 + 0.25, V0 + 3.9, "puisard", "t tiny2 b", "start")
@@ -1470,7 +1509,7 @@ def vc07():
           ("Pompe", f"{C.U_DC:.0f} V CC par une alimentation de sécurité (NF EN 61558-2-6) : TBTS, seule tension admise dans l'eau."),
           ("Câble pompe", f"câble plat 2 × {PUMP_C['cable_s']:g} mm² d'un seul tenant jusqu'à AL, sans boîte de jonction, sous fourreau."),
           ("Projecteurs", "12 V par transformateur de sécurité dans AL ; bornes de jardin à < 3.50 m en 12 V."),
-          ("Isolement", "I0 cadenassable : couper AL avant toute intervention dans le puisard."),
+          ("Compartiment CT", "volume 1 : 24 V seulement (commande, voyant), porte à clé ; I0 cadenassé dans AL avant d'intervenir."),
           ("Liaisons", "LEL : ferraillages, cadre et cage inox, lame de la cascade, échelle, piquet de terre."),
           ("Pompe 220 V", "votre pompe 1 HP 220 V ne va jamais dans le bassin : elle reste au puits du terrain.")]
     s.t(214, 177, "MESURES RETENUES", "t cl", "start")
@@ -1511,7 +1550,7 @@ def vc08():
         ("P", "Pompe de forage 24 V CC", "1", f"4\" Ø100 × {pc['L']:.2f} m, {C.Q_C:.0f} m³/h à {pc['head']} mCE et {C.Q_GARDEN:.0f} m³/h à {pc['head_2']} mCE, inox", "Puisard, sous la cage", "Cascade, vidange", amt("4.02"), "Contrôle annuel, crépine rincée"),
         ("CG", "Cage inox 316L", "1", f"{CAGE['L'] * 1000:.0f} × {CAGE['W'] * 1000:.0f}, trous Ø8 au pas de 12, 2 panneaux, vis inviolables", "Grand fond, au ras du fond", "Protection, passage de l'eau", amt("4.01"), "Brosser la cage chaque semaine"),
         ("KP", "Kit de pose de la pompe", "1", "chemise Ø150, berceau, flexible 1-1/4\", raccord rapide, perche", "Puisard", "Refroidissement, dépose", amt("4.03"), "-"),
-        ("RV", "Regard de vannes", "1", f"{RV['a']:.2f} × {RV['a']:.2f} × {RV['depth']:.2f}, té Ø63, V1, V2, raccords union", f"NO, à {U0 - RV['u']:.2f} m du bassin", "Choix tube 1 / tube 2", amt("4.07"), "Manœuvrer V1 et V2 chaque mois"),
+        ("CT", "Compartiment technique", "1", f"{RV['a'] + 2 * RV['wall']:.2f} × {RV['a'] + 2 * RV['wall']:.2f}, porte à clé, té Ø63, V1, V2, raccords union", "Mur de cascade, côté villa", "Choix tube 1 / tube 2", amt("4.07"), "Manœuvrer V1 et V2 chaque mois"),
         ("CAS", "Mur de cascade + lame", "1", "1.80 × 0.40, lame 600 × 6 mm, chambre inox 316L", "Petit bain, côté allée", "Retour par le tube 1", amt("4.08"), "Détartrer la fente 2 fois par an"),
         ("T0, T1", "Canalisations PVC PN16 Ø63", f"{p['d63']:.0f} ml", "collées, essai 24 h", "Tranchée NE", "Refoulement", amt("4.05"), "-"),
         ("T2", "Tube 2 PEHD Ø50", f"{p['pehd']:.0f} ml", "PN10, sortie à grille dans le puits perdu", "Jardin NO", "Vidange vers le verger", amt("4.06"), "-"),
@@ -1570,7 +1609,7 @@ def vc08():
 # ==========================================================================
 
 def _pl01(s, P):
-    s.pl([P(*p) for p in rect_uv(POOL["u1"], CASC_V[0], CASC_BACK, CASC_V[1])], "red w2 fcc", True)
+    s.pl([P(*p) for p in rect_uv(CASC_BACK, CASC_V[0], U0, CASC_V[1])], "red w2 fcc", True)
     x_, y_ = P(RV["u"], RV["v"])
     s.rect(x_ - 0.6, y_ - 0.6, 1.2, 1.2, "red w2 fs")
     x_, y_ = P(AL["u"], AL["v"])
@@ -1585,10 +1624,9 @@ def _pl02(s, P):
 
 
 def _pl02_lab(s, P, lab):
-    lab(RV["u"] - 0.55, RV["v"] + 0.12, "Regard de vannes RV (VC-06)", "t lab red-t", 0, "end")
+    lab(RV["u0"] - 0.30, RV["v"] + 0.12, "Compartiment CT (VC-06)", "t lab red-t", 0, "end")
     lab(AL["u"] - 0.45, AL["v"] + 0.12, "Boîtier AL (VC-07)", "t lab red-t", 0, "end")
-    lab(CASC_BACK + 0.25, CASC_MID - 0.15, "Cascade", "t lab red-t", 0, "start")
-    lab(CASC_BACK + 0.25, CASC_MID + 0.25, "(VC-06)", "t lab red-t", 0, "start")
+    lab(CASC_BACK - 0.30, CASC_MID + 0.30, "Cascade (VC-06)", "t lab red-t", 0, "end")
 
 
 HOOKS = dict(pl01=_pl01, pl02=_pl02, pl02_lab=_pl02_lab)

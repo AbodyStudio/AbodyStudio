@@ -20,8 +20,8 @@ from model import LV, POOL, FINISH, WALL, SLAB, Q, FLOOR_DEEP, HA
 import variant_b as B
 from variant_b import hw, kloss, vel, area, PIPE, G, RHO, SLOT, CASCADE, NE_A2, SE_A2, CASC_BACK, COFFRET, plen, OPS
 
-VERSION = "2.3.0"
-INDICE = "I"
+VERSION = "2.4.0"
+INDICE = "J"
 SUBTITLE = "Variante C : pompe au puisard, deux tubes"
 Q_C = 9.0                # flow to the cascade (m3/h)
 Q_GARDEN = 6.0           # flow to the garden, V2 partly closed (m3/h)
@@ -53,22 +53,28 @@ B.PIPE[40] = PUMP_C["outlet_id"]
 
 U0, V0 = POOL["u0"], POOL["v0"]
 WALL_OUT = U0 - FINISH - WALL
-RV = dict(u=U0 - 1.10, v=V0 + OUT_STUB_Y, a=0.40, depth=0.55)    # small valve box (tee + V1 + V2), lid flush with the ground
-RV["top"] = LV["deck_edge"]
-RV["bottom"] = RV["top"] - RV["depth"]
-RV["z_pipe"] = RV["top"] - 0.34          # T0, tee and tube 1 ; tube 2 leaves 0.12 lower
-RV["z_t2"] = RV["z_pipe"] - 0.12
+# cascade on the NW wall (deep end, orchard side), right above the pump pit; owner's sketch of 11/12/2026
+CASC = dict(y0=1.75, y1=3.55, top=B.CASCADE["top"], thick=0.40)
+CASC_BACK_C = U0 - CASC["thick"]          # back face of the cascade wall (u)
+CASC_MID_V = V0 + (CASC["y0"] + CASC["y1"]) / 2
+# technical compartment CT at the SW end of the cascade wall: tee, V1, V2 and the 24 V control box (key-locked door)
+# (kept under the name RV in the code: u, v = centre, a = inner size, wall = thickness)
+RV = dict(u=WALL_OUT - 0.35, v=V0 + 1.40, a=0.50, wall=0.10, top=CASC["top"], bottom=-1.35)
+RV["depth"] = RV["top"] - RV["bottom"]
+RV["z_pipe"] = -0.95                     # T0, tee and tube 1 ; tube 2 leaves 0.15 lower
+RV["z_t2"] = RV["z_pipe"] - 0.15
+RV["u0"], RV["u1"] = RV["u"] - RV["a"] / 2 - RV["wall"], RV["u"] + RV["a"] / 2 + RV["wall"]
+RV["v0"], RV["v1"] = RV["v"] - RV["a"] / 2 - RV["wall"], RV["v"] + RV["a"] / 2 + RV["wall"]
 AL = dict(u=U0 - 3.60, v=V0 + 2.75, top=0.40, w=0.30, h=0.40)    # the only electrical box, on a post outside volume 2
 OUTLET = dict(u=M.SOAKAWAY["u"] + M.SOAKAWAY["r"], v=M.SOAKAWAY["v"], z=-1.20)   # tube 2 ends in the soakaway (orchard)
 T2_U = 3.40                             # tube 2 runs along the orchard edge
 
 ROUTES = dict(
-    T0=[(WALL_OUT - 0.10, V0 + OUT_STUB_Y), (RV["u"], V0 + OUT_STUB_Y)],
-    T1=[(RV["u"], RV["v"]), (RV["u"], NE_A2), (SE_A2, NE_A2), (SE_A2, V0 + (CASCADE["y0"] + CASCADE["y1"]) / 2),
-        (CASC_BACK - 0.08, V0 + (CASCADE["y0"] + CASCADE["y1"]) / 2)],
-    T2=[(RV["u"], RV["v"]), (T2_U, RV["v"]), (T2_U, OUTLET["v"]), (OUTLET["u"], OUTLET["v"])],
+    T0=[(WALL_OUT - 0.10, V0 + OUT_STUB_Y), (RV["u"], V0 + OUT_STUB_Y), (RV["u"], RV["v"])],
+    T1=[(RV["u"], RV["v"]), (RV["u"], RV["v1"]), (U0 - 0.30, RV["v1"]), (U0 - 0.30, CASC_MID_V)],
+    T2=[(RV["u"], RV["v"]), (RV["u0"], RV["v"]), (T2_U, RV["v"]), (T2_U, OUTLET["v"]), (OUTLET["u"], OUTLET["v"])],
     CABLE=[(COFFRET["u"], COFFRET["v"]), (COFFRET["u"], COFFRET["v"] + 0.50), (AL["u"], COFFRET["v"] + 0.50), (AL["u"], AL["v"])],
-    DC=[(AL["u"], AL["v"]), (WALL_OUT - 0.10, AL["v"]), (WALL_OUT - 0.10, V0 + CABLE_Y)],
+    DC=[(AL["u"], AL["v"]), (AL["u"], RV["v"] + 0.22), (RV["u0"], RV["v"] + 0.22), (WALL_OUT - 0.10, RV["v"] + 0.22), (WALL_OUT - 0.10, V0 + CABLE_Y)],
     LIGHT=[(AL["u"], AL["v"]), (AL["u"], V0 - 0.40), (U0 + M.FITTINGS["lights"][-1][0], V0 - 0.40)],
 )
 
@@ -79,7 +85,7 @@ def lengths():
         hose=0.80,
         t0=plen(ROUTES["T0"]) + rise_rv + 0.30,
         t1=plen(ROUTES["T1"]) + 0.30 + (SLOT["level"] - RV["z_pipe"]),
-        t2=plen(ROUTES["T2"]) + abs(OUTLET["z"] - RV["z_pipe"]) + 0.30,
+        t2=plen(ROUTES["T2"]) + abs(OUTLET["z"] - RV["z_t2"]) + 0.30,
         cable=plen(ROUTES["CABLE"]) + 2 * 0.60,
         conduit=plen(ROUTES["DC"]) + (-1.00 - STUB_Z) + 0.60,
         pump_cable=plen(ROUTES["DC"]) + (-1.00 - STUB_Z) + 0.60 + (AL["top"] + 1.00) + 1.00,
@@ -102,18 +108,18 @@ def tdh(mode="1", q=None, level=None):
     q = q or (Q_C if mode == "1" else Q_GARDEN)
     rows = [("Entrée : cage, chemise et crépine de la pompe", entry_loss(q)),
             (f"Sortie {PUMP_C['outlet']} + flexible ({L['hose']:.2f} m) + raccord rapide + coude", hw(q, 40, L["hose"]) + kloss(0.5 + 0.9, q, 40)),
-            (f"Tube T0 Ø63 ({L['t0']:.2f} m) + 3 coudes, puisard → regard RV", hw(q, 63, L["t0"]) + kloss(2.7, q, 63))]
+            (f"Tube T0 Ø63 ({L['t0']:.2f} m) + 3 coudes, puisard → compartiment CT", hw(q, 63, L["t0"]) + kloss(2.7, q, 63))]
     if mode == "1":
-        rows.append(("Té + vanne V1 du regard RV", kloss(1.5, q, 63)))
-        rows.append((f"Tube 1 Ø63 ({L['t1']:.2f} m) + 6 coudes, RV → cascade", hw(q, 63, L["t1"]) + kloss(5.4, q, 63)))
+        rows.append(("Té + vanne V1 du compartiment CT", kloss(1.5, q, 63)))
+        rows.append((f"Tube 1 Ø63 ({L['t1']:.2f} m) + 3 coudes, CT → chambre de la cascade", hw(q, 63, L["t1"]) + kloss(2.7, q, 63)))
         v_slot = q / 3600 / (SLOT["width"] * SLOT["gap"])
         rows.append(("Chambre de répartition + lame 600 × 6 mm", kloss(1.5, q, 63) + v_slot ** 2 / (2 * G)))
         rows.append((f"Hauteur statique : lame à {SLOT['level'] - LV['water']:.2f} m au-dessus de l'eau", SLOT["level"] - LV["water"]))
     else:
-        rows.append(("Té + vanne V2 du regard RV (V2 ouverte)", kloss(1.5, q, 50)))
-        rows.append((f"Tube 2 PEHD Ø50 ({L['t2']:.2f} m) + 4 coudes, RV → puits perdu", hw(q, 50, L["t2"]) + kloss(3.6, q, 50)))
+        rows.append(("Té + vanne V2 du compartiment CT (V2 ouverte)", kloss(1.5, q, 50)))
+        rows.append((f"Tube 2 PEHD Ø50 ({L['t2']:.2f} m) + 4 coudes, CT → puits perdu", hw(q, 50, L["t2"]) + kloss(3.6, q, 50)))
         if level == "end":
-            rows.append((f"Hauteur statique en fin de vidange : eau au fond du puisard ({PIT['floor']:+.2f}) → tube en RV ({RV['z_pipe']:+.2f})", RV["z_pipe"] - PIT["floor"]))
+            rows.append((f"Hauteur statique en fin de vidange : eau au fond du puisard ({PIT['floor']:+.2f}) → té du compartiment CT ({RV['z_pipe']:+.2f})", RV["z_pipe"] - PIT["floor"]))
         else:
             rows.append((f"Niveau : sortie au puits perdu ({OUTLET['z']:+.2f}) sous le plan d'eau ({LV['water']:+.2f})", OUTLET["z"] - LV["water"]))
     return rows, sum(v for _, v in rows)
@@ -158,14 +164,14 @@ def calc():
     r["caisson"] = (pl, pw, pd)
     r["c_pit"] = pl * pw * pd - CAGE["L"] * CAGE["W"] * PIT["depth"]
     r["pit_surf"] = CAGE["L"] * CAGE["W"] + 2 * (CAGE["L"] + CAGE["W"]) * PIT["depth"]
-    trench_len = plen(ROUTES["T1"]) + plen(ROUTES["T2"]) + plen(ROUTES["CABLE"]) + plen(ROUTES["DC"]) + plen(ROUTES["LIGHT"]) - 6.0
+    trench_len = plen(ROUTES["T2"]) + plen(ROUTES["CABLE"]) + plen(ROUTES["DC"]) + plen(ROUTES["LIGHT"]) - 3.0
     r["trench"] = 0.4 * 0.6 * trench_len + 1.0                   # T0/DC share the trench near the wall; + over-dig of the pit
     r["pipes"] = dict(d63=L["t0"] + L["t1"], pehd=L["t2"])
     r["rebar"] = [
         dict(pos=14, desc="Puisard - radier du caisson HA10 e=15, 2 nappes", d=10, n=2 * (int(pw / 0.15) + 1 + int(pl / 0.15) + 1), L=(pl + pw) / 2 + 0.30),
         dict(pos=15, desc="Puisard - voiles du caisson, U HA10 e=15", d=10, n=int(2 * (pl + pw) / 0.15), L=2 * pd + 0.40),
         dict(pos=16, desc="Puisard - chevêtres autour de l'ouverture du radier HA12", d=12, n=8, L=CAGE["L"] + 0.80),
-        dict(pos=17, desc="Mur de cascade - noyau HA10 e=20, 2 faces", d=10, n=2 * int((CASCADE["y1"] - CASCADE["y0"]) / 0.20) + 8, L=0.95),
+        dict(pos=17, desc="Mur de cascade (voile NO) - noyau HA10 e=20, 2 faces", d=10, n=2 * int((CASC["y1"] - CASC["y0"]) / 0.20) + 8, L=0.95),
     ]
     for b in r["rebar"]:
         b["kg"] = b["n"] * b["L"] * HA[b["d"]]
@@ -200,7 +206,7 @@ def dqe_c():
     for code, fr, en, items in lots:
         items = [(it[0], it[1], it[2], it[3], it[4], PRICE.get(it[0], it[5])) for it in items]
         if code == "1":
-            items = [it if it[0] != "1.05" else ("1.05", "Fouilles en tranchée (tubes 1 et 2, câbles) et surcreusement du puisard", it[2], "m³", round(R["trench"], 1), it[5]) for it in items]
+            items = [it if it[0] != "1.05" else ("1.05", "Fouilles en tranchée (tube 2, câbles), fouille du compartiment CT et surcreusement du puisard", it[2], "m³", round(R["trench"], 1), it[5]) for it in items]
             items = [it if it[0] != "1.06" else ("1.06", "Évacuation des déblais excédentaires ou régalage sur le terrain (foisonnement 1.25)", it[2], it[3], it[4], it[5]) for it in items]
         if code == "2":
             items = [it for it in items if it[0] != "2.06"]
@@ -219,11 +225,11 @@ def dqe_c():
                 ("4.01", f"Cage inox 316L perforée {CAGE['L'] * 1000:.0f} × {CAGE['W'] * 1000:.0f} en 2 panneaux (tôle 3 mm, trous Ø8 au pas de 12), cadre scellé au ras du fond, vis inviolables", "Stainless pit cage", "U", 1, 4000),
                 ("4.02", f"Pompe de forage 4\" immergée TBTS {U_DC:.0f} V CC, Ø{PUMP_C['D'] * 1000:.0f} × {PUMP_C['L']:.2f} m, {Q_C:.0f} m³/h à {PUMP_C['head']} mCE et {Q_GARDEN:.0f} m³/h à {PUMP_C['head_2']} mCE, pose horizontale admise, inox, contrôleur, câble plat 2 × {PUMP_C['cable_s']:g} mm² de {math.ceil(L['pump_cable'])} m", "24 V DC borehole pump", "U", 1, 6000),
                 ("4.03", "Kit de pose : chemise de refroidissement Ø150, berceau inox, flexible 1-1/4\", raccord rapide inox, anneaux et perche de levage", "Pump installation kit", "Ft", 1, 1500),
-                ("4.04", "Fourreaux à collerette + bagues hydrogonflantes (sortie T0, fourreau du câble, entrée de la cascade)", "Puddle-flange sleeves", "U", 3, 150),
+                ("4.04", "Fourreaux à collerette + bagues hydrogonflantes (sortie T0, fourreau du câble, tube 1 dans le mur de cascade)", "Puddle-flange sleeves", "U", 3, 150),
                 ("4.05", "Canalisations PVC pression PN16 Ø63 collées (T0 et tube 1)", "PVC Ø63 pipework", "ml", round(p["d63"]), 50),
-                ("4.06", "Tube 2 : PEHD Ø50 PN10 du regard RV au puits perdu (verger), sortie à grille", "PE tube 2", "ml", round(p["pehd"]), 35),
-                ("4.07", f"Regard de vannes RV {RV['a']:.2f} × {RV['a']:.2f} × {RV['depth']:.2f}, couvercle au ras du sol : té Ø63, vannes 1/4 de tour V1 (tube 1) et V2 (tube 2), raccords union, purge", "Valve box", "Ft", 1, 1200),
-                ("4.08", "Mur de cascade : noyau BA, enduit et chapeau pierre, lame inox 600 mm avec chambre de répartition (tube 1)", "Cascade wall with slot outlet", "Ft", 1, 4500),
+                ("4.06", "Tube 2 : PEHD Ø50 PN10 du compartiment CT au puits perdu (verger), sortie à grille", "PE tube 2", "ml", round(p["pehd"]), 35),
+                ("4.07", f"Compartiment technique CT dans le mur de cascade, {RV['a'] + 2 * RV['wall']:.2f} × {RV['a'] + 2 * RV['wall']:.2f} hors tout, fond {RV['bottom']:+.2f} drainant : porte pierre fermée à clé, té Ø63, vannes 1/4 de tour V1 (tube 1) et V2 (tube 2), raccords union, purge", "Technical compartment", "Ft", 1, 2200),
+                ("4.08", "Mur de cascade sur le voile NO (grand fond, au-dessus du puisard) : noyau BA, enduit et chapeau pierre, lame inox 600 mm avec chambre de répartition (tube 1)", "Cascade wall with slot outlet", "Ft", 1, 4500),
                 ("4.09", "Essai de mise en pression des canalisations 24 h", "24 h pressure test", "Ft", 1, 300),
                 ("4.10", "Échelle inox 316L 4 marches (grand fond 1.80 m)", "Ladder", "U", 1, 2500),
                 ("4.11", "Kit d'entretien (épuisette de surface, brosse, manche, trousse d'analyse, diffuseur de chlore flottant)", "Maintenance kit", "Ft", 1, 600),
@@ -237,6 +243,7 @@ def dqe_c():
                 ("5.05", "Transformateur de sécurité 12 V 300 VA (dans le boîtier AL)", "12 V safety transformer", "U", 1, 800),
                 ("5.06", "Fourreaux TPC Ø40 (câble de la pompe, câbles 12 V des projecteurs) et câbles 12 V", "Conduits and 12 V cables", "ml", round(L["conduit"] + L["light"]), 35),
                 ("5.07", "Liaison équipotentielle : ferraillages, cadre et cage inox, lame de la cascade, échelle + piquet de terre", "Equipotential bonding", "Ft", 1, 900),
+                ("5.08", f"Boîtier de commande TBTS {U_DC:.0f} V dans le compartiment CT (marche / arrêt de la pompe, voyant), IP65, câble de commande vers AL", "24 V control box in CT", "U", 1, 600),
             ]
         if code == "6":
             items = [("6.10", "Puits perdu Ø1.20 m prof. 2.50 m rempli de pierres + regard : exutoire du tube 2 et du drain périphérique", "Soakaway", "Ft", 1, 2500)]
@@ -248,7 +255,7 @@ def dqe_c():
     opts = ("O", "Options (non comprises dans le total)", "Options", [
         ("OPT.1", "Phase 2 - abords et jardins de l'indice E : plage solarium, escalier d'accès, gazon, massifs, haie de cyprès, arrosage, douche, caniveau, bordures, allée, clôture du poulailler, éclairage extérieur", "Phase 2 - garden works", "Ft", 1, round(phase2, -2)),
         ("OPT.2", "Zellige sur toutes les faces du bassin au lieu de l'époxy (supplément, joints époxy)", "Full zellige instead of epoxy (extra)", "m²", area, 390),
-        ("OPT.3", "Filtre à cartouche 13.9 m² dans le mur de cascade, sur le tube 1 (coffre, couvercle pierre, cartouche de rechange) : l'eau reste claire", "Cartridge filter on tube 1", "Ft", 1, 9500),
+        ("OPT.3", "Filtre à cartouche 13.9 m² sur le tube 1, dans un coffre accolé au compartiment CT (couvercle pierre, cartouche de rechange) : l'eau reste claire", "Cartridge filter on tube 1", "Ft", 1, 9500),
         ("OPT.4", "Robot nettoyeur sans fil à filtre intégré (batterie rechargée hors volumes) : aspire le fond et filtre l'eau sans aucun tuyau", "Cordless robot cleaner", "U", 1, 7000),
         ("OPT.5", "Deux skimmers raccordés au puisard (écrémage de la surface)", "Two skimmers to the pit", "Ft", 1, 3200),
         ("OPT.6", "Clôture de sécurité amovible h 1.20 m + portillon auto-fermant", "Safety fence", "ml", 36, 400),

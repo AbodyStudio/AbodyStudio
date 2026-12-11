@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" class="sheet" role="img" aria-label="VC-06 Tubes, cascade, compartiment"><style>@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Cairo:wght@600&amp;display=swap");</style><defs>
+<pattern id="hx" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.2" class="pat"/></pattern>
+<pattern id="cc" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="0.8" cy="0.8" r="0.22" class="patf"/><circle cx="2.2" cy="2.1" r="0.16" class="patf"/><path d="M1.9 0.6 l0.5 0.4 -0.6 0.1z" class="patf"/></pattern>
+<pattern id="ea" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" class="pat"/><line x1="2" y1="2" x2="2" y2="3.6" class="pat"/></pattern>
+<pattern id="gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.45" class="pat"/><circle cx="2.4" cy="2.3" r="0.35" class="pat"/></pattern>
+<pattern id="st" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 1.6 q1 -1.4 2.2 -0.2 q0.6 1 -0.6 1.6 q-1.4 0.4 -1.6 -1.4z" class="pat"/><path d="M3 3.2 q0.8 -1 1.7 0" class="pat"/></pattern>
+<pattern id="gz" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 3 l0.3 -1 M1.6 3 l0 -1.2 M2.2 3 l-0.3 -1" class="patg"/></pattern>
+<pattern id="tl" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0 V6 H0" class="patt"/></pattern>
+<marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6z" class="patk"/></marker>
+</defs><style>:root,svg{--sheet:#ffffff;--ink:#14212b;--ink-2:#5b6b76;--new:#c8372d;--parcel:#c8372d;--water:#1683a8;--water-f:#cdebf5;--light-f:#fff2b8;--paved-f:#eceff1;--chick-f:#f6efe2;--tree-f:#e3efd9;--green:#4f7f35;--hatch:#7d8b95;--head:#e8eef2;--demo:#d9a400;--demo-ink:#8a6a00;--p-s:#1683a8;--p-r:#1b8a5a;--p-e:#8a5a2b;--p-el:#7b3fb0}
+.sheet{display:block;width:100%;height:auto}
+.sh-bg{fill:var(--sheet)}
+.k{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.red{stroke:var(--new);fill:none;stroke-linejoin:round}
+.demo{stroke:var(--demo);fill:none;stroke-dasharray:2 1}
+.w1{stroke-width:.18}.w2{stroke-width:.3}.w3{stroke-width:.5}.w4{stroke-width:.75}
+.dash{stroke-dasharray:1.6 1}.axis{stroke-dasharray:7 1.2 1 1.2}.fence{stroke-dasharray:3 1 .6 1}
+.parcel{stroke:var(--parcel)}
+.pipe{stroke:var(--water);stroke-width:.7}
+.pipe-s{stroke:var(--p-s);fill:none}.pipe-r{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}
+.pipe-e{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.pipe-d{stroke:var(--green);fill:none;stroke-dasharray:.4 .8;stroke-linecap:round}
+.elec{stroke:var(--p-el);fill:none;stroke-dasharray:3 .8 .6 .8}
+.pipe-a1{stroke:var(--p-r);fill:none}.pipe-a2{stroke:var(--p-r);fill:none;stroke-dasharray:2.4 .8}.pipe-b{stroke:var(--p-e);fill:none;stroke-dasharray:1.2 .8}.selv{stroke:var(--p-el);fill:none;stroke-dasharray:.7 .7}.memb{stroke:#0b5d7a;fill:none;stroke-width:.75}.pe{stroke:#3a8a3a;fill:none;stroke-width:.35;stroke-dasharray:2 .6 .6 .6}.z1{fill:#7b3fb0;fill-opacity:.07;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:2 1}.z2{fill:#7b3fb0;fill-opacity:.03;stroke:#7b3fb0;stroke-width:.3;stroke-dasharray:1 1}.water-l{stroke:var(--p-s);fill:none;stroke-dasharray:.8 .6}
+.arrow{marker-end:url(#ar)}
+.fk{fill:var(--ink)}.fs{fill:var(--sheet)}.fh{fill:var(--head)}.fred{fill:var(--new)}
+.fw{fill:var(--water-f)}.flt{fill:var(--light-f)}.fpv{fill:var(--paved-f)}.fch{fill:var(--chick-f)}
+.fcc2{fill:url(#cc);opacity:.45}.fhx{fill:url(#hx)}.fcc{fill:url(#cc)}.fea{fill:url(#ea)}.fea2{fill:url(#ea);opacity:.55}.fgr{fill:url(#gr)}
+.fst{fill:url(#st)}.fgz{fill:url(#gz)}.ftl{fill:url(#tl)}
+.tree{fill:var(--tree-f)}.shrub{fill:var(--tree-f)}.op{opacity:.85}
+.pat{stroke:var(--hatch);stroke-width:.15;fill:none}.patf{fill:var(--hatch)}.patk{fill:var(--ink)}
+.patg{stroke:var(--green);stroke-width:.22;fill:none}.patt{stroke:var(--hatch);stroke-width:.12;fill:none}
+.t{fill:var(--ink);font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-size:3.2px}
+.lab{font-size:3px}.b{font-weight:700}.dimt{font-size:2.9px}.lvl{font-size:2.7px}
+.borne{font-size:2.8px;fill:var(--parcel)}.tiny{font-size:1.9px;fill:var(--ink-2)}.tiny2{font-size:2.55px}
+.cl{font-size:2.4px;letter-spacing:.25px;fill:var(--ink-2);font-weight:600}.cs{font-size:2.8px}
+.cb{font-size:3.2px;font-weight:700}.ct{font-size:4.6px;font-weight:700;letter-spacing:.15px}
+.ar{font-family:"Cairo",sans-serif;font-size:4.4px;font-weight:600}
+.mute{fill:var(--ink-2)}.red-t{fill:var(--new)}.demo-t{fill:var(--demo-ink)}.road{font-style:italic}
+</style><defs><clipPath id="c6-clip"><rect x="16" y="11" width="297" height="275"/></clipPath></defs><rect x="0" y="0" width="420" height="297" class="sh-bg"/><defs><clipPath id="c6p"><rect x="22" y="22" width="96" height="98"/></clipPath></defs><g clip-path="url(#c6p)">
+<polygon points="118.00,24.00 19.00,24.00 19.00,124.00 118.00,124.00" class="k w1 fgz"/>
+<polygon points="96.25,24.00 36.25,24.00 36.25,28.00 96.25,28.00" class="k w2 fhx"/>
+<polygon points="93.75,50.50 38.75,50.50 38.75,80.50 93.75,80.50" class="k w1 fs"/>
+<polygon points="91.25,53.00 41.25,53.00 41.25,78.00 91.25,78.00" class="red w2 fw"/>
+<polygon points="91.25,60.75 88.75,60.75 88.75,70.25 91.25,70.25" class="k w2 fs"/>
+<polygon points="93.25,61.75 91.25,61.75 91.25,70.75 93.25,70.75" class="red w3 fcc"/>
+<line x1="90.95" y1="64.75" x2="90.95" y2="67.75" class="red w4"/>
+<circle cx="113.00" cy="117.00" r="3.00" class="k w1 fst"/>
+<polyline points="92.90,61.10 94.15,61.10 94.15,60.00" style="fill:none;stroke:#3c4a55;stroke-width:0.90;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<polyline points="94.15,60.00 94.15,61.75 92.75,61.75 92.75,66.25" style="fill:none;stroke:#1b8a5a;stroke-width:0.90;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<polyline points="94.15,60.00 95.90,60.00 107.00,60.00 107.00,117.00 110.00,117.00" style="fill:none;stroke:#8a5a2b;stroke-width:0.90;stroke-linejoin:round;stroke-linecap:round;opacity:1.0;stroke-dasharray:2.4 .9"/>
+<polyline points="109.25,66.75 109.25,61.10 95.90,61.10 92.90,61.10 92.90,62.25" class="selv w2"/>
+<polyline points="109.25,66.75 109.25,51.00 58.75,51.00" class="selv w1"/>
+<polyline points="94.00,28.00 94.00,30.50 109.25,30.50 109.25,66.75" class="elec w2"/>
+<polygon points="95.90,58.25 92.40,58.25 92.40,61.75 95.90,61.75" class="red w2 fs"/>
+<polygon points="95.40,58.75 92.90,58.75 92.90,61.25 95.40,61.25" class="k w1 fs"/>
+<line x1="96.00" y1="58.75" x2="96.00" y2="61.25" class="k w4"/>
+<rect x="108.05" y="66.05" width="2.40" height="1.40" class="k w2 fk"/>
+</g>
+<text x="88.25" y="72.50" class="t tiny2 b" text-anchor="start">puisard</text>
+<text x="97.40" y="56.25" class="t tiny2 b" text-anchor="start">CT</text>
+<text x="111.75" y="68.75" class="t tiny2 b" text-anchor="start">AL</text>
+<text x="94.75" y="67.75" class="t tiny2 b" text-anchor="start">cascade</text>
+<text x="94.00" y="25.50" class="t tiny2 b" text-anchor="middle">TGBT villa</text>
+<text x="105.00" y="98.50" class="t tiny2 b" text-anchor="end">tube 2</text>
+<text x="113.00" y="110.50" class="t tiny2 b" text-anchor="middle">puits perdu</text>
+<text x="70.00" y="20.00" class="t cl" text-anchor="middle">TRACÉS  1/200</text>
+<defs><clipPath id="c6c"><rect x="126" y="26" width="88" height="96"/></clipPath></defs><g clip-path="url(#c6c)">
+<polygon points="134.00,63.60 220.00,63.60 220.00,133.60 134.00,133.60" class="k w1 fea"/>
+<polygon points="177.20,63.60 195.20,63.60 195.20,133.60 177.20,133.60" class="k w1 fgr"/>
+<polygon points="134.00,96.80 177.20,96.80 177.20,122.00 134.00,122.00" class="k w1 fst"/>
+<polygon points="134.00,88.80 138.80,88.80 138.80,110.80 177.20,110.80 177.20,96.80 134.00,96.80" class="k w3 fcc"/>
+<polygon points="169.20,37.60 177.20,37.60 177.20,96.80 169.20,96.80" class="k w3 fcc"/>
+<polygon points="177.20,37.60 184.00,37.60 184.00,62.40 177.20,62.40" class="k w2 fea2"/>
+<polygon points="166.80,35.60 185.20,35.60 185.20,37.60 166.80,37.60" class="k w2 fs"/>
+<polygon points="134.00,65.60 168.00,65.60 168.00,87.60 134.00,87.60" class="k w1 fw"/>
+<polygon points="168.00,87.60 148.00,87.60 148.00,101.60 168.00,101.60" class="k w1 fw"/>
+<polyline points="168.00,37.60 168.00,101.60 148.00,101.60 148.00,87.60 134.00,87.60" class="memb"/>
+<line x1="168.00" y1="87.60" x2="146.80" y2="87.60" class="k w4"/>
+<circle cx="166.80" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="164.40" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="162.00" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="159.60" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="157.20" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="154.80" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="152.40" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="150.00" cy="87.00" r="0.35" class="k w1 fs"/>
+<circle cx="158.00" cy="96.60" r="3.00" style="fill:#7cc3dc;fill-opacity:.2;stroke:#1683a8;stroke-width:.3;stroke-dasharray:1 .6"/>
+<circle cx="158.00" cy="96.60" r="2.00" style="fill:#c3ccd3;stroke:var(--ink);stroke-width:.3"/>
+<rect x="154.40" y="99.60" width="7.20" height="2.00" class="k w1 fk"/>
+<polygon points="169.20,46.80 173.60,46.80 173.60,52.80 169.20,52.80" class="k w3 fs"/>
+<polygon points="169.20,46.80 164.80,49.48 164.80,49.72 169.20,52.80" class="k w2 fs"/>
+<path d="M164.80 49.60 q 4.00 1.20 5.20 16.00" class="pipe-s w4"/>
+<polyline points="180.00,69.60 180.00,50.00 173.60,50.00" style="fill:none;stroke:#1b8a5a;stroke-width:2.52;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<circle cx="180.00" cy="69.60" r="1.66" class="k w2 fs"/>
+</g>
+<path d="M126 77.00 l 30 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l 52 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>
+<path d="M126 77.80 l 30 0 l 2 -1.6 l 2 3.2 l 2 -1.6 l 52 0" style="fill:none;stroke:var(--ink);stroke-width:.3"/>
+<polygon points="184.60,33.40 187.40,33.40 186.00,35.60" class="k w1 fk"/>
+<line x1="183.00" y1="35.60" x2="189.00" y2="35.60" class="k w1"/>
+<text x="188.20" y="33.00" class="t lvl" text-anchor="start">-0.10 arase</text>
+<polygon points="144.60,47.40 147.40,47.40 146.00,49.60" class="k w1 fk"/>
+<line x1="143.00" y1="49.60" x2="149.00" y2="49.60" class="k w1"/>
+<text x="143.80" y="47.00" class="t lvl" text-anchor="end">-0.45 lame</text>
+<polygon points="144.60,63.40 147.40,63.40 146.00,65.60" class="k w1 fk"/>
+<line x1="143.00" y1="65.60" x2="149.00" y2="65.60" class="k w1"/>
+<text x="143.80" y="63.00" class="t lvl" text-anchor="end">-0.85 eau</text>
+<polygon points="134.60,85.40 137.40,85.40 136.00,87.60" class="k w1 fk"/>
+<line x1="133.00" y1="87.60" x2="139.00" y2="87.60" class="k w1"/>
+<text x="133.80" y="85.00" class="t lvl" text-anchor="end">-2.65 fond</text>
+<polygon points="178.60,99.40 181.40,99.40 180.00,101.60" class="k w1 fk"/>
+<line x1="177.00" y1="101.60" x2="183.00" y2="101.60" class="k w1"/>
+<text x="182.20" y="99.00" class="t lvl" text-anchor="start">-3.00 puisard</text>
+<line x1="171.20" y1="47.60" x2="166.20" y2="42.60" class="k w1"/>
+<circle cx="171.20" cy="47.60" r="0.45" class="k w1 fk"/>
+<circle cx="166.20" cy="42.60" r="1.90" class="k w2 fw"/>
+<text x="166.20" y="43.40" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">1</text>
+<circle cx="136.00" cy="126.50" r="1.60" class="k w1 fw"/>
+<text x="136.00" y="127.30" class="t tiny b" text-anchor="middle" style="font-size:1.9px">1</text>
+<text x="139.00" y="127.40" class="t tiny2" text-anchor="start" style="font-size:2.2px">chambre de répartition inox + lame 600 × 6 mm</text>
+<line x1="180.00" y1="59.60" x2="186.00" y2="59.60" class="k w1"/>
+<circle cx="180.00" cy="59.60" r="0.45" class="k w1 fk"/>
+<circle cx="186.00" cy="59.60" r="1.90" class="k w2 fw"/>
+<text x="186.00" y="60.40" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">2</text>
+<circle cx="136.00" cy="130.70" r="1.60" class="k w1 fw"/>
+<text x="136.00" y="131.50" class="t tiny b" text-anchor="middle" style="font-size:1.9px">2</text>
+<text x="139.00" y="131.60" class="t tiny2" text-anchor="start" style="font-size:2.2px">tube 1 Ø63 : du compartiment CT, remonte dans le mur</text>
+<line x1="152.00" y1="87.60" x2="152.00" y2="82.60" class="k w1"/>
+<circle cx="152.00" cy="87.60" r="0.45" class="k w1 fk"/>
+<circle cx="152.00" cy="82.60" r="1.90" class="k w2 fw"/>
+<text x="152.00" y="83.40" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">3</text>
+<circle cx="136.00" cy="134.90" r="1.60" class="k w1 fw"/>
+<text x="136.00" y="135.70" class="t tiny b" text-anchor="middle" style="font-size:1.9px">3</text>
+<text x="139.00" y="135.80" class="t tiny2" text-anchor="start" style="font-size:2.2px">cage inox au ras du fond</text>
+<line x1="158.00" y1="96.60" x2="151.00" y2="100.60" class="k w1"/>
+<circle cx="158.00" cy="96.60" r="0.45" class="k w1 fk"/>
+<circle cx="151.00" cy="100.60" r="1.90" class="k w2 fw"/>
+<text x="151.00" y="101.40" class="t tiny2 b" text-anchor="middle" style="font-size:2.2px">4</text>
+<circle cx="136.00" cy="139.10" r="1.60" class="k w1 fw"/>
+<text x="136.00" y="139.90" class="t tiny b" text-anchor="middle" style="font-size:1.9px">4</text>
+<text x="139.00" y="140.00" class="t tiny2" text-anchor="start" style="font-size:2.2px">pompe 24 V couchée sous la cage (coupe)</text>
+<text x="170.00" y="20.00" class="t cl" text-anchor="middle">COUPE C-C : CASCADE, PUISARD ET POMPE  1/25</text>
+<rect x="232.00" y="71.50" width="47.50" height="35.00" class="k w1 fea"/>
+<rect x="279.50" y="36.50" width="11.00" height="58.50" class="red w2 fcc"/>
+<rect x="244.50" y="36.50" width="35.00" height="66.50" class="k w3 fcc"/>
+<rect x="249.50" y="40.50" width="25.00" height="58.50" class="k w1 fs"/>
+<rect x="249.50" y="96.00" width="25.00" height="3.00" class="k w1 fgr"/>
+<rect x="243.50" y="34.00" width="37.00" height="2.50" class="k w2 fs"/>
+<line x1="232.00" y1="71.50" x2="244.50" y2="71.50" class="k w2"/>
+<polyline points="259.50,99.00 259.50,79.00" style="fill:none;stroke:#3c4a55;stroke-width:3.15;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<polyline points="259.50,79.00 284.50,79.00" style="fill:none;stroke:#1b8a5a;stroke-width:3.15;stroke-linejoin:round;stroke-linecap:round;opacity:1.0"/>
+<polyline points="259.50,79.00 259.50,86.50 234.50,86.50" style="fill:none;stroke:#8a5a2b;stroke-width:2.50;stroke-linejoin:round;stroke-linecap:round;opacity:1.0;stroke-dasharray:2.4 .9"/>
+<rect x="257.50" y="77.00" width="4.00" height="4.00" class="k w2 fs"/>
+<polygon points="266.00,77.50 266.00,80.50 270.00,77.50 270.00,80.50" class="k w2 fs"/>
+<circle cx="268.00" cy="79.00" r="0.35" class="k w1 fk"/>
+<line x1="268.00" y1="77.00" x2="268.00" y2="74.00" class="k w2"/>
+<line x1="268.00" y1="74.00" x2="271.00" y2="74.00" class="red w4"/>
+<polygon points="248.20,85.15 248.20,87.85 251.80,85.15 251.80,87.85" class="k w2 fs"/>
+<circle cx="250.00" cy="86.50" r="0.35" class="k w1 fk"/>
+<line x1="250.00" y1="84.70" x2="250.00" y2="82.00" class="k w2"/>
+<line x1="250.00" y1="82.00" x2="253.00" y2="82.00" class="red w4"/>
+<rect x="255.50" y="46.50" width="13.00" height="10.00" rx=".8" style="fill:#f4f6f7;stroke:var(--ink);stroke-width:.35"/>
+<circle cx="259.00" cy="51.50" r="1.0" style="fill:#2ecc71;stroke:var(--ink);stroke-width:.2"/>
+<rect x="263.50" y="49.50" width="2.4" height="3.2" rx=".4" style="fill:#d63031;stroke:var(--ink);stroke-width:.2"/>
+<polyline points="272.00,99.00 272.00,52.50 268.50,52.50" class="selv w3"/>
+<polyline points="255.50,52.50 234.50,52.50" class="selv w3"/>
+<text x="256.90" y="92.50" class="t tiny2 b" text-anchor="end">T0</text>
+<text x="284.50" y="84.60" class="t tiny2 b" text-anchor="end">tube 1 → cascade</text>
+<text x="234.50" y="91.50" class="t tiny2 b" text-anchor="start">tube 2 → jardin</text>
+<text x="271.00" y="75.00" class="t tiny2 b" text-anchor="start">V1</text>
+<text x="247.40" y="82.90" class="t tiny2 b" text-anchor="end">V2</text>
+<text x="262.00" y="45.30" class="t tiny2 b" text-anchor="middle">commande 24 V</text>
+<text x="234.50" y="51.10" class="t tiny2 b" text-anchor="start">câble → AL</text>
+<text x="285.90" y="66.50" class="t tiny2 b red-t" text-anchor="middle" transform="rotate(-90.00 285.90 66.50)">mur de cascade</text>
+<polygon points="293.10,31.80 295.90,31.80 294.50,34.00" class="k w1 fk"/>
+<line x1="291.50" y1="34.00" x2="297.50" y2="34.00" class="k w1"/>
+<text x="296.70" y="31.40" class="t lvl" text-anchor="start">-0.05</text>
+<polygon points="232.10,69.30 234.90,69.30 233.50,71.50" class="k w1 fk"/>
+<line x1="230.50" y1="71.50" x2="236.50" y2="71.50" class="k w1"/>
+<text x="231.30" y="68.90" class="t lvl" text-anchor="end">-0.80 TN</text>
+<line x1="244.50" y1="108.20" x2="244.50" y2="107.80" class="k w1"/>
+<line x1="279.50" y1="108.20" x2="279.50" y2="107.80" class="k w1"/>
+<line x1="243.30" y1="109.00" x2="280.70" y2="109.00" class="k w1"/>
+<line x1="243.60" y1="109.90" x2="245.40" y2="108.10" class="k w3"/>
+<line x1="278.60" y1="109.90" x2="280.40" y2="108.10" class="k w3"/>
+<text x="262.00" y="108.10" class="t dimt" text-anchor="middle" style="font-size:2.4px">0.70</text>
+<text x="262.00" y="20.00" class="t cl" text-anchor="middle">COMPARTIMENT TECHNIQUE CT  1/20</text>
+<text x="262.00" y="116.00" class="t tiny2" text-anchor="middle" style="font-size:2.3px">porte pierre à clé sur la face NO - 24 V seulement</text>
+<text x="24.00" y="146.00" class="t cl" text-anchor="start">POSITIONS DES VANNES V1 ET V2</text>
+<rect x="24.00" y="150.00" width="222.00" height="18.40" class="k w2 fs"/>
+<rect x="24.00" y="150.00" width="222.00" height="4.60" class="k w2 fh"/>
+<line x1="64.00" y1="150.00" x2="64.00" y2="168.40" class="k w1"/>
+<line x1="86.00" y1="150.00" x2="86.00" y2="168.40" class="k w1"/>
+<line x1="112.00" y1="150.00" x2="112.00" y2="168.40" class="k w1"/>
+<line x1="140.00" y1="150.00" x2="140.00" y2="168.40" class="k w1"/>
+<line x1="194.00" y1="150.00" x2="194.00" y2="168.40" class="k w1"/>
+<line x1="212.00" y1="150.00" x2="212.00" y2="168.40" class="k w1"/>
+<line x1="24.00" y1="154.60" x2="246.00" y2="154.60" class="k w1"/>
+<line x1="24.00" y1="159.20" x2="246.00" y2="159.20" class="k w1"/>
+<line x1="24.00" y1="163.80" x2="246.00" y2="163.80" class="k w1"/>
+<text x="25.20" y="153.25" class="t cb" text-anchor="start" style="font-size:2.3px">Usage</text>
+<text x="65.20" y="153.25" class="t cb" text-anchor="start" style="font-size:2.3px">V1 (tube 1)</text>
+<text x="87.20" y="153.25" class="t cb" text-anchor="start" style="font-size:2.3px">V2 (tube 2)</text>
+<text x="113.20" y="153.25" class="t cb" text-anchor="start" style="font-size:2.3px">Pompe</text>
+<text x="141.20" y="153.25" class="t cb" text-anchor="start" style="font-size:2.3px">L'eau va vers</text>
+<text x="195.20" y="153.25" class="t cb" text-anchor="start" style="font-size:2.3px">Débit</text>
+<text x="244.80" y="153.25" class="t cb" text-anchor="end" style="font-size:2.3px">HMT</text>
+<text x="25.20" y="157.85" class="t cs" text-anchor="start" style="font-size:2.3px">Cascade (usage normal)</text>
+<text x="65.20" y="157.85" class="t cs" text-anchor="start" style="font-size:2.3px">ouverte</text>
+<text x="87.20" y="157.85" class="t cs" text-anchor="start" style="font-size:2.3px">fermée</text>
+<text x="113.20" y="157.85" class="t cs" text-anchor="start" style="font-size:2.3px">marche (horloge)</text>
+<text x="141.20" y="157.85" class="t cs" text-anchor="start" style="font-size:2.3px">tube 1 → cascade → bassin</text>
+<text x="195.20" y="157.85" class="t cs" text-anchor="start" style="font-size:2.3px">9 m³/h</text>
+<text x="244.80" y="157.85" class="t cs" text-anchor="end" style="font-size:2.3px">1.79 mCE</text>
+<text x="25.20" y="162.45" class="t cs" text-anchor="start" style="font-size:2.3px">Jardin / vidange</text>
+<text x="65.20" y="162.45" class="t cs" text-anchor="start" style="font-size:2.3px">fermée</text>
+<text x="87.20" y="162.45" class="t cs" text-anchor="start" style="font-size:2.3px">ouverte, réglée</text>
+<text x="113.20" y="162.45" class="t cs" text-anchor="start" style="font-size:2.3px">marche</text>
+<text x="141.20" y="162.45" class="t cs" text-anchor="start" style="font-size:2.3px">tube 2 → verger, puits perdu</text>
+<text x="195.20" y="162.45" class="t cs" text-anchor="start" style="font-size:2.3px">6 m³/h</text>
+<text x="244.80" y="162.45" class="t cs" text-anchor="end" style="font-size:2.3px">0.94 → 3.34 mCE</text>
+<text x="25.20" y="167.05" class="t cs" text-anchor="start" style="font-size:2.3px">Arrêt, entretien</text>
+<text x="65.20" y="167.05" class="t cs" text-anchor="start" style="font-size:2.3px">fermée</text>
+<text x="87.20" y="167.05" class="t cs" text-anchor="start" style="font-size:2.3px">fermée</text>
+<text x="113.20" y="167.05" class="t cs" text-anchor="start" style="font-size:2.3px">arrêt (AL coupé)</text>
+<text x="141.20" y="167.05" class="t cs" text-anchor="start" style="font-size:2.3px">-</text>
+<text x="195.20" y="167.05" class="t cs" text-anchor="start" style="font-size:2.3px">0</text>
+<text x="244.80" y="167.05" class="t cs" text-anchor="end" style="font-size:2.3px">-</text>
+<text x="24.00" y="172.00" class="t cl" text-anchor="start">PERTES DE CHARGE - TUBE 1 À 9 m³/h (mCE)</text>
+<rect x="24.00" y="174.00" width="134.00" height="37.80" class="k w2 fs"/>
+<rect x="24.00" y="174.00" width="134.00" height="4.20" class="k w2 fh"/>
+<line x1="142.00" y1="174.00" x2="142.00" y2="211.80" class="k w1"/>
+<line x1="24.00" y1="178.20" x2="158.00" y2="178.20" class="k w1"/>
+<line x1="24.00" y1="182.40" x2="158.00" y2="182.40" class="k w1"/>
+<line x1="24.00" y1="186.60" x2="158.00" y2="186.60" class="k w1"/>
+<line x1="24.00" y1="190.80" x2="158.00" y2="190.80" class="k w1"/>
+<line x1="24.00" y1="195.00" x2="158.00" y2="195.00" class="k w1"/>
+<line x1="24.00" y1="199.20" x2="158.00" y2="199.20" class="k w1"/>
+<line x1="24.00" y1="203.40" x2="158.00" y2="203.40" class="k w1"/>
+<line x1="24.00" y1="207.60" x2="158.00" y2="207.60" class="k w1"/>
+<text x="25.20" y="176.85" class="t cb" text-anchor="start" style="font-size:2.2px">Poste</text>
+<text x="156.80" y="176.85" class="t cb" text-anchor="end" style="font-size:2.2px">mCE</text>
+<text x="25.20" y="181.05" class="t cs" text-anchor="start" style="font-size:2.2px">Entrée : cage, chemise et crépine de la pompe</text>
+<text x="156.80" y="181.05" class="t cs" text-anchor="end" style="font-size:2.2px">0.10</text>
+<text x="25.20" y="185.25" class="t cs" text-anchor="start" style="font-size:2.2px">Sortie 1-1/4" + flexible (0.80 m) + raccord rapide + coude</text>
+<text x="156.80" y="185.25" class="t cs" text-anchor="end" style="font-size:2.2px">0.62</text>
+<text x="25.20" y="189.45" class="t cs" text-anchor="start" style="font-size:2.2px">Tube T0 Ø63 (2.70 m) + 3 coudes, puisard → compartiment CT</text>
+<text x="156.80" y="189.45" class="t cs" text-anchor="end" style="font-size:2.2px">0.23</text>
+<text x="25.20" y="193.65" class="t cs" text-anchor="start" style="font-size:2.2px">Té + vanne V1 du compartiment CT</text>
+<text x="156.80" y="193.65" class="t cs" text-anchor="end" style="font-size:2.2px">0.09</text>
+<text x="25.20" y="197.85" class="t cs" text-anchor="start" style="font-size:2.2px">Tube 1 Ø63 (2.33 m) + 3 coudes, CT → chambre de la cascade</text>
+<text x="156.80" y="197.85" class="t cs" text-anchor="end" style="font-size:2.2px">0.22</text>
+<text x="25.20" y="202.05" class="t cs" text-anchor="start" style="font-size:2.2px">Chambre de répartition + lame 600 × 6 mm</text>
+<text x="156.80" y="202.05" class="t cs" text-anchor="end" style="font-size:2.2px">0.12</text>
+<text x="25.20" y="206.25" class="t cs" text-anchor="start" style="font-size:2.2px">Hauteur statique : lame à 0.40 m au-dessus de l'eau</text>
+<text x="156.80" y="206.25" class="t cs" text-anchor="end" style="font-size:2.2px">0.40</text>
+<text x="25.20" y="210.45" class="t cs" text-anchor="start" style="font-size:2.2px">HMT tube 1 (cascade)</text>
+<text x="156.80" y="210.45" class="t cs" text-anchor="end" style="font-size:2.2px">1.79</text>
+<text x="170.00" y="172.00" class="t cl" text-anchor="start">PERTES DE CHARGE - TUBE 2 À 6 m³/h (mCE)</text>
+<rect x="170.00" y="174.00" width="142.00" height="42.00" class="k w2 fs"/>
+<rect x="170.00" y="174.00" width="142.00" height="4.20" class="k w2 fh"/>
+<line x1="296.00" y1="174.00" x2="296.00" y2="216.00" class="k w1"/>
+<line x1="170.00" y1="178.20" x2="312.00" y2="178.20" class="k w1"/>
+<line x1="170.00" y1="182.40" x2="312.00" y2="182.40" class="k w1"/>
+<line x1="170.00" y1="186.60" x2="312.00" y2="186.60" class="k w1"/>
+<line x1="170.00" y1="190.80" x2="312.00" y2="190.80" class="k w1"/>
+<line x1="170.00" y1="195.00" x2="312.00" y2="195.00" class="k w1"/>
+<line x1="170.00" y1="199.20" x2="312.00" y2="199.20" class="k w1"/>
+<line x1="170.00" y1="203.40" x2="312.00" y2="203.40" class="k w1"/>
+<line x1="170.00" y1="207.60" x2="312.00" y2="207.60" class="k w1"/>
+<line x1="170.00" y1="211.80" x2="312.00" y2="211.80" class="k w1"/>
+<text x="171.20" y="176.85" class="t cb" text-anchor="start" style="font-size:2.2px">Poste</text>
+<text x="310.80" y="176.85" class="t cb" text-anchor="end" style="font-size:2.2px">mCE</text>
+<text x="171.20" y="181.05" class="t cs" text-anchor="start" style="font-size:2.2px">Entrée : cage, chemise et crépine de la pompe</text>
+<text x="310.80" y="181.05" class="t cs" text-anchor="end" style="font-size:2.2px">0.05</text>
+<text x="171.20" y="185.25" class="t cs" text-anchor="start" style="font-size:2.2px">Sortie 1-1/4" + flexible (0.80 m) + raccord rapide + coude</text>
+<text x="310.80" y="185.25" class="t cs" text-anchor="end" style="font-size:2.2px">0.28</text>
+<text x="171.20" y="189.45" class="t cs" text-anchor="start" style="font-size:2.2px">Tube T0 Ø63 (2.70 m) + 3 coudes, puisard → compartiment CT</text>
+<text x="310.80" y="189.45" class="t cs" text-anchor="end" style="font-size:2.2px">0.10</text>
+<text x="171.20" y="193.65" class="t cs" text-anchor="start" style="font-size:2.2px">Té + vanne V2 du compartiment CT (V2 ouverte)</text>
+<text x="310.80" y="193.65" class="t cs" text-anchor="end" style="font-size:2.2px">0.10</text>
+<text x="171.20" y="197.85" class="t cs" text-anchor="start" style="font-size:2.2px">Tube 2 PEHD Ø50 (14.97 m) + 4 coudes, CT → puits perdu</text>
+<text x="310.80" y="197.85" class="t cs" text-anchor="end" style="font-size:2.2px">0.76</text>
+<text x="171.20" y="202.05" class="t cs" text-anchor="start" style="font-size:2.2px">Niveau : sortie au puits perdu (-1.20) sous le plan d'eau (-0.85)</text>
+<text x="310.80" y="202.05" class="t cs" text-anchor="end" style="font-size:2.2px">-0.35</text>
+<text x="171.20" y="206.25" class="t cs" text-anchor="start" style="font-size:2.2px">HMT tube 2, bassin plein</text>
+<text x="310.80" y="206.25" class="t cs" text-anchor="end" style="font-size:2.2px">0.94</text>
+<text x="171.20" y="210.45" class="t cs" text-anchor="start" style="font-size:2.2px">Fin de vidange : eau au fond du puisard (-3.00) → té du compartiment CT (-0.95)</text>
+<text x="310.80" y="210.45" class="t cs" text-anchor="end" style="font-size:2.2px">+2.05</text>
+<text x="171.20" y="214.65" class="t cs" text-anchor="start" style="font-size:2.2px">HMT tube 2, fin de vidange</text>
+<text x="310.80" y="214.65" class="t cs" text-anchor="end" style="font-size:2.2px">3.34</text>
+<text x="24.00" y="228.00" class="t cl" text-anchor="start">NOTES</text>
+<text x="24.00" y="234.00" class="t tiny2" text-anchor="start" style="font-size:2.35px">Sans filtre : la pompe brasse l'eau et la renvoie par la cascade, elle ne la nettoie pas. Les débris restent dans le bassin</text>
+<text x="24.00" y="238.50" class="t tiny2" text-anchor="start" style="font-size:2.35px">et l'eau se trouble plus vite : chlore et pH à surveiller, épuisette chaque jour, brosse sur la cage. Options possibles plus tard</text>
+<text x="24.00" y="243.00" class="t tiny2" text-anchor="start" style="font-size:2.35px">sans toucher au bassin : filtre à cartouche sur le tube 1 près du compartiment CT, ou robot sans fil à filtre intégré (VC-08).</text>
+<text x="24.00" y="247.50" class="t tiny2" text-anchor="start" style="font-size:2.35px">V2 reste fermée hors vidange : la sortie du puits perdu (-1.20) est plus basse que l'eau (-0.85), le tube 2 se viderait</text>
+<text x="24.00" y="252.00" class="t tiny2" text-anchor="start" style="font-size:2.35px">seul par gravité. Vidange au verger seulement si chlore libre &lt; 0.1 mg/L et pH 6.5 à 8.5 ; pas d'électrolyseur au sel.</text>
+<text x="24.00" y="256.50" class="t tiny2" text-anchor="start" style="font-size:2.35px">Vidange complète par le tube 2 : 8.4 h à 6 m³/h, la pompe étant au point le plus bas ; de mai à octobre seulement (PL-05).</text>
+<text x="24.00" y="261.00" class="t tiny2" text-anchor="start" style="font-size:2.35px">La cascade aère l'eau : le pH monte et l'évaporation augmente. Lame inox reliée à la liaison équipotentielle (VC-07).</text>
+<rect x="14.00" y="9.00" width="397.00" height="279.00" class="k w4"/>
+<line x1="315.00" y1="9.00" x2="315.00" y2="288.00" class="k w4"/>
+<text x="363.00" y="17.00" class="t cb" text-anchor="middle" style="font-size:4.2px">ROYAUME DU MAROC</text>
+<text x="363.00" y="23.00" class="t ar" text-anchor="middle" style="font-size:4.6px">المملكة المغربية</text>
+<text x="363.00" y="29.00" class="t cs" text-anchor="middle">Province de Tanger-Assilah</text>
+<text x="363.00" y="33.50" class="t cs" text-anchor="middle">Commune Sahel Chamali</text>
+<line x1="315.00" y1="37.00" x2="411.00" y2="37.00" class="k w2"/>
+<text x="318.00" y="43.00" class="t cl" text-anchor="start">PROJET</text>
+<text x="363.00" y="49.00" class="t cb" text-anchor="middle" style="font-size:3.6px">CONSTRUCTION D'UNE PISCINE</text>
+<text x="363.00" y="54.00" class="t cb" text-anchor="middle" style="font-size:3.6px">ET AMÉNAGEMENT DES ABORDS</text>
+<text x="363.00" y="59.00" class="t cs" text-anchor="middle">Variante C : pompe au puisard, deux tubes</text>
+<line x1="315.00" y1="63.00" x2="411.00" y2="63.00" class="k w2"/>
+<text x="318.00" y="69.00" class="t cl" text-anchor="start">SITUATION</text>
+<text x="318.00" y="75.00" class="t cs" text-anchor="start">Douar Ghanem - Terrain dit « Gharsa Foquiya »</text>
+<text x="318.00" y="80.00" class="t cs" text-anchor="start">Superficie : 1551 m² (plan topographique)</text>
+<line x1="315.00" y1="84.00" x2="411.00" y2="84.00" class="k w2"/>
+<text x="318.00" y="90.00" class="t cl" text-anchor="start">MAÎTRE D'OUVRAGE</text>
+<text x="318.00" y="96.00" class="t cs" text-anchor="start">Le propriétaire</text>
+<line x1="315.00" y1="100.00" x2="411.00" y2="100.00" class="k w2"/>
+<text x="318.00" y="106.00" class="t cl" text-anchor="start">CONCEPTION</text>
+<text x="318.00" y="112.50" class="t cb" text-anchor="start" style="font-size:3.8px">AbodyStudio Limited</text>
+<text x="318.00" y="118.00" class="t cs" text-anchor="start">abodystudio.com - Support@abodystudio.com</text>
+<text x="318.00" y="122.50" class="t cs" text-anchor="start">WhatsApp +212 663 033 383</text>
+<line x1="315.00" y1="127.00" x2="411.00" y2="127.00" class="k w2"/>
+<text x="318.00" y="133.00" class="t cl" text-anchor="start">ENTREPRISE (EXÉCUTION)</text>
+<text x="318.00" y="139.50" class="t cb" text-anchor="start" style="font-size:3.8px">ABOUDI BTP Group</text>
+<text x="318.00" y="145.00" class="t cs" text-anchor="start">SARL - RC 168595 Tanger - ICE 003823697000094</text>
+<text x="318.00" y="149.50" class="t cs" text-anchor="start">Tél. +212 717 783 570 / +212 663 033 383</text>
+<line x1="315.00" y1="153.00" x2="411.00" y2="153.00" class="k w2"/>
+<text x="318.00" y="158.50" class="t cl" text-anchor="start">VISA BET / ARCHITECTE</text>
+<rect x="318.00" y="161.00" width="90.00" height="18.00" class="k w1 dash"/>
+<text x="363.00" y="171.50" class="t cs mute" text-anchor="middle">cachet et signature</text>
+<line x1="315.00" y1="233.00" x2="411.00" y2="233.00" class="k w3"/>
+<text x="318.00" y="239.00" class="t cl" text-anchor="start">PLAN</text>
+<text x="363.00" y="246.00" class="t ct" text-anchor="middle">TUBES 1 ET 2, CASCADE,</text>
+<text x="363.00" y="252.50" class="t ct" text-anchor="middle">COMPARTIMENT CT</text>
+<text x="363.00" y="258.00" class="t cs mute" text-anchor="middle">Tracés, coupe cascade - puisard, compartiment, pertes de charge</text>
+<line x1="315.00" y1="262.00" x2="411.00" y2="262.00" class="k w2"/>
+<text x="331.00" y="267.00" class="t cl" text-anchor="middle">N°</text>
+<text x="331.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:4.2px">VC-06</text>
+<line x1="347.00" y1="262.00" x2="347.00" y2="276.00" class="k w1"/>
+<text x="363.00" y="267.00" class="t cl" text-anchor="middle">ÉCHELLE</text>
+<text x="363.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">1/200 - 1/25 - 1/20</text>
+<line x1="379.00" y1="262.00" x2="379.00" y2="276.00" class="k w1"/>
+<text x="395.00" y="267.00" class="t cl" text-anchor="middle">INDICE</text>
+<text x="395.00" y="273.50" class="t cb" text-anchor="middle" style="font-size:3.4px">J - v2.4.0</text>
+<line x1="315.00" y1="276.00" x2="411.00" y2="276.00" class="k w2"/>
+<text x="318.00" y="281.00" class="t cs" text-anchor="start">Date : 11/12/2026</text>
+<text x="408.00" y="281.00" class="t cs" text-anchor="end">Phase : EXE</text>
+<text x="318.00" y="285.60" class="t cs mute" text-anchor="start">Cotes en mètres - niveaux / ±0.00 = sol fini RDC</text></svg>

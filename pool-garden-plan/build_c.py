@@ -77,16 +77,17 @@ build.facts = facts
 build.HYD = [
     ("Pompe", f"Pompe de forage 4\" en {VC.U_DC:.0f} V CC (TBTS), Ø{PC['D'] * 1000:.0f} × {nf(PC['L'])} m, même forme que la pompe du propriétaire, couchée dans le puisard du grand fond sous une cage inox perforée ; {nf(VC.Q_C, 0)} m³/h à {PC['head']} mCE (cascade) et {nf(VC.Q_GARDEN, 0)} m³/h à {PC['head_2']} mCE (fin de vidange)"),
     ("Puisard et cage", f"Puisard {nf(CG['L'])} × {nf(CG['W'])} × {nf(VC.PIT['depth'])} m au point le plus bas, fond {nf(VC.PIT['floor'])} ; cage inox 316L au ras du fond, trous Ø8 au pas de 12 mm ({CG['open_ratio'] * 100:.0f} % de vide), plus grande qu'un corps"),
-    ("Tube 2", f"PEHD Ø50, {nf(L['t2'], 1)} m, du regard RV au puits perdu du verger : vidange et arrosage, vanne V2"),
-    ("Tube 1", f"PVC PN16 Ø63, {nf(L['t1'], 1)} m, du regard RV au mur de cascade : la lame 600 × 6 mm renvoie l'eau au bassin, vanne V1"),
-    ("Regard RV", f"{nf(RV['a'])} × {nf(RV['a'])} × {nf(RV['depth'])} m, couvercle au ras du sol, à {nf(model.POOL['u0'] - RV['u'])} m du bassin : té, V2, V1, raccords union"),
-    ("Filtration", "Aucune : ni filtre ni skimmer, à la demande du propriétaire. Options sans toucher au bassin : filtre à cartouche sur le tube 1 dans le mur de cascade, ou robot sans fil à filtre intégré"),
+    ("Tube 1", f"PVC PN16 Ø63, {nf(L['t1'], 1)} m, du compartiment CT à la cascade, dans le mur : la lame 600 × 6 mm renvoie l'eau au bassin juste au-dessus du puisard, vanne V1"),
+    ("Tube 2", f"PEHD Ø50, {nf(L['t2'], 1)} m, du compartiment CT au puits perdu du verger : vidange et arrosage, vanne V2"),
+    ("Cascade et compartiment CT", f"Mur de cascade sur le voile NO (grand fond), au-dessus du puisard ; à son extrémité côté villa, le compartiment CT {nf(RV['a'] + 2 * RV['wall'])} × {nf(RV['a'] + 2 * RV['wall'])} m à porte pierre fermée à clé : té, V1, V2, raccords union et commande 24 V"),
+    ("Filtration", "Aucune : ni filtre ni skimmer, à la demande du propriétaire. Options sans toucher au bassin : filtre à cartouche sur le tube 1 près du compartiment CT, ou robot sans fil à filtre intégré"),
     ("Traitement", "Chlore (diffuseur flottant ou dosage manuel) et correction du pH ; pas d'électrolyseur au sel : l'eau doit pouvoir aller au verger"),
     ("Canalisations", f"PVC PN16 Ø63 : {nf(R['pipes']['d63'], 1)} ml (T0 et tube 1) ; PEHD Ø50 : {nf(R['pipes']['pehd'], 1)} ml (tube 2). Essai de pression 24 h avant remblai"),
 ]
 build.ELEC = [
     ("Alimentation", f"Départ dédié 16 A au TGBT de la villa, câble 3G2,5 sous TPC jusqu'au boîtier AL, {nf(L['cable'], 1)} m"),
-    ("Boîtier AL", f"Le seul boîtier : IP65, fermé à clé, sur poteau à {nf(DIST_AL)} m du bassin, hors des volumes 0, 1 et 2 ; interrupteur I0 cadenassable, DDR 30 mA type A, disjoncteurs, horloge, parafoudre"),
+    ("Boîtier AL", f"Le seul boîtier 230 V : IP65, fermé à clé, sur poteau à {nf(DIST_AL)} m du bassin, hors des volumes 0, 1 et 2 ; interrupteur I0 cadenassable, DDR 30 mA type A, disjoncteurs, horloge, parafoudre"),
+    ("Compartiment CT (volume 1)", f"Au bord du bassin, dans le mur de cascade : seulement du {VC.U_DC:.0f} V (commande marche / arrêt de la pompe, voyant), alimenté depuis AL ; aucun appareil 230 V ; porte fermée à clé"),
     ("Pompe (volume 0)", f"{VC.U_DC:.0f} V CC par une alimentation de sécurité NF EN 61558-2-6 : TBTS, seule tension admise dans l'eau. Câble plat 2 × {PC['cable_s']:g} mm² d'un seul tenant jusqu'à AL, sans boîte de jonction ; chute de tension {nf(R['cable']['drop_pct'], 1)} %"),
     ("Éclairage", "3 projecteurs LED 12 V 30 W par transformateur de sécurité dans AL. Les bornes de jardin à moins de 3,50 m du bassin passent en TBTS 12 V"),
     ("Liaison équipotentielle", "Ferraillages du bassin et du puisard, cadre et cage inox, lame de la cascade et échelle reliés à la LEL et au piquet de terre"),
@@ -96,7 +97,7 @@ build.ELEC = [
 build.SPECS = [
     ("trowel-bricks", "Lot 1 - Terrassements", [
         "Mêmes terrassements que l'indice E pour le bassin, sans local technique. La fouille du grand fond est surcreusée au droit du puisard.",
-        f"Fouilles en tranchée : {nf(R['trench'], 1)} m³ pour le tube 1 (côté NE), le tube 2 (vers le verger) et les câbles.",
+        f"Fouilles en tranchée : {nf(R['trench'], 1)} m³ pour le tube 2 (vers le verger), les câbles et le compartiment CT ; le tube 1 reste dans le mur de cascade.",
         "Remblai seulement après l'essai d'étanchéité et l'essai de pression des canalisations.",
     ]),
     ("helmet-safety", "Lot 2 - Béton armé", [
@@ -113,8 +114,8 @@ build.SPECS = [
     ("faucet-drip", "Lot 4 - Hydraulique", [
         f"Pompe {VC.U_DC:.0f} V couchée sur son berceau dans sa chemise de refroidissement Ø150, raccord rapide sur la sortie : elle se sort par ses anneaux, à la perche, sans vider le bassin.",
         f"Cage inox 316L {CG['L'] * 1000:.0f} × {CG['W'] * 1000:.0f} vissée au ras du fond : rien ne dépasse et elle ne peut pas être obstruée par une personne.",
-        "Regard RV au ras du sol côté NO : V1 ouverte = cascade, V2 ouverte = jardin. V2 reste fermée hors vidange.",
-        "Pas de filtre ni de skimmer : options possibles plus tard (filtre sur le tube 1 dans le mur de cascade, robot sans fil).",
+        "Compartiment CT dans le mur de cascade : V1 ouverte = cascade, V2 ouverte = jardin. V2 reste fermée hors vidange.",
+        "Pas de filtre ni de skimmer : options possibles plus tard (filtre sur le tube 1 près du compartiment CT, robot sans fil).",
     ]),
 ]
 
@@ -123,12 +124,12 @@ build.SEQ = [
     ("Terrassement", "Fouille du bassin et surcreusement du puisard au grand fond. Contrôle du fond de forme."),
     ("Fondation", "Hérisson, béton de propreté, lit du drain périphérique ; fond du caisson du puisard."),
     ("Radier et puisard", "Ferraillage du radier et du caisson, chevêtres, cadre de la cage, aciers en L des voiles. <b>Point d'arrêt :</b> réception du ferraillage. Coulage en une fois."),
-    ("Voiles", "Joint hydrogonflant, voiles et chaînage avec les fourreaux de T0 et du câble, les niches des projecteurs et l'attente du mur de cascade."),
-    ("Cascade et tranchées", "Noyau du mur de cascade ; tranchées du tube 1 (côté NE), du tube 2 (verger) et des câbles ; regard RV."),
+    ("Voiles", "Joint hydrogonflant, voiles et chaînage avec les fourreaux de T0 et du câble sous la cascade, les niches des projecteurs et l'attente du mur de cascade sur le voile NO."),
+    ("Cascade et tranchées", "Noyau du mur de cascade au-dessus du puisard et compartiment CT ; tranchées du tube 2 (verger) et des câbles."),
     ("Canalisations", "T0, té, V2, V1, tube 2 et tube 1. <b>Point d'arrêt :</b> essai de pression 24 h avant de recouvrir."),
     ("Cure", "21 à 28 jours. Pendant ce temps : fourreaux électriques, poteau et boîtier AL, puits perdu, escalier d'accès."),
     ("Étanchéité", "Bassin, puisard et face de la cascade. <b>Point d'arrêt :</b> essai d'étanchéité de 7 jours, puis remblai."),
-    ("Finitions", "Primaire et 2 couches d'époxy, frise de zellige à la ligne d'eau, margelles, couvercle du regard RV, enduit et chapeau de la cascade, chambre et lame inox."),
+    ("Finitions", "Primaire et 2 couches d'époxy, frise de zellige à la ligne d'eau, margelles, porte du compartiment CT, enduit et chapeau de la cascade, chambre et lame inox."),
     ("Équipements", f"Cage, chemise et pompe {VC.U_DC:.0f} V, boîtier AL. L'électricien vérifie le DDR, la TBTS et la liaison équipotentielle."),
     ("Essais", "Cascade (V1), puis jardin (V2) ; réglage de V2 pour le débit au verger ; essai de sortie de la pompe à la perche."),
     ("Mise en eau", "Remplissage avec l'eau du puits du terrain (votre pompe 220 V reste dans le puits), équilibrage de l'eau, remise au propriétaire de la procédure plastifiée et des clés. Abords et jardins : phase 2."),
@@ -150,7 +151,7 @@ GL.update({
     "Cage de protection": "قفص حماية",
     "Pompe immergée": "مضخة غاطسة",
     "Cascade / lame d'eau": "شلال / شفرة مائية",
-    "Regard de vannes": "غرفة الصمامات",
+    "Compartiment technique": "حجرة تقنية",
     "Vanne": "صمام",
     "Très basse tension de sécurité": "جهد منخفض جدا للسلامة",
     "Tuyau": "أنبوب",
@@ -164,7 +165,7 @@ build.VERIFY = build.VERIFY + [
     f"Fiche de la pompe 24 V réellement achetée : points {nf(VC.Q_C, 0)} m³/h à {PC['head']} mCE et {nf(VC.Q_GARDEN, 0)} m³/h à {PC['head_2']} mCE sur sa courbe, pose horizontale admise, Ø ≤ 100 mm et longueur ≤ {nf(PC['L'])} m, matériaux pour eau chlorée.",
     "Électricité : l'électricien valide le concept (boîtier AL hors volumes, TBTS 24 V et 12 V, DDR, liaison équipotentielle) avant l'achat de la pompe et du boîtier.",
     "Rejet au jardin : vérifier la capacité d'infiltration du verger par un essai à l'eau claire avant la première vidange.",
-    "Sans filtre, l'eau se trouble plus vite : décider avant le chantier si l'on ajoute le filtre sur le tube 1 (option) ; le mur de cascade peut le recevoir.",
+    "Sans filtre, l'eau se trouble plus vite : décider avant le chantier si l'on ajoute le filtre sur le tube 1 (option) : il se loge dans un coffre accolé au compartiment CT.",
 ]
 
 
@@ -192,14 +193,14 @@ def sec_principle():
     chip = lambda a, b, c="": f'<div class="chip{c}"><b>{esc(a)}</b><span>{esc(b)}</span></div>'
     return f'''<section class="blk" id="principe">
   <h2><span class="sn">03</span>Principe : une pompe, deux tubes</h2>
-  <p class="lead">{fr("Le bassin de l'indice E ne change pas : dimensions, implantation, niveaux, profil du fond et structure ; la finition devient un époxy clair avec une frise de zellige à la ligne d'eau. Tout le reste est remplacé par votre schéma : une pompe couchée au point le plus bas, sous une cage métallique ajourée, et deux tubes. Le tube 2 envoie l'eau dehors, vers le jardin ; le tube 1 l'envoie vers la cascade, d'où elle retombe dans le bassin.")}</p>
+  <p class="lead">{fr("Le bassin de l'indice E ne change pas : dimensions, implantation, niveaux, profil du fond et structure ; la finition devient un époxy clair avec une frise de zellige à la ligne d'eau. Tout le reste est remplacé par votre schéma : une pompe couchée au point le plus bas, sous une cage métallique ajourée, et deux tubes. Le tube 1 l'envoie vers la cascade, au-dessus du grand fond, d'où elle retombe dans le bassin ; le tube 2 l'envoie dehors, vers le jardin.")}</p>
   <div class="flow"><p class="flow-l">Indice E</p><div class="chips">{"".join(chip(a, b) for a, b in orig)}</div>
   <p class="flow-a">{ic("arrow-down")}</p><p class="flow-l red">Variante C</p><div class="chips">{"".join(chip(a, b, " new") for a, b in new)}</div>
   <p class="flow-k">{ic("ban")} Ni local technique, ni filtre, ni skimmer</p></div>
   <div class="two">
     <div class="spec"><h3>{ic("shield-halved")}Ce qui reste en plus de la pompe et des tubes</h3><ul>
       <li>{fr(f"La cage inox au ras du fond : elle laisse entrer l'eau, protège la pompe et ne peut pas retenir une personne ({nf(CG['L'])} × {nf(CG['W'])} m).")}</li>
-      <li>{fr(f"Un regard de {nf(RV['a'])} × {nf(RV['a'])} m au ras du sol, côté NO : le té et les deux vannes qui choisissent le tube 2 ou le tube 1.")}</li>
+      <li>{fr(f"La cascade sur le grand fond, au-dessus de la pompe, avec à son bout le compartiment CT de {nf(RV['a'] + 2 * RV['wall'])} × {nf(RV['a'] + 2 * RV['wall'])} m fermé à clé : le té, les deux vannes qui choisissent le tube 1 ou le tube 2, et la commande 24 V.")}</li>
       <li>{fr(f"Le boîtier AL sur un poteau à {nf(DIST_AL)} m du bassin : protection, alimentation de sécurité {VC.U_DC:.0f} V de la pompe et 12 V des projecteurs.")}</li>
     </ul></div>
     <div class="spec"><h3>{ic("circle-check")}Ce qui ne change pas</h3><ul>
@@ -219,7 +220,7 @@ def sec_pump():
            ("Arrêt, entretien", "fermée", "fermée", "pompe arrêtée, boîtier AL coupé", "0")]
     return f'''<section class="blk" id="pompe">
   <h2><span class="sn">00</span>La pompe dans le puisard, sous la cage</h2>
-  <p class="lead">{fr(f"La pompe est couchée au point le plus bas du bassin, dans un puisard de {nf(CG['L'])} × {nf(CG['W'])} × {nf(VC.PIT['depth'])} m fermé par une cage inox perforée au ras du fond. L'eau traverse la cage, longe le moteur dans sa chemise et entre par la crépine ; la pompe la renvoie par le tube T0 jusqu'au regard RV, puis vers le tube 2 ou le tube 1.")}</p>
+  <p class="lead">{fr(f"La pompe est couchée au point le plus bas du bassin, dans un puisard de {nf(CG['L'])} × {nf(CG['W'])} × {nf(VC.PIT['depth'])} m fermé par une cage inox perforée au ras du fond. L'eau traverse la cage, longe le moteur dans sa chemise et entre par la crépine ; la pompe la renvoie par le tube T0 jusqu'au compartiment CT, au bout du mur de cascade, puis vers le tube 1 (cascade, juste au-dessus) ou le tube 2 (jardin).")}</p>
   <p class="note">{ic("triangle-exclamation")}<span>{fr(f"Votre pompe 1 HP 220 V ne doit pas être posée dans l'eau du bassin. Dans l'eau (volume 0), seule la très basse tension de sécurité est admise : 12 V alternatif ou 30 V continu au plus, produite par une source de sécurité placée hors des volumes. Un défaut d'isolement d'un moteur 220 V dans le bassin peut électrocuter un baigneur, même avec un différentiel. La pompe du puisard a donc la même forme et la même longueur que la vôtre ({nf(PC['L'])} m, 4 pouces, tête laiton, crépine, câble plat bleu), avec un moteur {VC.U_DC:.0f} V CC alimenté par le boîtier AL à {nf(DIST_AL)} m du bassin. Votre pompe 220 V reste utile dans le puits du terrain. Conformité non vérifiée : un électricien qualifié doit valider ce concept.")}</span></p>
   <figure class="plan" id="fig-pit"><figcaption><span class="pl-n mono">VC-01</span><span class="pl-t">Puisard, cage et pompe, vue rapprochée<small>écorché sans échelle ; cage représentée soulevée</small></span>
   <button type="button" class="zoom" aria-pressed="false" aria-label="Agrandir la vue du puisard">{ic("expand")}<span>Agrandir</span></button></figcaption>
@@ -293,7 +294,7 @@ def sec_equipment():
         ("Pompe 230 V", "remplacée", f"pompe de forage {VC.U_DC:.0f} V CC au puisard, même forme que la vôtre", "contrôle annuel, crépine rincée"),
         ("Projecteurs P1-P3, échelle", "conservés", "inchangés ; transformateur 12 V dans AL", "joint de lampe à chaque ouverture"),
         ("Puisard + cage inox", "ajoutés", "aspiration au point bas, sans risque de coincement", "brosser la cage chaque semaine"),
-        ("Regard RV (té, V2, V1)", "ajouté", "choix du tube 2 ou du tube 1", "manœuvrer les vannes chaque mois"),
+        ("Compartiment CT (té, V1, V2, commande 24 V)", "ajouté", "dans le mur de cascade : choix du tube 1 ou du tube 2", "manœuvrer les vannes chaque mois"),
         ("Cascade + lame inox", "ajoutée", "retour de l'eau au bassin (tube 1)", "détartrer la lame 2 fois par an"),
         ("Tube 2 vers le verger", "ajouté", "vidange et arrosage", "contrôle du chlore avant chaque vidange"),
         ("Boîtier AL sur poteau", "ajouté", f"le seul boîtier : protection, {VC.U_DC:.0f} V et 12 V", "test du DDR chaque mois"),
@@ -390,7 +391,7 @@ def page_c(objs):
     rep(fr("Deux bondes de fond anti-vortex, margelles et plage antidérapantes, marquage des profondeurs et « Plongeon interdit » (1,80 m ne suffit pas pour plonger)."),
         fr(f"Cage inox de {nf(CG['L'])} × {nf(CG['W'])} m vissée au ras du fond sur le puisard : plus grande qu'un corps, elle ne peut pas retenir une personne. Margelles et plage antidérapantes, marquage des profondeurs et « Plongeon interdit » (1,80 m ne suffit pas pour plonger, la cascade n'est pas un plongeoir)."))
     rep(fr("Gardez les poules clôturées à au moins 8 m de l'eau, et les produits chimiques dans un coffre fermé à clé dans le local technique."),
-        fr("Gardez les poules clôturées à au moins 8 m de l'eau. Produits chimiques dans un coffre fermé à clé dans la villa ou la remise. Le boîtier AL et le regard RV restent fermés à clé."))
+        fr("Gardez les poules clôturées à au moins 8 m de l'eau. Produits chimiques dans un coffre fermé à clé dans la villa ou la remise. Le boîtier AL et le compartiment CT restent fermés à clé."))
     rep(fr("Contre-lavage quand le manomètre monte de 0,3 à 0,5 bar au-dessus de la pression du filtre propre. Sable à changer tous les 5 à 6 ans."),
         fr("Pas de filtre : épuisette chaque jour, brosse sur la cage chaque semaine. Si l'eau se trouble malgré le chlore, vidange par le tube 2 et remplissage, ou ajout du filtre sur le tube 1 (option)."))
     rep(fr("pH 7,2 à 7,6. Chlore libre 1 à 3 mg/L, ou sel 4 g/L avec électrolyseur. TAC 80 à 120 mg/L."),
