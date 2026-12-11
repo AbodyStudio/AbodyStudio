@@ -58,7 +58,7 @@ SVG_CSS = """
 .borne{font-size:2.8px;fill:var(--parcel)}.tiny{font-size:1.9px;fill:var(--ink-2)}.tiny2{font-size:2.55px}
 .cl{font-size:2.4px;letter-spacing:.25px;fill:var(--ink-2);font-weight:600}.cs{font-size:2.8px}
 .cb{font-size:3.2px;font-weight:700}.ct{font-size:4.6px;font-weight:700;letter-spacing:.15px}
-.ar{font-family:"Cairo",sans-serif;font-size:4.4px;font-weight:600}
+svg .ar{font-family:"Cairo",sans-serif;font-size:4.4px;font-weight:600}
 .mute{fill:var(--ink-2)}.red-t{fill:var(--new)}.demo-t{fill:var(--demo-ink)}.road{font-style:italic}
 """
 
@@ -520,7 +520,7 @@ ol.seq li::before{{content:counter(s,decimal-leading-zero);font:500 13px/1.6 var
 .g-track{{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1px),var(--rule) calc(100%/15 - 1px) calc(100%/15))}}
 .g-track i{{position:absolute;top:3px;bottom:3px;background:var(--water)}}
 .gl{{max-width:640px}}
-.ar{{font-family:var(--f-ar);font-size:15.5px;text-align:right}}
+.ar{{font-family:"Cairo",sans-serif;font-size:15.4px;font-weight:600;text-align:right}}
 ul.ver{{margin:0;padding-left:1.1em;display:grid;gap:8px;max-width:80ch}}
 footer{{margin-top:56px;padding-top:18px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--ink-2)}}
 footer span{{display:inline-flex;gap:7px;align-items:center}} footer b{{color:var(--ink)}}

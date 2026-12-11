@@ -20,8 +20,8 @@ from model import LV, POOL, FINISH, WALL, SLAB, Q, FLOOR_DEEP, HA
 import variant_b as B
 from variant_b import hw, kloss, vel, area, PIPE, G, RHO, SLOT, CASCADE, NE_A2, SE_A2, CASC_BACK, COFFRET, plen, OPS
 
-VERSION = "2.4.0"
-INDICE = "J"
+VERSION = "2.4.1"
+INDICE = "K"
 SUBTITLE = "Variante C : pompe au puisard, deux tubes"
 Q_C = 9.0                # flow to the cascade (m3/h)
 Q_GARDEN = 6.0           # flow to the garden, V2 partly closed (m3/h)
