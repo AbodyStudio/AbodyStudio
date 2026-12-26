@@ -1,5 +1,5 @@
-<h1 align="center">Hicham Aboudi</h1>
-<p align="center"><b>Full-stack developer and founder of <a href="https://abodystudio.com/">AbodyStudio Limited</a></b><br>
+<h1 align="center">AbodyStudio</h1>
+<p align="center"><b>Hicham Aboudi, Founder and Lead Developer</b><br>
 Tanger, Morocco. Working with clients in the UK, the US, Morocco and the MENA region.</p>
 
 <p align="center">
