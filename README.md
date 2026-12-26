@@ -4,7 +4,7 @@ Tanger, Morocco. Working with clients in the UK, the US, Morocco and the MENA re
 
 <p align="center">
 <a href="https://abodystudio.com/"><img alt="Website" src="https://img.shields.io/badge/Website-abodystudio.com-1F4FA8?style=for-the-badge"></a>
-<a href="mailto:Support@abodystudio.com"><img alt="Email" src="https://img.shields.io/badge/Email-Support%40abodystudio.com-1F4FA8?style=for-the-badge"></a>
+<a href="mailto:contact@abodystudio.com"><img alt="Email" src="https://img.shields.io/badge/Email-contact%40abodystudio.com-1F4FA8?style=for-the-badge"></a>
 <a href="https://wa.me/212663033383"><img alt="WhatsApp" src="https://img.shields.io/badge/WhatsApp-%2B212%20663%20033%20383-25D366?style=for-the-badge&logo=whatsapp&logoColor=white"></a>
 </p>
 
@@ -56,6 +56,6 @@ AbodyStudio is a creative digital agency. We help companies launch and grow thei
 
 ## Work with us
 
-Have a project in mind? Write to [Support@abodystudio.com](mailto:Support@abodystudio.com) or message us on [WhatsApp](https://wa.me/212663033383).
+Have a project in mind? Write to [contact@abodystudio.com](mailto:contact@abodystudio.com) or message us on [WhatsApp](https://wa.me/212663033383).
 
 [LinkedIn](https://www.linkedin.com/company/abodystudio) | [Behance](https://www.behance.net/abodystudio) | [Instagram](https://instagram.com/AbodyStudiocom/) | [Facebook](https://web.facebook.com/AbodyStudiocom/)
