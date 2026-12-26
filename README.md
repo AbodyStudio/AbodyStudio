@@ -39,6 +39,7 @@ AbodyStudio is a creative digital agency. We help companies launch and grow thei
 | [Tandim](https://github.com/AbodyStudio/tandim-app) | Desktop agent for Windows, Mac and Linux that works in plain sight, with Arabic and Darija support. [tandim.app](https://tandim.app) |
 | [OpenEdits](https://github.com/AbodyStudio/openedit-app) | Offline video editor for Mac, Windows, Linux and Android, with no account and no watermark. [openedits.app](https://openedits.app) |
 | [PHP Shield](https://github.com/AbodyStudio/php2shell-shield) | WordPress plugin that reduces PHP2Shell risk on sites that cannot update PHP yet. [WordPress plugin page](https://wordpress.org/plugins/abodystudio-old-php-versions-shield/) |
+| [Quickeo](https://quickeo.app) | Online toolbox for video, audio, images, PDFs and QR codes, with nothing to install. [quickeo.app](https://quickeo.app) |
 
 ## Tools I work with
 
